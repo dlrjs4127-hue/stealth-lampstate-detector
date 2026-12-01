@@ -1,0 +1,177 @@
+{
+  "best_rule_params": {
+    "low_th": 0.004,
+    "blob_th": 32,
+    "red_th": 0.002,
+    "white_th": 0.05
+  },
+  "real_pairs": {
+    "rule": {
+      "mode": "rule",
+      "on_acc": 0.8778,
+      "off_acc": 0.5667,
+      "balanced_acc": 0.7222
+    },
+    "cnn": {
+      "mode": "cnn",
+      "on_acc": 0.9889,
+      "off_acc": 1.0,
+      "balanced_acc": 0.9944
+    },
+    "or_on": {
+      "mode": "or_on",
+      "on_acc": 1.0,
+      "off_acc": 0.5667,
+      "balanced_acc": 0.7833
+    },
+    "and_on": {
+      "mode": "and_on",
+      "on_acc": 0.8667,
+      "off_acc": 1.0,
+      "balanced_acc": 0.9333
+    }
+  },
+  "balanced_pairs": {
+    "rule": {
+      "mode": "rule",
+      "on_acc": 0.85,
+      "off_acc": 0.9,
+      "balanced_acc": 0.875
+    },
+    "cnn": {
+      "mode": "cnn",
+      "on_acc": 0.3,
+      "off_acc": 1.0,
+      "balanced_acc": 0.65
+    },
+    "or_on": {
+      "mode": "or_on",
+      "on_acc": 0.85,
+      "off_acc": 0.9,
+      "balanced_acc": 0.875
+    },
+    "and_on": {
+      "mode": "and_on",
+      "on_acc": 0.3,
+      "off_acc": 1.0,
+      "balanced_acc": 0.65
+    }
+  },
+  "sweep_top5": [
+    {
+      "params": [
+        0.004,
+        32,
+        0.002,
+        0.05
+      ],
+      "real": {
+        "on_acc": 0.8778,
+        "off_acc": 0.5667,
+        "balanced_acc": 0.7222,
+        "n_on": 90,
+        "n_off": 90
+      },
+      "balanced": {
+        "on_acc": 0.85,
+        "off_acc": 0.9,
+        "balanced_acc": 0.875,
+        "n_on": 20,
+        "n_off": 20
+      },
+      "sum_bal": 1.5972
+    },
+    {
+      "params": [
+        0.004,
+        32,
+        0.004,
+        0.05
+      ],
+      "real": {
+        "on_acc": 0.8778,
+        "off_acc": 0.5667,
+        "balanced_acc": 0.7222,
+        "n_on": 90,
+        "n_off": 90
+      },
+      "balanced": {
+        "on_acc": 0.85,
+        "off_acc": 0.9,
+        "balanced_acc": 0.875,
+        "n_on": 20,
+        "n_off": 20
+      },
+      "sum_bal": 1.5972
+    },
+    {
+      "params": [
+        0.004,
+        32,
+        0.008,
+        0.05
+      ],
+      "real": {
+        "on_acc": 0.8778,
+        "off_acc": 0.5667,
+        "balanced_acc": 0.7222,
+        "n_on": 90,
+        "n_off": 90
+      },
+      "balanced": {
+        "on_acc": 0.85,
+        "off_acc": 0.9,
+        "balanced_acc": 0.875,
+        "n_on": 20,
+        "n_off": 20
+      },
+      "sum_bal": 1.5972
+    },
+    {
+      "params": [
+        0.004,
+        4,
+        0.008,
+        0.05
+      ],
+      "real": {
+        "on_acc": 0.8778,
+        "off_acc": 0.5556,
+        "balanced_acc": 0.7167,
+        "n_on": 90,
+        "n_off": 90
+      },
+      "balanced": {
+        "on_acc": 0.85,
+        "off_acc": 0.9,
+        "balanced_acc": 0.875,
+        "n_on": 20,
+        "n_off": 20
+      },
+      "sum_bal": 1.5917
+    },
+    {
+      "params": [
+        0.004,
+        8,
+        0.008,
+        0.05
+      ],
+      "real": {
+        "on_acc": 0.8778,
+        "off_acc": 0.5556,
+        "balanced_acc": 0.7167,
+        "n_on": 90,
+        "n_off": 90
+      },
+      "balanced": {
+        "on_acc": 0.85,
+        "off_acc": 0.9,
+        "balanced_acc": 0.875,
+        "n_on": 20,
+        "n_off": 20
+      },
+      "sum_bal": 1.5917
+    }
+  ]
+}

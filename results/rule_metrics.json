@@ -1,0 +1,44 @@
+{
+  "rule_on_real_pairs": {
+    "clean": {
+      "n": 180,
+      "on_acc": 0.8111,
+      "off_acc": 0.5778,
+      "balanced_acc": 0.6944
+    },
+    "jpeg": {
+      "n": 180,
+      "on_acc": 0.7222,
+      "off_acc": 0.4889,
+      "balanced_acc": 0.6056
+    },
+    "blur": {
+      "n": 180,
+      "on_acc": 0.7778,
+      "off_acc": 0.5889,
+      "balanced_acc": 0.6833
+    }
+  },
+  "rule_on_balanced_pairs": {
+    "clean": {
+      "pairs": 20,
+      "on_acc": 0.7,
+      "off_acc": 0.9,
+      "balanced_acc": 0.8
+    },
+    "jpeg": {
+      "pairs": 20,
+      "on_acc": 0.4,
+      "off_acc": 0.9,
+      "balanced_acc": 0.65
+    }
+  },
+  "its_frames": {
+    "frames": 36,
+    "vehicles": 137,
+    "on_flagged": 118,
+    "off_flagged": 19,
+    "latency_mean_ms": 241.0,
+    "latency_p90_ms": 52.3
+  }
+}
