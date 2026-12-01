@@ -1,0 +1,75 @@
+{
+  "anomaly_dino_unsupervised": {
+    "n_on_val": 141,
+    "n_off_val": 141,
+    "auroc_off_vs_on": 0.7037,
+    "threshold_on_p95": 37792.009343171456,
+    "off_flagged_rate_at_p95": 0.0993,
+    "on_false_alert_rate_at_p95": 0.0496,
+    "mahal_mean_on": 23052.59,
+    "mahal_mean_off": 28761.14
+  },
+  "rule_overall_acc_val": 0.8014,
+  "quality_gating": {
+    "sharp_low": {
+      "acc": 0.8723,
+      "n": 141,
+      "thr": 754.05
+    },
+    "sharp_high": {
+      "acc": 0.7305,
+      "n": 141,
+      "thr": 754.05
+    },
+    "entropy_low": {
+      "acc": 0.8652,
+      "n": 141,
+      "thr": 2.84
+    },
+    "entropy_high": {
+      "acc": 0.7376,
+      "n": 141,
+      "thr": 2.84
+    },
+    "bright_low": {
+      "acc": 0.8511,
+      "n": 141,
+      "thr": 64.38
+    },
+    "bright_high": {
+      "acc": 0.7518,
+      "n": 141,
+      "thr": 64.38
+    },
+    "sharp_bottom20": {
+      "acc": 0.9474,
+      "n": 57,
+      "thr": 271.97
+    },
+    "sharp_top20": {
+      "acc": 0.5088,
+      "n": 57,
+      "thr": 2867.23
+    },
+    "entropy_bottom20": {
+      "acc": 0.8772,
+      "n": 57,
+      "thr": 2.5
+    },
+    "entropy_top20": {
+      "acc": 0.5614,
+      "n": 57,
+      "thr": 3.55
+    },
+    "bright_bottom20": {
+      "acc": 0.8772,
+      "n": 57,
+      "thr": 47.34
+    },
+    "bright_top20": {
+      "acc": 0.5088,
+      "n": 57,
+      "thr": 82.23
+    }
+  }
+}

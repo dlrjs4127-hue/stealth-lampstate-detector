@@ -103,3 +103,11 @@
 - 확장안 P1 이벤트 통계 / P2 차량 속성(차종·색) / P3 조건부 ANPR(번호판 ≥15px) / P4 트랙 투표
 - 산출물: docs/EXTENSION_DESIGN.md, src/extension_plate_analytics.py, results/extension_metrics.json
 
+
+## 2026-12-01 (E16) 확장 후보 실측 카탈로그
+- 이벤트 통계(47회·554프레임·1,144대): 판정 가능 24.7%, UNKNOWN 75.3%. 카메라 OFF 비율 서초 0.667 vs 상적교 0.159, 19시 0.432 vs 04시 0.182
+- 비지도 이상탐지(DINOv2 정상=ON 적합): AUROC 0.704, 오경보 5%에서 OFF 검출 9.9% → 보조용
+- 화질 게이팅: 선명도/밝기 하위 20% 정확도 0.947 vs 상위 20% 0.509 → 밝은 장면에서 규칙 오탐 급증
+- CPU 배포: GPU 40ms, CPU(OpenCV DNN, 960) 458ms
+- 채택 순서: P1 이벤트 통계, P2 차량 속성, P3 화질 게이팅, P4 이륜차·보행자, P5 배포 최적화
+

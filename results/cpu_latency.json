@@ -1,0 +1,7 @@
+{
+  "backend": "OpenCV DNN CPU",
+  "imgsz": 960,
+  "latency_mean_ms": 458.0,
+  "latency_min_ms": 431.2,
+  "threads": 12
+}

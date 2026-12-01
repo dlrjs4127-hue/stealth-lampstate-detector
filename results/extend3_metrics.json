@@ -1,0 +1,156 @@
+{
+  "runs": 47,
+  "frames_used": 554,
+  "hours": {
+    "1": {
+      "veh": 84,
+      "on": 10,
+      "off": 7,
+      "unknown": 67,
+      "off_ratio_of_decided": 0.412
+    },
+    "4": {
+      "veh": 47,
+      "on": 9,
+      "off": 2,
+      "unknown": 36,
+      "off_ratio_of_decided": 0.182
+    },
+    "15": {
+      "veh": 29,
+      "on": 6,
+      "off": 7,
+      "unknown": 16,
+      "off_ratio_of_decided": 0.538
+    },
+    "19": {
+      "veh": 337,
+      "on": 54,
+      "off": 41,
+      "unknown": 242,
+      "off_ratio_of_decided": 0.432
+    },
+    "20": {
+      "veh": 365,
+      "on": 55,
+      "off": 27,
+      "unknown": 283,
+      "off_ratio_of_decided": 0.329
+    },
+    "22": {
+      "veh": 282,
+      "on": 43,
+      "off": 25,
+      "unknown": 214,
+      "off_ratio_of_decided": 0.368
+    }
+  },
+  "cameras": {
+    "[경부선] 서초": {
+      "veh": 257,
+      "on": 24,
+      "off": 48,
+      "unknown": 185,
+      "off_ratio_of_decided": 0.667
+    },
+    "[경부선] 상적교": {
+      "veh": 179,
+      "on": 37,
+      "off": 7,
+      "unknown": 135,
+      "off_ratio_of_decided": 0.159
+    },
+    "[경부선] 달래내1": {
+      "veh": 162,
+      "on": 19,
+      "off": 13,
+      "unknown": 130,
+      "off_ratio_of_decided": 0.406
+    },
+    "[경부선] 원지동": {
+      "veh": 108,
+      "on": 35,
+      "off": 12,
+      "unknown": 61,
+      "off_ratio_of_decided": 0.255
+    },
+    "[수도권제1순환선] 판교분기점": {
+      "veh": 91,
+      "on": 10,
+      "off": 10,
+      "unknown": 71,
+      "off_ratio_of_decided": 0.5
+    },
+    "[경부선] 달래내2": {
+      "veh": 89,
+      "on": 7,
+      "off": 2,
+      "unknown": 80,
+      "off_ratio_of_decided": 0.222
+    },
+    "[경부선] 금현동": {
+      "veh": 88,
+      "on": 10,
+      "off": 4,
+      "unknown": 74,
+      "off_ratio_of_decided": 0.286
+    },
+    "[수도권제1순환선] 성남": {
+      "veh": 55,
+      "on": 13,
+      "off": 0,
+      "unknown": 42,
+      "off_ratio_of_decided": 0.0
+    },
+    "[경부선] 판교3": {
+      "veh": 32,
+      "on": 2,
+      "off": 5,
+      "unknown": 25,
+      "off_ratio_of_decided": 0.714
+    },
+    "[경부선] 양재": {
+      "veh": 28,
+      "on": 3,
+      "off": 2,
+      "unknown": 23,
+      "off_ratio_of_decided": 0.4
+    },
+    "[경부선] 판교분기점": {
+      "veh": 26,
+      "on": 9,
+      "off": 6,
+      "unknown": 11,
+      "off_ratio_of_decided": 0.4
+    },
+    "[경부선] 삼평터널(서울)": {
+      "veh": 26,
+      "on": 8,
+      "off": 0,
+      "unknown": 18,
+      "off_ratio_of_decided": 0.0
+    },
+    "[수도권제1순환선] 성남요금소": {
+      "veh": 3,
+      "on": 0,
+      "off": 0,
+      "unknown": 3,
+      "off_ratio_of_decided": 0.0
+    }
+  },
+  "other_classes": {
+    "truck_bus": 56,
+    "person": 11
+  },
+  "glare": {
+    "mean": 0.53,
+    "p90": 0.95
+  },
+  "gpu_latency_ms": {
+    "mean": 40.1,
+    "p90": 45.1
+  },
+  "cpu_onnx": {
+    "error": "ModuleNotFoundError: No module named 'onnxruntime'"
+  }
+}
