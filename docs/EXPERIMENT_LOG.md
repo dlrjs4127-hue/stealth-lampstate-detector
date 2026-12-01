@@ -95,3 +95,11 @@
 - 관련 연구 6편 정리(Sensors 2023 제동등, TLD 2024, PLOS One 2023 HSV, C3D 8상태, 이벤트센서, YOLOv5s+CBAM)
 - 산출물: docs/DIRECTION_2026-12-01.md, src/rule_lamp_state.py, src/rule_sweep_hybrid.py
 
+
+## 2026-12-01 (E15) 확장 설계 검증: 번호판 판독 가능성·이벤트 통계
+- 36프레임 137대: 번호판 높이 추정 중앙 3.2px(p90 5.0), 12px 이상 0.7%, 20px 이상 0.0% → 현 화각에서 ANPR 원천 불가
+- 번호판 후보(고전 CV) 탐지 87.6% (텍스트 판독 아님)
+- 카메라별 OFF 비율: 서초 0.46, 판교분기점 0.36, 금현동 0.71 vs 달래내1 0.10, 원지동 0.14 (규칙 오탐 포함)
+- 확장안 P1 이벤트 통계 / P2 차량 속성(차종·색) / P3 조건부 ANPR(번호판 ≥15px) / P4 트랙 투표
+- 산출물: docs/EXTENSION_DESIGN.md, src/extension_plate_analytics.py, results/extension_metrics.json
+
