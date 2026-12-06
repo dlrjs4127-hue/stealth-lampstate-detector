@@ -1,0 +1,8 @@
+{
+  "frames": 36,
+  "veh_per_frame": 2.5,
+  "det_mean": 327.4,
+  "det_p90": 459.8,
+  "post_mean": 6.7,
+  "post_p90": 16.0
+}

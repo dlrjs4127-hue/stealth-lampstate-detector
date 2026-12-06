@@ -4,3 +4,4 @@ runs/
 data/
 __pycache__/
 *.log
+models/vehicle_1cls_*.onnx

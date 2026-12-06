@@ -1,0 +1,33 @@
+{
+  "size": 96,
+  "epochs": 30,
+  "train": {
+    "n": 898,
+    "on_acc": 0.9287,
+    "off_acc": 0.9777,
+    "balanced_acc": 0.9532,
+    "unknown_rate": 0.0
+  },
+  "val": {
+    "n": 170,
+    "on_acc": 0.9412,
+    "off_acc": 0.9412,
+    "balanced_acc": 0.9412,
+    "unknown_rate": 0.0
+  },
+  "test": {
+    "n": 188,
+    "on_acc": 0.8936,
+    "off_acc": 0.9468,
+    "balanced_acc": 0.9202,
+    "unknown_rate": 0.0
+  },
+  "test_3class": {
+    "n": 188,
+    "on_acc": 0.8936,
+    "off_acc": 0.9468,
+    "balanced_acc": 0.9202,
+    "unknown_rate": 0.25
+  },
+  "train_seconds": 46.4
+}

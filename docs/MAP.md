@@ -15,6 +15,16 @@
 | `docs/MAP.md` | 이 문서. 저장소 구조 안내 |
 | `results/metrics_summary.md` | 실험 5종 결과 요약표 |
 | `src/` | 데이터 구축·학습·평가 스크립트 |
+| `docs/DIRECTIONS_2026-12-06.md` | 방향성 5개(A~E) 구체화 — 실현 가능성·필요 데이터·2주 실행안 |
+| `docs/WORKLOG_2026-12-06.md` | 2026-12-06 작업 정리(평가 재구성·모델·프로그램·보고서, 재사용 교훈) |
+| `report/최종보고서_초안_2026-12-06.pdf` | 최종보고서 초안(A4 11쪽, 표지+초록 포함) |
+| `report/최종보고서_초안_2026-12-06.docx` | 같은 내용의 Word 판(편집용) |
+| `report/report_content_kr.py` | 보고서 본문 원본 — DOCX/PDF를 같은 원본에서 생성 |
+| `report/figs/` | 보고서 그림 7종 |
+| `app/stealth_lamp_watch.py` | 감시 프로그램(검출→규칙→CNN→추적→이벤트→HTML 리포트) |
+| `app/run_watch.bat` | 실행 런처(ASCII) |
+| `models/` | ONNX 배포 모델(차량 검출기 960px, 램프 CNN 96px) |
+| `src/lamp_features.py` | 등화 증거 특징·화질 게이트·3분류 규칙(공용 모듈) |
 
 ## 작업 흐름
 1. `src/build_dataset_from_generated_scenes.py` — 생성 장면/합성본에서 2클래스 데이터셋 구성

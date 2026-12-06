@@ -1,0 +1,19 @@
+{
+  "classes": {
+    "0": "vehicle"
+  },
+  "source": "D:\\Cache\\stealth_w4\\y26_1cls\\runs\\s1_1cls\\weights\\best.pt",
+  "onnx_960": {
+    "path": "vehicle_1cls_960.onnx",
+    "bytes": 10062356
+  },
+  "onnx_640": {
+    "path": "vehicle_1cls_640.onnx",
+    "bytes": 9852327
+  },
+  "coco_960": {
+    "path": "vehicle_coco_yolov8n_960.onnx",
+    "bytes": 13061143,
+    "classes": "coco(2,3,5,7=vehicle)"
+  }
+}
