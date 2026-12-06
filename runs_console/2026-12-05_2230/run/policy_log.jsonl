@@ -1,0 +1,12 @@
+{"frame_index": 8, "track_id": 1, "box": [437, 238, 465, 261], "state": "unknown", "action": "REVIEW", "reasons": ["R4"], "score": 0.0, "p_stack": null, "p_contrast": null}
+{"frame_index": 15, "track_id": 2, "box": [600, 351, 652, 398], "state": "unknown", "action": "REVIEW", "reasons": ["R4"], "score": 1.0, "p_stack": null, "p_contrast": null}
+{"frame_index": 15, "track_id": 3, "box": [366, 282, 402, 313], "state": "unknown", "action": "REVIEW", "reasons": ["R4"], "score": 0.0, "p_stack": null, "p_contrast": null}
+{"frame_index": 16, "track_id": 3, "box": [365, 284, 401, 313], "state": "unknown", "action": "REVIEW", "reasons": ["R4"], "score": 0.0, "p_stack": null, "p_contrast": null}
+{"frame_index": 16, "track_id": 4, "box": [676, 371, 719, 411], "state": "unknown", "action": "REVIEW", "reasons": ["R4"], "score": 0.0, "p_stack": null, "p_contrast": null}
+{"frame_index": 17, "track_id": 5, "box": [301, 208, 324, 229], "state": "unknown", "action": "REVIEW", "reasons": ["R4"], "score": 0.0, "p_stack": null, "p_contrast": null}
+{"frame_index": 17, "track_id": 6, "box": [331, 442, 385, 479], "state": "unknown", "action": "REVIEW", "reasons": ["R4"], "score": 0.491, "p_stack": null, "p_contrast": null}
+{"frame_index": 17, "track_id": 7, "box": [638, 396, 700, 434], "state": "on", "action": "HOLD", "reasons": ["R7"], "score": 1.0, "p_stack": 1.0, "p_contrast": 0.998}
+{"frame_index": 23, "track_id": 8, "box": [551, 199, 584, 236], "state": "unknown", "action": "REVIEW", "reasons": ["R4"], "score": 0.0, "p_stack": null, "p_contrast": null}
+{"frame_index": 30, "track_id": 9, "box": [515, 320, 563, 350], "state": "unknown", "action": "REVIEW", "reasons": ["R4"], "score": 0.0, "p_stack": null, "p_contrast": null}
+{"frame_index": 31, "track_id": 9, "box": [516, 322, 561, 350], "state": "unknown", "action": "REVIEW", "reasons": ["R4"], "score": 0.0, "p_stack": null, "p_contrast": null}
+{"frame_index": 31, "track_id": 10, "box": [369, 447, 412, 479], "state": "unknown", "action": "REVIEW", "reasons": ["R4"], "score": 0.0, "p_stack": null, "p_contrast": null}

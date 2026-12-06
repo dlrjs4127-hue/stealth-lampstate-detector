@@ -34,6 +34,7 @@ sys.path.insert(0, str(ROOT / "src"))
 import lamp_features as L  # noqa: E402
 from state_models import ContrastState, StackState, state_from_prob  # noqa: E402
 import error_policy as EP  # noqa: E402
+import privacy as PV  # noqa: E402
 
 IMG_EXT = (".png", ".jpg", ".jpeg", ".bmp")
 PARAMS = dict(L.DEFAULT_PARAMS)
@@ -212,6 +213,17 @@ def run(args):
     ann_dir = out_dir / "annotated"; ann_dir.mkdir(parents=True, exist_ok=True)
 
     global PARAMS
+    # 카메라 프로필이 있으면 게이트·모델·시점 기본값을 덮어쓴다
+    prof = {}
+    if getattr(args, "profile", "") and Path(args.profile).exists():
+        try:
+            prof = json.loads(Path(args.profile).read_text(encoding="utf-8")).get(args.camera, {})
+        except Exception:
+            prof = {}
+    if prof:
+        args.min_judge_width = int(prof.get("min_judge_width", args.min_judge_width))
+        args.state_model = prof.get("state_model", args.state_model)
+        args.view = prof.get("view", args.view)
     PARAMS = dict(L.DEFAULT_PARAMS, min_judge_width=args.min_judge_width)
     det = OnnxDetector(args.detector, imgsz=args.imgsz, conf=args.conf) if args.detector else None
     cnn = None if args.no_cnn else LampCNN(args.lamp_cnn)
@@ -385,8 +397,8 @@ def run(args):
             img = handle(img, p.stem, idx)
             if args.save_annotated:
                 safe = f"{p.parent.name}__{p.stem}".replace("[", "").replace("]", "").replace(" ", "_")
-                cv2.imencode(".jpg", img, [int(cv2.IMWRITE_JPEG_QUALITY), 88])[1].tofile(
-                    str(ann_dir / f"{safe}.jpg"))
+                out_img = PV.protect(img)[0] if args.privacy else img
+                PV.write_jpeg(ann_dir / f"{safe}.jpg", out_img, quality=88)
         n_units = len(frames)
 
     total = len(frame_rows)
@@ -421,7 +433,12 @@ def run(args):
         saved += 1
         name = f"r{it['frame_index']:05d}_t{it['track_id']}.jpg"
         it["crop"] = f"review/{name}"
-        cv2.imencode(".jpg", crop, [int(cv2.IMWRITE_JPEG_QUALITY), 90])[1].tofile(str(review_dir / name))
+        if args.privacy:
+            crop, n_plate = PV.protect(crop)
+            it["plate_masked"] = n_plate
+        PV.write_jpeg(review_dir / name, crop, quality=90)
+    summary["privacy"] = {"plate_masking": bool(args.privacy),
+                          "retention": PV.RETENTION, "policy": PV.POLICY_NOTE}
     (out_dir / "review_queue.jsonl").write_text(
         "\n".join(json.dumps(x, ensure_ascii=False) for x in review_items), encoding="utf-8")
     (out_dir / "policy_log.jsonl").write_text(
@@ -436,6 +453,21 @@ def run(args):
     with open(out_dir / "frames.csv", "w", newline="", encoding="utf-8") as fh:
         wcsv = _csv.DictWriter(fh, fieldnames=list(frame_rows[0].keys()) if frame_rows else ["frame"])
         wcsv.writeheader(); wcsv.writerows(frame_rows)
+    pol_a = summary.get("policy", {}).get("actions", {})
+    md_lines = [
+        f"# 판정 요약 — {summary['camera']}",
+        "",
+        f"- 입력: {summary['input']}",
+        f"- 프레임 {summary['units']} · 검출 사례 {summary['vehicles']}",
+        f"- 확정 ON {pol_a.get('CONFIRM_ON', 0)} · 확정 OFF {pol_a.get('CONFIRM_OFF', 0)} · "
+        f"검토 {pol_a.get('REVIEW', 0)} · 보류 {pol_a.get('HOLD', 0)} · 거부 {pol_a.get('REJECT', 0)}",
+        f"- 지연 평균 {summary['latency_mean_ms']}ms · p90 {summary['latency_p90_ms']}ms",
+        f"- 모델: {args.state_model} · 관측 게이트 {args.min_judge_width}px · 번호판 마스킹 {'적용' if args.privacy else '미적용'}",
+        "",
+        "> 본 산출물은 연구·검토용 참고자료이며 법적 효력이 없다. 확정 판정도 사람 검토를 대체하지 않는다.",
+        f"> {PV.retention_notice()}",
+    ]
+    (out_dir / "summary.md").write_text("\n".join(md_lines), encoding="utf-8")
     (out_dir / "report.html").write_text(render_html(summary, events, frame_rows), encoding="utf-8")
     (out_dir / "review.html").write_text(render_review(summary, review_items, args.camera or out_dir.name),
                                           encoding="utf-8")
@@ -547,6 +579,11 @@ def main():
     ap.add_argument("--stride", type=int, default=1)
     ap.add_argument("--camera", default="")
     ap.add_argument("--save-annotated", action="store_true", default=True)
+    ap.add_argument("--profile", default="",
+                    help="카메라 프로필 JSON 경로(configs/camera_profiles.json)")
+    ap.add_argument("--privacy", action="store_true", default=True,
+                    help="번호판 마스킹·메타데이터 제거(기본 켜짐)")
+    ap.add_argument("--no-privacy", dest="privacy", action="store_false")
     run(ap.parse_args())
 
 

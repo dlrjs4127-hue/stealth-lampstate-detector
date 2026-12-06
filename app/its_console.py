@@ -158,6 +158,8 @@ def run_job(job_id, camera, source, kind, opts):
                          no_cnn=False, combine="rescue", view="rear",
                          state_model=opts.get("state_model", "stack"),
                          min_judge_width=int(opts.get("gate", 60)),
+                         privacy=True,
+                         profile=str(ROOT / "configs" / "camera_profiles.json"),
                          conf=0.30, imgsz=960, fps=0, stride=1, camera=camera,
                          save_annotated=True)
         summary = pipeline_run(args)
@@ -167,6 +169,7 @@ def run_job(job_id, camera, source, kind, opts):
                   "annotated": [f"/files/{_safe(camera)}/run/annotated/{p.name}" for p in ann],
                   "report": f"/files/{_safe(camera)}/run/report.html",
                   "review": f"/files/{_safe(camera)}/run/review.html",
+                  "summary_md": f"/files/{_safe(camera)}/run/summary.md",
                   "finished": time.strftime("%H:%M:%S")}
         with JOB_LOCK:
             JOBS[job_id].update({"status": "done", "stage": "완료", "result": result})
@@ -214,6 +217,7 @@ th{color:var(--mut);font-weight:500} td:first-child,th:first-child{text-align:le
 .mut{color:var(--mut)} .err{color:var(--bad);white-space:pre-wrap;font-size:12px}
 </style>
 <header><h1>ITS 등화 판정 콘솔</h1><span id="hint">카메라를 고르고 분석을 실행하세요</span></header>
+<div style="padding:8px 22px;background:#1b2129;border-bottom:1px solid #28313b;color:#8b98a5;font-size:11.5px">연구·검토용 참고자료이며 <b style="color:#e6edf3">법적 효력이 없습니다</b>. 번호판 마스킹 기본 적용 · 보관 검토 30일 / 주석 7일 / 로그 90일 / 클립 7일 · 확정 판정도 사람 검토를 대체하지 않습니다.</div>
 <main>
 <aside>
   <h2>ITS 실시간 카메라</h2><div id="live"></div>

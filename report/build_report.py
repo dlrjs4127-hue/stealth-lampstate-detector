@@ -23,6 +23,7 @@ def merged_blocks():
     for b in C.BLOCKS:
         if b[0] == "h1" and b[1] == "5. 실험 결과":
             out.extend(A.BLOCKS_POLICY[:split])
+            out.extend(A.BLOCKS_LEGAL)
         if b[0] == "h1" and b[1] == "6. 논의":
             out.extend(A.BLOCKS_510)
             out.extend(A.BLOCKS_511)

@@ -1,0 +1,27 @@
+<!doctype html><html lang="ko"><meta charset="utf-8">
+<title>검토 큐 — 2026-12-05_2230</title>
+<style>
+body{font-family:-apple-system,'Malgun Gothic',sans-serif;background:#0f1216;color:#e6edf3;margin:24px}
+h1{font-size:18px} .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.item{background:#171c22;border:1px solid #28313b;border-radius:10px;padding:10px}
+.item img{width:100%;border-radius:6px;background:#000;min-height:70px}
+.meta{font-size:11.5px;color:#8b98a5;margin:6px 0} .meta b{color:#e6edf3}
+.btns button{margin-right:4px;font-size:11px;padding:4px 8px;border-radius:6px;border:1px solid #3d4b5a;background:#1f6feb;color:#fff;cursor:pointer}
+.done{opacity:.45} .cnt{color:#8b98a5;font-size:12px}
+</style>
+<h1>사람 검토 큐 · 2026-12-05_2230</h1>
+<p class="cnt">검토 11건 · 보류 1건 ·
+확정 ON 0건 ·
+확정 OFF 0건</p>
+<div class="grid"><div class="item" data-key="8_1"><img src="review/r00008_t1.jpg" alt=""><div class="meta"><b>REVIEW</b> · unknown · stack=- · contrast=-<br><span>너무 어두움</span></div><div class="btns"><button onclick="mark(this, 'off')">무등화</button><button onclick="mark(this, 'on')">점등</button><button onclick="mark(this, 'skip')">판정보류</button></div></div><div class="item" data-key="15_2"><img src="review/r00015_t2.jpg" alt=""><div class="meta"><b>REVIEW</b> · unknown · stack=- · contrast=-<br><span>너무 어두움</span></div><div class="btns"><button onclick="mark(this, 'off')">무등화</button><button onclick="mark(this, 'on')">점등</button><button onclick="mark(this, 'skip')">판정보류</button></div></div><div class="item" data-key="15_3"><img src="review/r00015_t3.jpg" alt=""><div class="meta"><b>REVIEW</b> · unknown · stack=- · contrast=-<br><span>너무 어두움</span></div><div class="btns"><button onclick="mark(this, 'off')">무등화</button><button onclick="mark(this, 'on')">점등</button><button onclick="mark(this, 'skip')">판정보류</button></div></div><div class="item" data-key="16_3"><img src="review/r00016_t3.jpg" alt=""><div class="meta"><b>REVIEW</b> · unknown · stack=- · contrast=-<br><span>너무 어두움</span></div><div class="btns"><button onclick="mark(this, 'off')">무등화</button><button onclick="mark(this, 'on')">점등</button><button onclick="mark(this, 'skip')">판정보류</button></div></div><div class="item" data-key="16_4"><img src="review/r00016_t4.jpg" alt=""><div class="meta"><b>REVIEW</b> · unknown · stack=- · contrast=-<br><span>너무 어두움</span></div><div class="btns"><button onclick="mark(this, 'off')">무등화</button><button onclick="mark(this, 'on')">점등</button><button onclick="mark(this, 'skip')">판정보류</button></div></div><div class="item" data-key="17_5"><img src="review/r00017_t5.jpg" alt=""><div class="meta"><b>REVIEW</b> · unknown · stack=- · contrast=-<br><span>너무 어두움</span></div><div class="btns"><button onclick="mark(this, 'off')">무등화</button><button onclick="mark(this, 'on')">점등</button><button onclick="mark(this, 'skip')">판정보류</button></div></div><div class="item" data-key="17_6"><img src="review/r00017_t6.jpg" alt=""><div class="meta"><b>REVIEW</b> · unknown · stack=- · contrast=-<br><span>너무 어두움</span></div><div class="btns"><button onclick="mark(this, 'off')">무등화</button><button onclick="mark(this, 'on')">점등</button><button onclick="mark(this, 'skip')">판정보류</button></div></div><div class="item" data-key="17_7"><img src="review/r00017_t7.jpg" alt=""><div class="meta"><b>HOLD</b> · on · stack=1.0 · contrast=0.998<br><span>추적 불안정(지속성 미확인)</span></div><div class="btns"><button onclick="mark(this, 'off')">무등화</button><button onclick="mark(this, 'on')">점등</button><button onclick="mark(this, 'skip')">판정보류</button></div></div><div class="item" data-key="23_8"><img src="review/r00023_t8.jpg" alt=""><div class="meta"><b>REVIEW</b> · unknown · stack=- · contrast=-<br><span>너무 어두움</span></div><div class="btns"><button onclick="mark(this, 'off')">무등화</button><button onclick="mark(this, 'on')">점등</button><button onclick="mark(this, 'skip')">판정보류</button></div></div><div class="item" data-key="30_9"><img src="review/r00030_t9.jpg" alt=""><div class="meta"><b>REVIEW</b> · unknown · stack=- · contrast=-<br><span>너무 어두움</span></div><div class="btns"><button onclick="mark(this, 'off')">무등화</button><button onclick="mark(this, 'on')">점등</button><button onclick="mark(this, 'skip')">판정보류</button></div></div><div class="item" data-key="31_9"><img src="review/r00031_t9.jpg" alt=""><div class="meta"><b>REVIEW</b> · unknown · stack=- · contrast=-<br><span>너무 어두움</span></div><div class="btns"><button onclick="mark(this, 'off')">무등화</button><button onclick="mark(this, 'on')">점등</button><button onclick="mark(this, 'skip')">판정보류</button></div></div><div class="item" data-key="31_10"><img src="review/r00031_t10.jpg" alt=""><div class="meta"><b>REVIEW</b> · unknown · stack=- · contrast=-<br><span>너무 어두움</span></div><div class="btns"><button onclick="mark(this, 'off')">무등화</button><button onclick="mark(this, 'on')">점등</button><button onclick="mark(this, 'skip')">판정보류</button></div></div></div>
+<script>
+async function mark(btn, label){
+  const item = btn.closest('.item');
+  const key = item.dataset.key;
+  item.classList.add('done');
+  try {
+    await fetch('/api/review', {method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({key:key, label:label, camera:'2026-12-05_2230'})});
+  } catch(e) {}
+}
+</script></html>
