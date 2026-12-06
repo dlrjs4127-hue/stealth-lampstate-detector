@@ -1,0 +1,25 @@
+{
+  "stamp": "20261206_2221",
+  "cameras": [
+    "[경부선] 서초",
+    "[수도권제1순환선] 판교분기점",
+    "[경부선] 달래내1",
+    "[경부선] 상적교"
+  ],
+  "detections": 1045,
+  "crops": 1045,
+  "sheets": 44,
+  "gate": 60,
+  "actions": {
+    "CONFIRM_ON": 11,
+    "CONFIRM_OFF": 0,
+    "REVIEW": 668,
+    "HOLD": 266,
+    "REJECT": 100
+  },
+  "states": {
+    "on": 209,
+    "off": 28,
+    "unknown": 808
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "input": "D:\\Desktop\\Aside\\독립심화\\stealth-lampstate-detector\\runs_audit\\20261206_2159\\frames\\_경부선__서초",
+  "camera": "[경부선] 서초",
+  "view": "front",
+  "detector": "vehicle_coco_yolov8n_960.onnx",
+  "lamp_cnn": "lamp_cnn_96.onnx",
+  "units": 87,
+  "vehicles": 490,
+  "on": 104,
+  "off": 27,
+  "unknown": 359,
+  "events": 0,
+  "latency_mean_ms": 356.8,
+  "latency_p90_ms": 398.1,
+  "created": "2026-12-06 22:00:39",
+  "policy": {
+    "actions": {
+      "HOLD": 162,
+      "REVIEW": 272,
+      "REJECT": 54,
+      "CONFIRM_ON": 2
+    },
+    "reasons": {
+      "R1": 154,
+      "R4": 253,
+      "R8": 56,
+      "R5": 17,
+      "R7": 8
+    },
+    "total": 490
+  },
+  "review_pending": 272,
+  "hold": 162,
+  "privacy": {
+    "plate_masking": true,
+    "retention": {
+      "review_crops_days": 30,
+      "annotated_days": 7,
+      "logs_days": 90,
+      "clips_days": 7
+    },
+    "policy": "본 산출물은 연구·검토 목적의 참고자료이며 법적 효력이 없다. 번호판은 판독 가능한 경우 마스킹되며, 원본 영상은 저장하지 않고 파생 크롭만 보관 기간(기본 30일) 후 파기한다."
+  }
+}

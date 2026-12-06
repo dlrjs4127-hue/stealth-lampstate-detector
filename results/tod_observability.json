@@ -1,0 +1,627 @@
+{
+  "sets_total": 73,
+  "by_hour": {
+    "1": {
+      "sets": 14,
+      "vehicles": 97,
+      "judgeable": 6,
+      "judgeable_ratio": 0.0619
+    },
+    "4": {
+      "sets": 12,
+      "vehicles": 68,
+      "judgeable": 2,
+      "judgeable_ratio": 0.0294
+    },
+    "15": {
+      "sets": 1,
+      "vehicles": 15,
+      "judgeable": 2,
+      "judgeable_ratio": 0.1333
+    },
+    "19": {
+      "sets": 15,
+      "vehicles": 410,
+      "judgeable": 30,
+      "judgeable_ratio": 0.0732
+    },
+    "20": {
+      "sets": 16,
+      "vehicles": 371,
+      "judgeable": 18,
+      "judgeable_ratio": 0.0485
+    },
+    "22": {
+      "sets": 15,
+      "vehicles": 272,
+      "judgeable": 12,
+      "judgeable_ratio": 0.0441
+    }
+  },
+  "rows": [
+    {
+      "set": "2026-11-20_1544",
+      "hour": 15,
+      "vehicles": 15,
+      "judgeable": 2,
+      "judgeable_ratio": 0.1333,
+      "width_p50": 47.0
+    },
+    {
+      "set": "2026-11-20_2000",
+      "hour": 20,
+      "vehicles": 30,
+      "judgeable": 0,
+      "judgeable_ratio": 0.0,
+      "width_p50": 27.5
+    },
+    {
+      "set": "2026-11-20_2230",
+      "hour": 22,
+      "vehicles": 23,
+      "judgeable": 0,
+      "judgeable_ratio": 0.0,
+      "width_p50": 30.0
+    },
+    {
+      "set": "2026-11-21_0130",
+      "hour": 1,
+      "vehicles": 8,
+      "judgeable": 0,
+      "judgeable_ratio": 0.0,
+      "width_p50": 24.5
+    },
+    {
+      "set": "2026-11-21_0430",
+      "hour": 4,
+      "vehicles": 9,
+      "judgeable": 0,
+      "judgeable_ratio": 0.0,
+      "width_p50": 21.0
+    },
+    {
+      "set": "2026-11-21_1900",
+      "hour": 19,
+      "vehicles": 27,
+      "judgeable": 2,
+      "judgeable_ratio": 0.0741,
+      "width_p50": 30.0
+    },
+    {
+      "set": "2026-11-21_2000",
+      "hour": 20,
+      "vehicles": 17,
+      "judgeable": 0,
+      "judgeable_ratio": 0.0,
+      "width_p50": 24.0
+    },
+    {
+      "set": "2026-11-21_2230",
+      "hour": 22,
+      "vehicles": 22,
+      "judgeable": 0,
+      "judgeable_ratio": 0.0,
+      "width_p50": 24.0
+    },
+    {
+      "set": "2026-11-22_0130",
+      "hour": 1,
+      "vehicles": 7,
+      "judgeable": 1,
+      "judgeable_ratio": 0.1429,
+      "width_p50": 22.0
+    },
+    {
+      "set": "2026-11-22_1900",
+      "hour": 19,
+      "vehicles": 27,
+      "judgeable": 0,
+      "judgeable_ratio": 0.0,
+      "width_p50": 26.0
+    },
+    {
+      "set": "2026-11-22_2000",
+      "hour": 20,
+      "vehicles": 22,
+      "judgeable": 1,
+      "judgeable_ratio": 0.0455,
+      "width_p50": 25.0
+    },
+    {
+      "set": "2026-11-22_2230",
+      "hour": 22,
+      "vehicles": 19,
+      "judgeable": 2,
+      "judgeable_ratio": 0.1053,
+      "width_p50": 23.0
+    },
+    {
+      "set": "2026-11-23_0130",
+      "hour": 1,
+      "vehicles": 8,
+      "judgeable": 2,
+      "judgeable_ratio": 0.25,
+      "width_p50": 35.0
+    },
+    {
+      "set": "2026-11-24_1900",
+      "hour": 19,
+      "vehicles": 38,
+      "judgeable": 2,
+      "judgeable_ratio": 0.0526,
+      "width_p50": 32.0
+    },
+    {
+      "set": "2026-11-24_2000",
+      "hour": 20,
+      "vehicles": 30,
+      "judgeable": 2,
+      "judgeable_ratio": 0.0667,
+      "width_p50": 26.5
+    },
+    {
+      "set": "2026-11-24_2230",
+      "hour": 22,
+      "vehicles": 25,
+      "judgeable": 3,
+      "judgeable_ratio": 0.12,
+      "width_p50": 30.0
+    },
+    {
+      "set": "2026-11-25_0130",
+      "hour": 1,
+      "vehicles": 7,
+      "judgeable": 0,
+      "judgeable_ratio": 0.0,
+      "width_p50": 18.0
+    },
+    {
+      "set": "2026-11-25_0430",
+      "hour": 4,
+      "vehicles": 12,
+      "judgeable": 0,
+      "judgeable_ratio": 0.0,
+      "width_p50": 25.0
+    },
+    {
+      "set": "2026-11-25_1900",
+      "hour": 19,
+      "vehicles": 23,
+      "judgeable": 3,
+      "judgeable_ratio": 0.1304,
+      "width_p50": 35.0
+    },
+    {
+      "set": "2026-11-25_2000",
+      "hour": 20,
+      "vehicles": 27,
+      "judgeable": 2,
+      "judgeable_ratio": 0.0741,
+      "width_p50": 21.0
+    },
+    {
+      "set": "2026-11-25_2230",
+      "hour": 22,
+      "vehicles": 26,
+      "judgeable": 0,
+      "judgeable_ratio": 0.0,
+      "width_p50": 24.5
+    },
+    {
+      "set": "2026-11-26_0130",
+      "hour": 1,
+      "vehicles": 7,
+      "judgeable": 0,
+      "judgeable_ratio": 0.0,
+      "width_p50": 30.0
+    },
+    {
+      "set": "2026-11-26_0430",
+      "hour": 4,
+      "vehicles": 6,
+      "judgeable": 0,
+      "judgeable_ratio": 0.0,
+      "width_p50": 34.5
+    },
+    {
+      "set": "2026-11-26_1900",
+      "hour": 19,
+      "vehicles": 27,
+      "judgeable": 2,
+      "judgeable_ratio": 0.0741,
+      "width_p50": 35.0
+    },
+    {
+      "set": "2026-11-26_2000",
+      "hour": 20,
+      "vehicles": 19,
+      "judgeable": 0,
+      "judgeable_ratio": 0.0,
+      "width_p50": 28.0
+    },
+    {
+      "set": "2026-11-26_2230",
+      "hour": 22,
+      "vehicles": 17,
+      "judgeable": 2,
+      "judgeable_ratio": 0.1176,
+      "width_p50": 23.0
+    },
+    {
+      "set": "2026-11-27_0130",
+      "hour": 1,
+      "vehicles": 9,
+      "judgeable": 0,
+      "judgeable_ratio": 0.0,
+      "width_p50": 23.0
+    },
+    {
+      "set": "2026-11-27_0430",
+      "hour": 4,
+      "vehicles": 7,
+      "judgeable": 1,
+      "judgeable_ratio": 0.1429,
+      "width_p50": 39.0
+    },
+    {
+      "set": "2026-11-27_1900",
+      "hour": 19,
+      "vehicles": 26,
+      "judgeable": 4,
+      "judgeable_ratio": 0.1538,
+      "width_p50": 37.0
+    },
+    {
+      "set": "2026-11-27_2000",
+      "hour": 20,
+      "vehicles": 21,
+      "judgeable": 3,
+      "judgeable_ratio": 0.1429,
+      "width_p50": 30.0
+    },
+    {
+      "set": "2026-11-27_2230",
+      "hour": 22,
+      "vehicles": 18,
+      "judgeable": 0,
+      "judgeable_ratio": 0.0,
+      "width_p50": 27.0
+    },
+    {
+      "set": "2026-11-28_0130",
+      "hour": 1,
+      "vehicles": 12,
+      "judgeable": 1,
+      "judgeable_ratio": 0.0833,
+      "width_p50": 24.0
+    },
+    {
+      "set": "2026-11-28_0430",
+      "hour": 4,
+      "vehicles": 7,
+      "judgeable": 0,
+      "judgeable_ratio": 0.0,
+      "width_p50": 23.0
+    },
+    {
+      "set": "2026-11-28_1900",
+      "hour": 19,
+      "vehicles": 41,
+      "judgeable": 3,
+      "judgeable_ratio": 0.0732,
+      "width_p50": 31.0
+    },
+    {
+      "set": "2026-11-28_2000",
+      "hour": 20,
+      "vehicles": 30,
+      "judgeable": 1,
+      "judgeable_ratio": 0.0333,
+      "width_p50": 27.5
+    },
+    {
+      "set": "2026-11-28_2230",
+      "hour": 22,
+      "vehicles": 22,
+      "judgeable": 1,
+      "judgeable_ratio": 0.0455,
+      "width_p50": 24.5
+    },
+    {
+      "set": "2026-11-29_0130",
+      "hour": 1,
+      "vehicles": 10,
+      "judgeable": 0,
+      "judgeable_ratio": 0.0,
+      "width_p50": 26.0
+    },
+    {
+      "set": "2026-11-29_0430",
+      "hour": 4,
+      "vehicles": 5,
+      "judgeable": 0,
+      "judgeable_ratio": 0.0,
+      "width_p50": 19.0
+    },
+    {
+      "set": "2026-11-29_1900",
+      "hour": 19,
+      "vehicles": 23,
+      "judgeable": 0,
+      "judgeable_ratio": 0.0,
+      "width_p50": 28.0
+    },
+    {
+      "set": "2026-11-29_2000",
+      "hour": 20,
+      "vehicles": 28,
+      "judgeable": 2,
+      "judgeable_ratio": 0.0714,
+      "width_p50": 28.5
+    },
+    {
+      "set": "2026-11-29_2230",
+      "hour": 22,
+      "vehicles": 20,
+      "judgeable": 0,
+      "judgeable_ratio": 0.0,
+      "width_p50": 25.0
+    },
+    {
+      "set": "2026-11-30_0130",
+      "hour": 1,
+      "vehicles": 5,
+      "judgeable": 0,
+      "judgeable_ratio": 0.0,
+      "width_p50": 16.0
+    },
+    {
+      "set": "2026-11-30_0430",
+      "hour": 4,
+      "vehicles": 5,
+      "judgeable": 0,
+      "judgeable_ratio": 0.0,
+      "width_p50": 15.0
+    },
+    {
+      "set": "2026-11-30_2000",
+      "hour": 20,
+      "vehicles": 20,
+      "judgeable": 1,
+      "judgeable_ratio": 0.05,
+      "width_p50": 29.0
+    },
+    {
+      "set": "2026-11-30_2230",
+      "hour": 22,
+      "vehicles": 21,
+      "judgeable": 3,
+      "judgeable_ratio": 0.1429,
+      "width_p50": 28.0
+    },
+    {
+      "set": "2026-12-01_0130",
+      "hour": 1,
+      "vehicles": 6,
+      "judgeable": 1,
+      "judgeable_ratio": 0.1667,
+      "width_p50": 27.5
+    },
+    {
+      "set": "2026-12-01_0430",
+      "hour": 4,
+      "vehicles": 1,
+      "judgeable": 0,
+      "judgeable_ratio": 0.0,
+      "width_p50": 27.0
+    },
+    {
+      "set": "2026-12-01_1900",
+      "hour": 19,
+      "vehicles": 31,
+      "judgeable": 4,
+      "judgeable_ratio": 0.129,
+      "width_p50": 32.0
+    },
+    {
+      "set": "2026-12-01_2000",
+      "hour": 20,
+      "vehicles": 28,
+      "judgeable": 3,
+      "judgeable_ratio": 0.1071,
+      "width_p50": 29.0
+    },
+    {
+      "set": "2026-12-01_2230",
+      "hour": 22,
+      "vehicles": 15,
+      "judgeable": 0,
+      "judgeable_ratio": 0.0,
+      "width_p50": 20.0
+    },
+    {
+      "set": "2026-12-02_0130",
+      "hour": 1,
+      "vehicles": 7,
+      "judgeable": 0,
+      "judgeable_ratio": 0.0,
+      "width_p50": 22.0
+    },
+    {
+      "set": "2026-12-02_0430",
+      "hour": 4,
+      "vehicles": 8,
+      "judgeable": 1,
+      "judgeable_ratio": 0.125,
+      "width_p50": 23.5
+    },
+    {
+      "set": "2026-12-02_1900",
+      "hour": 19,
+      "vehicles": 37,
+      "judgeable": 2,
+      "judgeable_ratio": 0.0541,
+      "width_p50": 28.0
+    },
+    {
+      "set": "2026-12-02_2000",
+      "hour": 20,
+      "vehicles": 24,
+      "judgeable": 2,
+      "judgeable_ratio": 0.0833,
+      "width_p50": 30.5
+    },
+    {
+      "set": "2026-12-02_2230",
+      "hour": 22,
+      "vehicles": 10,
+      "judgeable": 0,
+      "judgeable_ratio": 0.0,
+      "width_p50": 27.0
+    },
+    {
+      "set": "2026-12-03_0130",
+      "hour": 1,
+      "vehicles": 3,
+      "judgeable": 0,
+      "judgeable_ratio": 0.0,
+      "width_p50": 34.0
+    },
+    {
+      "set": "2026-12-03_0430",
+      "hour": 4,
+      "vehicles": 0,
+      "judgeable": 0,
+      "judgeable_ratio": 0.0,
+      "width_p50": 0.0
+    },
+    {
+      "set": "2026-12-03_1900",
+      "hour": 19,
+      "vehicles": 33,
+      "judgeable": 4,
+      "judgeable_ratio": 0.1212,
+      "width_p50": 29.0
+    },
+    {
+      "set": "2026-12-03_2000",
+      "hour": 20,
+      "vehicles": 20,
+      "judgeable": 0,
+      "judgeable_ratio": 0.0,
+      "width_p50": 26.5
+    },
+    {
+      "set": "2026-12-03_2230",
+      "hour": 22,
+      "vehicles": 16,
+      "judgeable": 1,
+      "judgeable_ratio": 0.0625,
+      "width_p50": 23.0
+    },
+    {
+      "set": "2026-12-04_0130",
+      "hour": 1,
+      "vehicles": 6,
+      "judgeable": 0,
+      "judgeable_ratio": 0.0,
+      "width_p50": 16.5
+    },
+    {
+      "set": "2026-12-04_0430",
+      "hour": 4,
+      "vehicles": 5,
+      "judgeable": 0,
+      "judgeable_ratio": 0.0,
+      "width_p50": 21.0
+    },
+    {
+      "set": "2026-12-04_1900",
+      "hour": 19,
+      "vehicles": 18,
+      "judgeable": 1,
+      "judgeable_ratio": 0.0556,
+      "width_p50": 26.5
+    },
+    {
+      "set": "2026-12-04_1911",
+      "hour": 19,
+      "vehicles": 22,
+      "judgeable": 1,
+      "judgeable_ratio": 0.0455,
+      "width_p50": 26.5
+    },
+    {
+      "set": "2026-12-04_2000",
+      "hour": 20,
+      "vehicles": 25,
+      "judgeable": 0,
+      "judgeable_ratio": 0.0,
+      "width_p50": 24.0
+    },
+    {
+      "set": "2026-12-04_2230",
+      "hour": 22,
+      "vehicles": 15,
+      "judgeable": 0,
+      "judgeable_ratio": 0.0,
+      "width_p50": 23.0
+    },
+    {
+      "set": "2026-12-05_1900",
+      "hour": 19,
+      "vehicles": 5,
+      "judgeable": 0,
+      "judgeable_ratio": 0.0,
+      "width_p50": 37.0
+    },
+    {
+      "set": "2026-12-05_2000",
+      "hour": 20,
+      "vehicles": 4,
+      "judgeable": 0,
+      "judgeable_ratio": 0.0,
+      "width_p50": 45.5
+    },
+    {
+      "set": "2026-12-05_2230",
+      "hour": 22,
+      "vehicles": 3,
+      "judgeable": 0,
+      "judgeable_ratio": 0.0,
+      "width_p50": 48.0
+    },
+    {
+      "set": "2026-12-06_0130",
+      "hour": 1,
+      "vehicles": 2,
+      "judgeable": 1,
+      "judgeable_ratio": 0.5,
+      "width_p50": 54.5
+    },
+    {
+      "set": "2026-12-06_0430",
+      "hour": 4,
+      "vehicles": 3,
+      "judgeable": 0,
+      "judgeable_ratio": 0.0,
+      "width_p50": 47.0
+    },
+    {
+      "set": "2026-12-06_1900",
+      "hour": 19,
+      "vehicles": 32,
+      "judgeable": 2,
+      "judgeable_ratio": 0.0625,
+      "width_p50": 30.5
+    },
+    {
+      "set": "2026-12-06_2000",
+      "hour": 20,
+      "vehicles": 26,
+      "judgeable": 1,
+      "judgeable_ratio": 0.0385,
+      "width_p50": 25.5
+    }
+  ]
+}

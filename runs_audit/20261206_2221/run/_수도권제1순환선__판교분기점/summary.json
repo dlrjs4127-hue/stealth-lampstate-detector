@@ -1,0 +1,42 @@
+{
+  "input": "D:\\Desktop\\Aside\\독립심화\\stealth-lampstate-detector\\runs_audit\\20261206_2221\\frames\\_수도권제1순환선__판교분기점",
+  "camera": "[수도권제1순환선] 판교분기점",
+  "view": "front",
+  "detector": "vehicle_coco_yolov8n_960.onnx",
+  "lamp_cnn": "lamp_cnn_96.onnx",
+  "units": 88,
+  "vehicles": 135,
+  "on": 13,
+  "off": 1,
+  "unknown": 121,
+  "events": 0,
+  "latency_mean_ms": 343.4,
+  "latency_p90_ms": 382.4,
+  "created": "2026-12-06 22:23:35",
+  "policy": {
+    "actions": {
+      "REJECT": 22,
+      "REVIEW": 108,
+      "HOLD": 5
+    },
+    "reasons": {
+      "R8": 22,
+      "R4": 107,
+      "R1": 5,
+      "R5": 1
+    },
+    "total": 135
+  },
+  "review_pending": 108,
+  "hold": 5,
+  "privacy": {
+    "plate_masking": true,
+    "retention": {
+      "review_crops_days": 30,
+      "annotated_days": 7,
+      "logs_days": 90,
+      "clips_days": 7
+    },
+    "policy": "본 산출물은 연구·검토 목적의 참고자료이며 법적 효력이 없다. 번호판은 판독 가능한 경우 마스킹되며, 원본 영상은 저장하지 않고 파생 크롭만 보관 기간(기본 30일) 후 파기한다."
+  }
+}

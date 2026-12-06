@@ -1,0 +1,23 @@
+{
+  "stamp": "20261206_2159",
+  "cameras": [
+    "[경부선] 서초",
+    "[수도권제1순환선] 판교분기점"
+  ],
+  "detections": 603,
+  "crops": 603,
+  "sheets": 26,
+  "gate": 60,
+  "actions": {
+    "CONFIRM_ON": 2,
+    "CONFIRM_OFF": 0,
+    "REVIEW": 368,
+    "HOLD": 164,
+    "REJECT": 69
+  },
+  "states": {
+    "on": 108,
+    "off": 28,
+    "unknown": 467
+  }
+}
