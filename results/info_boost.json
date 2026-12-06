@@ -1,0 +1,82 @@
+{
+  "A_frame_upscale": {
+    "원본 720x480": {
+      "detections": 76,
+      "judgeable": 5,
+      "judgeable_ratio": 0.066
+    },
+    "2배 업스케일": {
+      "detections": 80,
+      "judgeable": 6,
+      "judgeable_ratio": 0.075
+    },
+    "2.67배(1920)": {
+      "detections": 77,
+      "judgeable": 5,
+      "judgeable_ratio": 0.065
+    }
+  },
+  "B_tta": {
+    "base": {
+      "on_acc": 0.8936,
+      "off_acc": 0.9468,
+      "balanced_acc": 0.9202
+    },
+    "tta": {
+      "on_acc": 0.883,
+      "off_acc": 0.9468,
+      "balanced_acc": 0.9149
+    },
+    "agreement": 0.995
+  },
+  "C_temporal": {
+    "frames": 60,
+    "groups": 20,
+    "raw_frame_diff": 2.66,
+    "avg3_frame_diff": 3.72,
+    "noise_reduction_pct": -39.7
+  },
+  "D_photometry": {
+    "test_mean_peak_ratio": 2.196,
+    "control_mean_peak_ratio": 1.794,
+    "control_on_vs_off": {
+      "on": 1.73,
+      "off": 1.858
+    },
+    "test_on_vs_off": {
+      "on": 2.24,
+      "off": 2.151
+    }
+  },
+  "F_transformer": {
+    "model": "CLIP ViT-B/32 (ONNX) + logistic probe",
+    "dim": 512,
+    "test": {
+      "on_acc": 1.0,
+      "off_acc": 0.9894,
+      "balanced_acc": 0.9947
+    },
+    "test_dark_0.4": {
+      "on_acc": 0.766,
+      "off_acc": 0.9787,
+      "balanced_acc": 0.8723
+    },
+    "control": {
+      "on_acc": 0.35,
+      "off_acc": 0.65,
+      "balanced_acc": 0.5
+    }
+  },
+  "G_temporal_logodds": {
+    "frames": 45,
+    "decisions": 54,
+    "raw_on_ratio": 0.537,
+    "cum_on_ratio": 0.463,
+    "note": "트랙 ID 없이 프레임 내 순번으로 누적한 근사치(상한 추정)"
+  },
+  "H_static_noise": {
+    "raw_patch_std": 49.74,
+    "avg3_patch_std": 49.74,
+    "reduction_pct": 0.0
+  }
+}

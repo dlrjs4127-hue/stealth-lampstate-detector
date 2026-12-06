@@ -32,7 +32,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(ROOT / "src"))
 import lamp_features as L  # noqa: E402
-from state_models import ContrastState, StackState, state_from_prob  # noqa: E402
+from state_models import ContrastState, StackState, ClipState, state_from_prob  # noqa: E402
 import error_policy as EP  # noqa: E402
 import privacy as PV  # noqa: E402
 from plate_masking import PlateDetector, protect as plate_protect  # noqa: E402
@@ -237,6 +237,7 @@ def run(args):
     except Exception:
         stack = None
     plate_det = PlateDetector() if args.privacy else None
+    clip_state = ClipState() if args.state_model == "clip" else None
     tracker = IoUTracker()
     judge = EventJudge(EventConfig())
     events, frame_rows, lat, det_log = [], [], [], []
@@ -291,6 +292,11 @@ def run(args):
                 state = state_from_prob(p_contrast)
                 why = "contrast"
                 d_extra = {}
+            elif args.state_model == "clip" and clip_state is not None and clip_state.ok:
+                p_clip = clip_state.p_on(crop)
+                state = state_from_prob(p_clip)
+                why = "clip"
+                d_extra = {"p_clip": round(p_clip, 3)}
             elif args.state_model == "cnn" and p_on is not None:
                 state = state_from_prob(p_on)
                 why = "cnn"
@@ -569,7 +575,7 @@ def main():
     ap.add_argument("--lamp-cnn", default=str(ROOT / "models" / "lamp_cnn_96.onnx"))
     ap.add_argument("--no-cnn", action="store_true", help="보조 CNN 없이 규칙만 사용")
     ap.add_argument("--state-model", default="stack",
-                    choices=["rule", "cnn", "contrast", "stack", "auto"],
+                    choices=["rule", "cnn", "contrast", "stack", "auto", "clip"],
                     help="등화 상태 모델 (기본 stack: CNN+대비 결합, auto: 어두우면 밝기정규화 CNN)")
     ap.add_argument("--combine", default="rescue", choices=["rule", "cnn", "or", "and", "rescue"],
                     help="규칙·CNN 결합 방식 (기본 or: 하나라도 점등 증거면 ON)")

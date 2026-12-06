@@ -29,6 +29,7 @@ def merged_blocks():
             out.extend(A.BLOCKS_510)
             out.extend(A.BLOCKS_511)
             out.extend(A.BLOCKS_POLICY[split:])
+            out.extend(A.BLOCKS_INFOBOOST)
         if b[0] == "h1" and b[1] == "7. 결론":
             out.extend(A.BLOCKS_7)
             out.append(("h1", "8. 결론"))

@@ -1,0 +1,60 @@
+{
+  "stack_weights": [
+    3.4681752675570414,
+    0.40120915974710625,
+    -0.005184299999756189
+  ],
+  "conditions": {
+    "test": {
+      "clip": {
+        "on_acc": 1.0,
+        "off_acc": 0.9894,
+        "balanced_acc": 0.9947
+      },
+      "contrast": {
+        "on_acc": 0.7872,
+        "off_acc": 0.7553,
+        "balanced_acc": 0.7713
+      },
+      "stack": {
+        "on_acc": 0.9894,
+        "off_acc": 0.9894,
+        "balanced_acc": 0.9894
+      }
+    },
+    "test_dark_0.4": {
+      "clip": {
+        "on_acc": 0.766,
+        "off_acc": 0.9787,
+        "balanced_acc": 0.8723
+      },
+      "contrast": {
+        "on_acc": 0.0957,
+        "off_acc": 0.9787,
+        "balanced_acc": 0.5372
+      },
+      "stack": {
+        "on_acc": 0.734,
+        "off_acc": 1.0,
+        "balanced_acc": 0.867
+      }
+    }
+  },
+  "control": {
+    "clip": {
+      "on_acc": 0.35,
+      "off_acc": 0.65,
+      "balanced_acc": 0.5
+    },
+    "contrast": {
+      "on_acc": 0.6,
+      "off_acc": 0.9,
+      "balanced_acc": 0.75
+    },
+    "stack": {
+      "on_acc": 0.3,
+      "off_acc": 0.65,
+      "balanced_acc": 0.475
+    }
+  }
+}

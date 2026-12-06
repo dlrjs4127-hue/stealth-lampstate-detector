@@ -65,3 +65,42 @@ def state_from_prob(p, on_th=0.60, off_th=0.35):
     if p <= off_th:
         return "off"
     return "unknown"
+
+
+class ClipState:
+    """CLIP ViT-B/32 비전 인코더 + 선형 프로브 (트랜스포머 특징).
+
+    모델 파일이 없으면 조용히 비활성화된다(용량 352MB, 저장소에 커밋하지 않는다).
+    경로 우선순위: 환경변수 CLIP_ONNX → D:\\Cache\\plate_models\\clip_vision.onnx
+    """
+
+    def __init__(self, onnx_path=None, probe_path=None):
+        import os
+        import onnxruntime as ort
+        cand = [onnx_path, os.environ.get("CLIP_ONNX"), r"D:\Cache\plate_models\clip_vision.onnx"]
+        self.path = next((c for c in cand if c and Path(c).exists()), None)
+        self.ok = False
+        if self.path is None:
+            return
+        m = json.loads((Path(probe_path) if probe_path else MODELS / "clip_stack_model.json").read_text(encoding="utf-8"))
+        pr = m["probe"]
+        self.w = np.array(pr["w"], dtype=np.float64)
+        self.mu = np.array(pr["mu"], dtype=np.float64)
+        self.sd = np.array(pr["sd"], dtype=np.float64)
+        so = ort.SessionOptions(); so.log_severity_level = 3
+        self.sess = ort.InferenceSession(self.path, sess_options=so, providers=["CPUExecutionProvider"])
+        self.inp = self.sess.get_inputs()[0].name
+        self.ok = True
+
+    def p_on(self, crop):
+        if not self.ok or crop is None or crop.size == 0:
+            return 0.5
+        import cv2
+        mean = np.array([0.48145466, 0.4578275, 0.40821073], np.float32)
+        std = np.array([0.26862954, 0.26130258, 0.27577711], np.float32)
+        x = cv2.resize(crop, (224, 224), interpolation=cv2.INTER_AREA)[:, :, ::-1].astype(np.float32) / 255.0
+        x = ((x - mean) / std).transpose(2, 0, 1)[None]
+        feat = np.asarray(self.sess.run(None, {self.inp: x})[0]).reshape(1, -1)
+        z = (feat[0] - self.mu) / self.sd
+        z = np.append(z, 1.0)
+        return float(_sigmoid(z @ self.w))
