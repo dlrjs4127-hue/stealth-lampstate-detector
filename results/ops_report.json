@@ -1,0 +1,74 @@
+{
+  "runs": 4,
+  "vehicles_total": 981,
+  "confirmed_total": 1,
+  "candidate_total": 896,
+  "confirm_rate": 0.001,
+  "candidate_rate": 0.9134,
+  "rows": [
+    {
+      "camera": "2026-12-04_2000",
+      "run": "2026-12-04_2000",
+      "vehicles": 76,
+      "confirmed": 0,
+      "confirm_rate": 0.0,
+      "candidate": 75,
+      "candidate_rate": 0.9868,
+      "candidate_ci95": [
+        0.929,
+        0.998
+      ],
+      "reject": 1,
+      "latency_p90_ms": 294.1,
+      "model": "rear/policy"
+    },
+    {
+      "camera": "2026-12-05_2230",
+      "run": "2026-12-05_2230",
+      "vehicles": 12,
+      "confirmed": 0,
+      "confirm_rate": 0.0,
+      "candidate": 12,
+      "candidate_rate": 1.0,
+      "candidate_ci95": [
+        0.757,
+        1.0
+      ],
+      "reject": 0,
+      "latency_p90_ms": 196.2,
+      "model": "rear/policy"
+    },
+    {
+      "camera": "[경부선] 서초",
+      "run": "서초_policy",
+      "vehicles": 508,
+      "confirmed": 1,
+      "confirm_rate": 0.002,
+      "candidate": 486,
+      "candidate_rate": 0.9567,
+      "candidate_ci95": [
+        0.935,
+        0.971
+      ],
+      "reject": 21,
+      "latency_p90_ms": 436.9,
+      "model": "auto/policy"
+    },
+    {
+      "camera": "[수도권제1순환선] 판교분기점",
+      "run": "판교_policy",
+      "vehicles": 385,
+      "confirmed": 0,
+      "confirm_rate": 0.0,
+      "candidate": 323,
+      "candidate_rate": 0.839,
+      "candidate_ci95": [
+        0.799,
+        0.872
+      ],
+      "reject": 62,
+      "latency_p90_ms": 554.9,
+      "model": "auto/policy"
+    }
+  ]
+}

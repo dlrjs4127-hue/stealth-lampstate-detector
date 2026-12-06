@@ -1,0 +1,29 @@
+{
+  "weights": "D:\\Cache\\plate_models\\clip_torch\\pytorch_model.bin",
+  "exists": true,
+  "load_missing": 0,
+  "load_unexpected": 1,
+  "train_images": 600,
+  "epochs": 2,
+  "lr": 5e-05,
+  "frozen": "all but last encoder layer + post_layernorm",
+  "epoch_1_loss": 0.5073,
+  "epoch_1_seconds": 58.7,
+  "epoch_2_loss": 0.1664,
+  "epoch_2_seconds": 121.6,
+  "test": {
+    "on_acc": 0.8511,
+    "off_acc": 1.0,
+    "balanced_acc": 0.9255
+  },
+  "test_dark_0.4": {
+    "on_acc": 0.5957,
+    "off_acc": 1.0,
+    "balanced_acc": 0.7979
+  },
+  "control": {
+    "on_acc": 0.1,
+    "off_acc": 0.95,
+    "balanced_acc": 0.525
+  }
+}

@@ -1,6 +1,63 @@
 {
-  "_note": "카메라별 운영 파라미터. 콘솔/CLI에서 --profile 로 전달하면 해당 카메라 이름의 값이 우선한다.",
-  "[경부선] 서초": { "min_judge_width": 60, "state_model": "stack", "view": "rear" },
-  "[경부선] 달래내1": { "min_judge_width": 50, "state_model": "auto", "view": "rear" },
-  "[수도권제1순환선] 판교분기점": { "min_judge_width": 60, "state_model": "stack", "view": "rear" }
+  "_note": "auto_profile.py 로 자동 생성·병합. 카메라별 게이트/시점/모델.",
+  "[경부선] 서초": {
+    "min_judge_width": 30,
+    "view": "front",
+    "state_model": "stack"
+  },
+  "[경부선] 달래내1": {
+    "min_judge_width": 40,
+    "view": "auto",
+    "state_model": "stack"
+  },
+  "[수도권제1순환선] 판교분기점": {
+    "min_judge_width": 30,
+    "view": "front",
+    "state_model": "stack"
+  },
+  "[경부선] 금현동": {
+    "min_judge_width": 30,
+    "view": "auto",
+    "state_model": "stack"
+  },
+  "[경부선] 달래내2": {
+    "min_judge_width": 30,
+    "view": "rear",
+    "state_model": "stack"
+  },
+  "[경부선] 삼평터널(서울)": {
+    "min_judge_width": 30,
+    "view": "rear",
+    "state_model": "stack"
+  },
+  "[경부선] 상적교": {
+    "min_judge_width": 30,
+    "view": "rear",
+    "state_model": "stack"
+  },
+  "[경부선] 양재": {
+    "min_judge_width": 30,
+    "view": "rear",
+    "state_model": "stack"
+  },
+  "[경부선] 원지동": {
+    "min_judge_width": 30,
+    "view": "auto",
+    "state_model": "stack"
+  },
+  "[경부선] 판교3": {
+    "min_judge_width": 30,
+    "view": "auto",
+    "state_model": "stack"
+  },
+  "[경부선] 판교분기점": {
+    "min_judge_width": 30,
+    "view": "front",
+    "state_model": "stack"
+  },
+  "[수도권제1순환선] 성남": {
+    "min_judge_width": 40,
+    "view": "rear",
+    "state_model": "stack"
+  }
 }

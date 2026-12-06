@@ -1,0 +1,42 @@
+{
+  "tracks": 19,
+  "decisions_raw": 274,
+  "decisions_smoothed": 276,
+  "raw_flips": 0,
+  "smoothed_flips": 0,
+  "raw_flip_rate": 0.0,
+  "smoothed_flip_rate": 0.0,
+  "flip_reduction_pct": 0.0,
+  "example_tracks": [
+    {
+      "track": 1,
+      "len": 21,
+      "raw_flips": 0,
+      "smooth_flips": 0
+    },
+    {
+      "track": 2,
+      "len": 7,
+      "raw_flips": 0,
+      "smooth_flips": 0
+    },
+    {
+      "track": 3,
+      "len": 4,
+      "raw_flips": 0,
+      "smooth_flips": 0
+    },
+    {
+      "track": 11,
+      "len": 7,
+      "raw_flips": 0,
+      "smooth_flips": 0
+    },
+    {
+      "track": 13,
+      "len": 5,
+      "raw_flips": 0,
+      "smooth_flips": 0
+    }
+  ]
+}
