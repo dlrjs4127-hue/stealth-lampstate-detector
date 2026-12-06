@@ -1,0 +1,16 @@
+{
+  "input": "D:\\Desktop\\Aside\\독립심화\\stealth-lampstate-detector\\runs_console\\_수도권제1순환선_판교분기점\\frames",
+  "camera": "[수도권제1순환선] 판교분기점",
+  "view": "rear",
+  "detector": "vehicle_coco_yolov8n_960.onnx",
+  "lamp_cnn": "lamp_cnn_96.onnx",
+  "units": 88,
+  "vehicles": 105,
+  "on": 0,
+  "off": 0,
+  "unknown": 105,
+  "events": 0,
+  "latency_mean_ms": 361.5,
+  "latency_p90_ms": 436.8,
+  "created": "2026-12-06 19:13:50"
+}

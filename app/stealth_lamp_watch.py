@@ -214,8 +214,8 @@ def run(args):
     PARAMS = dict(L.DEFAULT_PARAMS, min_judge_width=args.min_judge_width)
     det = OnnxDetector(args.detector, imgsz=args.imgsz, conf=args.conf) if args.detector else None
     cnn = None if args.no_cnn else LampCNN(args.lamp_cnn)
-    contrast = ContrastState() if args.state_model in ("contrast", "stack") else None
-    stack = StackState() if args.state_model == "stack" else None
+    contrast = ContrastState() if args.state_model in ("contrast", "stack", "auto") else None
+    stack = StackState() if args.state_model in ("stack", "auto") else None
     tracker = IoUTracker()
     judge = EventJudge(EventConfig())
     events, frame_rows, lat, det_log = [], [], [], []
@@ -226,18 +226,39 @@ def run(args):
         dets = det(img) if det else []
         rows = []
         for d in dets:
+            # 게이트는 패딩 전 원래 박스 폭으로 판정한다(패딩 때문에 임계가 희석되지 않도록)
+            box_w = d["box"][2] - d["box"][0]
             crop = L.crop_with_pad(img, d["box"])
             f = L.lamp_features(crop)
             state, score, why = L.decide(f, view=args.view, p=PARAMS)
             p_on = cnn.p_on(crop) if cnn is not None else None
             # 화면에서 등화를 분해할 수 없는 크기면 CNN으로도 뒤집지 않는다(판정 보류 유지)
+            if args.min_judge_width and box_w < args.min_judge_width:
+                why = "too_far_for_state"
+                state = "unknown"
             if why in ("too_far_for_state", "crop_too_small"):
                 p_on = cnn.p_on(crop) if cnn is not None else None
                 d.update({"state": "unknown", "score": score, "reason": why, "p_on": p_on})
                 rows.append(d)
                 continue
             p_contrast = contrast.p_on(crop) if contrast is not None else None
-            if args.state_model == "stack" and p_on is not None and p_contrast is not None:
+            if args.state_model == "auto":
+                mean_v = float(cv2.cvtColor(crop, cv2.COLOR_BGR2GRAY).mean()) if crop is not None and crop.size else 0.0
+                if mean_v < 45 and cnn is not None:
+                    g = cv2.cvtColor(crop, cv2.COLOR_BGR2GRAY)
+                    m = float(g.mean()) + 1e-6
+                    crop_bn = np.clip(crop.astype(np.float32) * (100.0 / m), 0, 255).astype(np.uint8)
+                    p_bn = cnn.p_on(crop_bn)
+                    state = state_from_prob(p_bn)
+                    why = "auto_dark_cnn_bn"
+                elif p_on is not None and p_contrast is not None:
+                    p_stack = stack.p_on(p_on, p_contrast)
+                    state = state_from_prob(p_stack)
+                    why = "auto_stack"
+                else:
+                    why = "auto_fallback"
+                d_extra = {}
+            elif args.state_model == "stack" and p_on is not None and p_contrast is not None:
                 p_stack = stack.p_on(p_on, p_contrast)
                 state = state_from_prob(p_stack)
                 why = "stack"
@@ -412,8 +433,8 @@ def main():
     ap.add_argument("--lamp-cnn", default=str(ROOT / "models" / "lamp_cnn_96.onnx"))
     ap.add_argument("--no-cnn", action="store_true", help="보조 CNN 없이 규칙만 사용")
     ap.add_argument("--state-model", default="stack",
-                    choices=["rule", "cnn", "contrast", "stack"],
-                    help="등화 상태 모델 (기본 stack: CNN+대비 결합)")
+                    choices=["rule", "cnn", "contrast", "stack", "auto"],
+                    help="등화 상태 모델 (기본 stack: CNN+대비 결합, auto: 어두우면 밝기정규화 CNN)")
     ap.add_argument("--combine", default="rescue", choices=["rule", "cnn", "or", "and", "rescue"],
                     help="규칙·CNN 결합 방식 (기본 or: 하나라도 점등 증거면 ON)")
     ap.add_argument("--view", default="rear", choices=["rear", "front"])

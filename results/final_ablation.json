@@ -1,0 +1,205 @@
+{
+  "brightness": {
+    "0.4": {
+      "cnn": {
+        "on_acc": 0.1915,
+        "off_acc": 1.0,
+        "balanced_acc": 0.5957,
+        "n": 188
+      },
+      "cnn_bn": {
+        "on_acc": 0.7766,
+        "off_acc": 0.9362,
+        "balanced_acc": 0.8564,
+        "n": 188
+      },
+      "contrast": {
+        "on_acc": 0.0957,
+        "off_acc": 0.9787,
+        "balanced_acc": 0.5372,
+        "n": 188
+      },
+      "stack": {
+        "on_acc": 0.1915,
+        "off_acc": 1.0,
+        "balanced_acc": 0.5957,
+        "n": 188
+      }
+    },
+    "0.6": {
+      "cnn": {
+        "on_acc": 0.6064,
+        "off_acc": 1.0,
+        "balanced_acc": 0.8032,
+        "n": 188
+      },
+      "cnn_bn": {
+        "on_acc": 0.7766,
+        "off_acc": 0.9468,
+        "balanced_acc": 0.8617,
+        "n": 188
+      },
+      "contrast": {
+        "on_acc": 0.3617,
+        "off_acc": 0.9149,
+        "balanced_acc": 0.6383,
+        "n": 188
+      },
+      "stack": {
+        "on_acc": 0.617,
+        "off_acc": 1.0,
+        "balanced_acc": 0.8085,
+        "n": 188
+      }
+    },
+    "0.8": {
+      "cnn": {
+        "on_acc": 0.7979,
+        "off_acc": 0.9787,
+        "balanced_acc": 0.8883,
+        "n": 188
+      },
+      "cnn_bn": {
+        "on_acc": 0.7766,
+        "off_acc": 0.9468,
+        "balanced_acc": 0.8617,
+        "n": 188
+      },
+      "contrast": {
+        "on_acc": 0.5957,
+        "off_acc": 0.8404,
+        "balanced_acc": 0.7181,
+        "n": 188
+      },
+      "stack": {
+        "on_acc": 0.8085,
+        "off_acc": 0.9681,
+        "balanced_acc": 0.8883,
+        "n": 188
+      }
+    },
+    "1.0": {
+      "cnn": {
+        "on_acc": 0.8936,
+        "off_acc": 0.9468,
+        "balanced_acc": 0.9202,
+        "n": 188
+      },
+      "cnn_bn": {
+        "on_acc": 0.7766,
+        "off_acc": 0.9468,
+        "balanced_acc": 0.8617,
+        "n": 188
+      },
+      "contrast": {
+        "on_acc": 0.7872,
+        "off_acc": 0.7553,
+        "balanced_acc": 0.7713,
+        "n": 188
+      },
+      "stack": {
+        "on_acc": 0.9255,
+        "off_acc": 0.9362,
+        "balanced_acc": 0.9309,
+        "n": 188
+      }
+    },
+    "1.2": {
+      "cnn": {
+        "on_acc": 0.9681,
+        "off_acc": 0.8723,
+        "balanced_acc": 0.9202,
+        "n": 188
+      },
+      "cnn_bn": {
+        "on_acc": 0.7447,
+        "off_acc": 0.9255,
+        "balanced_acc": 0.8351,
+        "n": 188
+      },
+      "contrast": {
+        "on_acc": 0.8936,
+        "off_acc": 0.617,
+        "balanced_acc": 0.7553,
+        "n": 188
+      },
+      "stack": {
+        "on_acc": 0.9681,
+        "off_acc": 0.8511,
+        "balanced_acc": 0.9096,
+        "n": 188
+      }
+    }
+  },
+  "channels": {
+    "control": {
+      "cnn": {
+        "on_acc": 0.2,
+        "off_acc": 1.0,
+        "balanced_acc": 0.6,
+        "n": 40,
+        "dp_mean": 0.2217,
+        "dp_median": 0.1342,
+        "on_gt_off": 1.0,
+        "both_correct": 0.2
+      },
+      "cnn_bn": {
+        "on_acc": 0.25,
+        "off_acc": 0.9,
+        "balanced_acc": 0.575,
+        "n": 40,
+        "dp_mean": 0.1783,
+        "dp_median": 0.1221,
+        "on_gt_off": 0.95,
+        "both_correct": 0.15
+      },
+      "contrast": {
+        "on_acc": 0.6,
+        "off_acc": 0.9,
+        "balanced_acc": 0.75,
+        "n": 40,
+        "dp_mean": 0.231,
+        "dp_median": 0.2649,
+        "on_gt_off": 0.6,
+        "both_correct": 0.5
+      },
+      "stack": {
+        "on_acc": 0.2,
+        "off_acc": 1.0,
+        "balanced_acc": 0.6,
+        "n": 40,
+        "dp_mean": 0.194,
+        "dp_median": 0.0499,
+        "on_gt_off": 1.0,
+        "both_correct": 0.2
+      }
+    },
+    "test": {
+      "cnn": {
+        "on_acc": 0.8936,
+        "off_acc": 0.9468,
+        "balanced_acc": 0.9202,
+        "n": 188
+      },
+      "cnn_bn": {
+        "on_acc": 0.7766,
+        "off_acc": 0.9468,
+        "balanced_acc": 0.8617,
+        "n": 188
+      },
+      "contrast": {
+        "on_acc": 0.7872,
+        "off_acc": 0.7553,
+        "balanced_acc": 0.7713,
+        "n": 188
+      },
+      "stack": {
+        "on_acc": 0.9255,
+        "off_acc": 0.9362,
+        "balanced_acc": 0.9309,
+        "n": 188
+      }
+    }
+  },
+  "n_control_pairs": 20
+}
