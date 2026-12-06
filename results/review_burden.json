@@ -1,0 +1,58 @@
+{
+  "night_weight": 1.42,
+  "rows": [
+    {
+      "camera": "[경부선] 서초",
+      "run": "서초_policy",
+      "vehicles": 508,
+      "candidate": 486,
+      "confirmed": 1,
+      "candidate_rate": 0.9567,
+      "ci95": [
+        0.935,
+        0.971
+      ],
+      "burden_index": 30.619
+    },
+    {
+      "camera": "[수도권제1순환선] 판교분기점",
+      "run": "판교_policy",
+      "vehicles": 385,
+      "candidate": 323,
+      "confirmed": 0,
+      "candidate_rate": 0.839,
+      "ci95": [
+        0.799,
+        0.872
+      ],
+      "burden_index": 23.375
+    },
+    {
+      "camera": "2026-12-04_2000",
+      "run": "2026-12-04_2000",
+      "vehicles": 76,
+      "candidate": 75,
+      "confirmed": 0,
+      "candidate_rate": 0.9868,
+      "ci95": [
+        0.929,
+        0.998
+      ],
+      "burden_index": 12.216
+    },
+    {
+      "camera": "2026-12-05_2230",
+      "run": "2026-12-05_2230",
+      "vehicles": 12,
+      "candidate": 12,
+      "confirmed": 0,
+      "candidate_rate": 1.0,
+      "ci95": [
+        0.757,
+        1.0
+      ],
+      "burden_index": 4.919
+    }
+  ],
+  "note": "부담지수는 후보율×표본^0.5×야간가중. 위반율·정답률이 아니다."
+}

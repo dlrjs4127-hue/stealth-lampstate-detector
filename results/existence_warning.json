@@ -1,0 +1,31 @@
+{
+  "window_frames": 30,
+  "threshold": 3,
+  "cameras": [
+    {
+      "camera": "2026-12-04_2000",
+      "vehicles": 76,
+      "windows": 2,
+      "warnings": 2
+    },
+    {
+      "camera": "2026-12-05_2230",
+      "vehicles": 12,
+      "windows": 2,
+      "warnings": 2
+    },
+    {
+      "camera": "[경부선] 서초",
+      "vehicles": 508,
+      "windows": 3,
+      "warnings": 3
+    },
+    {
+      "camera": "[수도권제1순환선] 판교분기점",
+      "vehicles": 385,
+      "windows": 3,
+      "warnings": 3
+    }
+  ],
+  "total_warnings": 10
+}

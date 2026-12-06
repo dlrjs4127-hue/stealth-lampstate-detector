@@ -34,7 +34,8 @@ def merged_blocks():
             out.extend(A.BLOCKS_ROUND3)
         if b[0] == "h1" and b[1] == "7. 결론":
             out.extend(A.BLOCKS_7)
-            out.append(("h1", "8. 결론"))
+            out.extend(A.BLOCKS_USE)
+            out.append(("h1", "9. 결론"))
             continue
         out.append(b)
     return out
