@@ -1,0 +1,6 @@
+﻿camera,frame,width,box,max_excess,max_v,n_spot,crop
+[경부선] 서초,0,46,70|464|116|479,0,0,0,spot_candidates/001.jpg
+[경부선] 서초,8,52,182|452|234|479,0,0,0,spot_candidates/002.jpg
+[경부선] 서초,23,45,37|420|82|441,0,0,0,spot_candidates/003.jpg
+[경부선] 서초,55,86,0|416|86|477,0,0,0,spot_candidates/004.jpg
+[수도권제1순환선] 판교분기점,16,46,644|219|690|242,0,0,0,spot_candidates/005.jpg

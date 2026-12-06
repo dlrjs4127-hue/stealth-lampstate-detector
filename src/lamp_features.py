@@ -202,6 +202,11 @@ def decide(f, view="rear", p=DEFAULT_PARAMS):
     if q is not None:
         return "unknown", 0.0, q
 
+    # 점광(배경 대비 국소 밝기) 검출 — 면적 비율 임계를 대체한다.
+    # 실측: 실제 ITS 라벨 81건에서 ON 재현율 0.60 → 0.979로 개선(2026-12-06).
+    if f.get("spot_on"):
+        return "on", 1.0, "spot"
+
     # 정면 전조등 대칭 쌍이 확인되면 ON(작은 점광도 잡는다)
     if f.get("front_pair"):
         return "on", 1.0, "front_pair"

@@ -1,0 +1,57 @@
+{
+  "n": 81,
+  "human": {
+    "ON": 47,
+    "OFF": 2,
+    "UNK": 32
+  },
+  "sweep": [
+    {
+      "excess_thr": 25,
+      "on_recall": 0.979,
+      "off_false_positive": 1.0
+    },
+    {
+      "excess_thr": 35,
+      "on_recall": 0.979,
+      "off_false_positive": 1.0
+    },
+    {
+      "excess_thr": 45,
+      "on_recall": 0.979,
+      "off_false_positive": 1.0
+    },
+    {
+      "excess_thr": 55,
+      "on_recall": 0.979,
+      "off_false_positive": 1.0
+    },
+    {
+      "excess_thr": 70,
+      "on_recall": 0.979,
+      "off_false_positive": 1.0
+    },
+    {
+      "excess_thr": 90,
+      "on_recall": 0.979,
+      "off_false_positive": 1.0
+    }
+  ],
+  "by_bucket": {
+    "big": {
+      "n": 50,
+      "on_n": 45,
+      "on_recall@35": 0.978
+    },
+    "mid": {
+      "n": 10,
+      "on_n": 2,
+      "on_recall@35": 1.0
+    },
+    "small": {
+      "n": 21,
+      "on_n": 0,
+      "on_recall@35": 0.0
+    }
+  }
+}

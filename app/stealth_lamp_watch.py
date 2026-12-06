@@ -258,6 +258,13 @@ def run(args):
             crop = L.crop_with_pad(img, d["box"])
             f = L.lamp_features(crop)
             if f is not None:
+                try:
+                    from lamp_spot import spot_features
+                    sp = spot_features(crop)
+                    f['spot_on'] = bool(sp and sp['max_excess'] >= 35)
+                    f['spot_excess'] = int(sp['max_excess']) if sp else 0
+                except Exception:
+                    f['spot_on'] = False
                 fp_ok, fp_n, fp_v = L.front_lamp_pair(crop)
                 if not fp_ok:
                     # 크롭 여백에 따라 점광이 잘리므로 조금 넓게 다시 확인한다
