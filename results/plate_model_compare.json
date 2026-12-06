@@ -1,0 +1,96 @@
+{
+  "its_frames": 8,
+  "close_frames": 6,
+  "models": {
+    "korean_v1": {
+      "its": {
+        "frames_with_plate": 3,
+        "plates_total": 3
+      },
+      "close": {
+        "frames_with_plate": 0,
+        "plates_total": 0,
+        "sample": [
+          {
+            "frame": "f_01.png",
+            "plates": 0,
+            "sizes": [],
+            "scores": []
+          },
+          {
+            "frame": "f_02.png",
+            "plates": 0,
+            "sizes": [],
+            "scores": []
+          },
+          {
+            "frame": "f_03.png",
+            "plates": 0,
+            "sizes": [],
+            "scores": []
+          }
+        ]
+      }
+    },
+    "yolov8n_lpd": {
+      "its": {
+        "frames_with_plate": 1,
+        "plates_total": 1
+      },
+      "close": {
+        "frames_with_plate": 0,
+        "plates_total": 0,
+        "sample": [
+          {
+            "frame": "f_01.png",
+            "plates": 0,
+            "sizes": [],
+            "scores": []
+          },
+          {
+            "frame": "f_02.png",
+            "plates": 0,
+            "sizes": [],
+            "scores": []
+          },
+          {
+            "frame": "f_03.png",
+            "plates": 0,
+            "sizes": [],
+            "scores": []
+          }
+        ]
+      }
+    },
+    "yolov11n_lpd": {
+      "its": {
+        "frames_with_plate": 1,
+        "plates_total": 1
+      },
+      "close": {
+        "frames_with_plate": 1,
+        "plates_total": 1,
+        "sample": [
+          {
+            "frame": "f_01.png",
+            "plates": 0,
+            "sizes": [],
+            "scores": []
+          },
+          {
+            "frame": "f_02.png",
+            "plates": 0,
+            "sizes": [],
+            "scores": []
+          },
+          {
+            "frame": "f_03.png",
+            "plates": 0,
+            "sizes": [],
+            "scores": []
+          }
+        ]
+      }
+    }
+  }
+}

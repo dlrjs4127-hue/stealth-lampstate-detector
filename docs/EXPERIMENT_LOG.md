@@ -190,3 +190,9 @@
 - 확정 조건 5개 동시 충족 요구(폭·신뢰도·추적·스택확률·대비확률)
 - 적용 결과: 서초 508검출 → 확정 ON 1 / OFF 2 / 검토 249 / 보류 227 / 거부 29, 야간 76검출 → 확정 0
 - 산출물: review.html(크롭+사유), review_queue.jsonl, policy_log.jsonl, 콘솔 /api/review 피드백 로그
+
+## 2026-12-06 (E28) 번호판 검출 모델 도입·검증
+- 후보 3종(HF): plate_kr_v1(한국판 416), yolov8n_lpd(640), yolov11n_lpd(640)
+- ITS 720x480 8프레임: 3 / 1 / 1건, 근접 야간 6프레임: 0 / 0 / 1건 → 검출률 낮음
+- 결론: 검출 의존 마스킹은 뚫림 → 모델 + 보수적 밴드(하단 중앙, 면적 9%) 병행, 분석은 원본 사용
+- 산출물: src/plate_masking.py, models/plate_kr_v1.onnx, results/plate_model_compare.json

@@ -35,6 +35,7 @@ import lamp_features as L  # noqa: E402
 from state_models import ContrastState, StackState, state_from_prob  # noqa: E402
 import error_policy as EP  # noqa: E402
 import privacy as PV  # noqa: E402
+from plate_masking import PlateDetector, protect as plate_protect  # noqa: E402
 
 IMG_EXT = (".png", ".jpg", ".jpeg", ".bmp")
 PARAMS = dict(L.DEFAULT_PARAMS)
@@ -235,6 +236,7 @@ def run(args):
         stack = StackState()
     except Exception:
         stack = None
+    plate_det = PlateDetector() if args.privacy else None
     tracker = IoUTracker()
     judge = EventJudge(EventConfig())
     events, frame_rows, lat, det_log = [], [], [], []
@@ -397,7 +399,7 @@ def run(args):
             img = handle(img, p.stem, idx)
             if args.save_annotated:
                 safe = f"{p.parent.name}__{p.stem}".replace("[", "").replace("]", "").replace(" ", "_")
-                out_img = PV.protect(img)[0] if args.privacy else img
+                out_img = plate_protect(img, plate_det, conservative=False)[0] if args.privacy else img
                 PV.write_jpeg(ann_dir / f"{safe}.jpg", out_img, quality=88)
         n_units = len(frames)
 
@@ -434,8 +436,9 @@ def run(args):
         name = f"r{it['frame_index']:05d}_t{it['track_id']}.jpg"
         it["crop"] = f"review/{name}"
         if args.privacy:
-            crop, n_plate = PV.protect(crop)
-            it["plate_masked"] = n_plate
+            crop, st_p = plate_protect(crop, plate_det, conservative=True)
+            it["plate_masked"] = st_p["plates"]
+            it["band_masked"] = st_p["band"]
         PV.write_jpeg(review_dir / name, crop, quality=90)
     summary["privacy"] = {"plate_masking": bool(args.privacy),
                           "retention": PV.RETENTION, "policy": PV.POLICY_NOTE}
