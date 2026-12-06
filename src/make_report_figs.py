@@ -155,7 +155,7 @@ def fig_its():
     for i, v in enumerate(vals):
         ax.text(i, v[1] + v[2] + v[3] + 2, f"{v[1]+v[2]+v[3]}대", ha="center", fontsize=9)
     ax.set_xticks(x); ax.set_xticklabels([v[0] for v in vals])
-    ax.set_ylabel("검출 차량 수"); ax.legend(fontsize=8)
+    ax.set_ylabel(""); ax.legend(fontsize=8)
     ax.set_title("실제 ITS 야간 5세트 180프레임 — 판정 분포(정답 라벨 없음)", fontsize=10)
     fig.tight_layout(); fig.savefig(FIG / "fig5_its.png", dpi=220); plt.close(fig)
 
