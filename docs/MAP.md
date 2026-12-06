@@ -15,6 +15,10 @@
 | `docs/MAP.md` | 이 문서. 저장소 구조 안내 |
 | `results/metrics_summary.md` | 실험 5종 결과 요약표 |
 | `src/` | 데이터 구축·학습·평가 스크립트 |
+| `docs/PROJECT_MEANING.md` | 프로젝트의 의미 재정의(관측 가능성 지도·2채널 모델·오경보 계량) |
+| `src/lamp_contrast_model.py` | 대비(contrast) 채널 — 밝기 불변 등화 판정, 로지스틱 |
+| `src/lamp_stack_model.py` | CNN+대비 스택 및 OFF 오판 재검토 |
+| `app/state_models.py` | 프로그램용 상태 모델(규칙·CNN·대비·스택) |
 | `docs/DIRECTIONS_2026-12-06.md` | 방향성 5개(A~E) 구체화 — 실현 가능성·필요 데이터·2주 실행안 |
 | `docs/WORKLOG_2026-12-06.md` | 2026-12-06 작업 정리(평가 재구성·모델·프로그램·보고서, 재사용 교훈) |
 | `report/최종보고서_초안_2026-12-06.pdf` | 최종보고서 초안(A4 11쪽, 표지+초록 포함) |

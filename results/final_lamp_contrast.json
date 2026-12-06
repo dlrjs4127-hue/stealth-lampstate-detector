@@ -1,0 +1,51 @@
+{
+  "features": [
+    "red_contrast",
+    "white_contrast",
+    "lamp_share",
+    "lamp_count",
+    "lower_bias",
+    "compact",
+    "red_white_ratio",
+    "max_area_ratio"
+  ],
+  "weights": {
+    "red_contrast": 1.3648,
+    "white_contrast": -0.7938,
+    "lamp_share": -0.1366,
+    "lamp_count": -0.0291,
+    "lower_bias": 0.3529,
+    "compact": 0.5611,
+    "red_white_ratio": -0.9609,
+    "max_area_ratio": 0.2504,
+    "bias": 0.0444
+  },
+  "train": {
+    "n": 898,
+    "on_acc": 0.7728,
+    "off_acc": 0.8196,
+    "balanced_acc": 0.7962,
+    "unknown_rate": 0.1158
+  },
+  "val": {
+    "n": 170,
+    "on_acc": 0.7765,
+    "off_acc": 0.7647,
+    "balanced_acc": 0.7706,
+    "unknown_rate": 0.1588
+  },
+  "test": {
+    "n": 188,
+    "on_acc": 0.7872,
+    "off_acc": 0.7553,
+    "balanced_acc": 0.7713,
+    "unknown_rate": 0.1277
+  },
+  "control": {
+    "n": 40,
+    "on_acc": 0.6,
+    "off_acc": 0.9,
+    "balanced_acc": 0.75,
+    "unknown_rate": 0.175
+  }
+}

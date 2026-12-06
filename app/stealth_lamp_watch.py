@@ -32,6 +32,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(ROOT / "src"))
 import lamp_features as L  # noqa: E402
+from state_models import ContrastState, StackState, state_from_prob  # noqa: E402
 
 IMG_EXT = (".png", ".jpg", ".jpeg", ".bmp")
 PARAMS = dict(L.DEFAULT_PARAMS)
@@ -213,6 +214,8 @@ def run(args):
     PARAMS = dict(L.DEFAULT_PARAMS, min_judge_width=args.min_judge_width)
     det = OnnxDetector(args.detector, imgsz=args.imgsz, conf=args.conf) if args.detector else None
     cnn = None if args.no_cnn else LampCNN(args.lamp_cnn)
+    contrast = ContrastState() if args.state_model in ("contrast", "stack") else None
+    stack = StackState() if args.state_model == "stack" else None
     tracker = IoUTracker()
     judge = EventJudge(EventConfig())
     events, frame_rows, lat, det_log = [], [], [], []
@@ -233,9 +236,24 @@ def run(args):
                 d.update({"state": "unknown", "score": score, "reason": why, "p_on": p_on})
                 rows.append(d)
                 continue
-            if p_on is not None and args.combine != "rule":
+            p_contrast = contrast.p_on(crop) if contrast is not None else None
+            if args.state_model == "stack" and p_on is not None and p_contrast is not None:
+                p_stack = stack.p_on(p_on, p_contrast)
+                state = state_from_prob(p_stack)
+                why = "stack"
+                d_extra = {"p_stack": round(p_stack, 3)}
+            elif args.state_model == "contrast" and p_contrast is not None:
+                state = state_from_prob(p_contrast)
+                why = "contrast"
+                d_extra = {}
+            elif args.state_model == "cnn" and p_on is not None:
+                state = state_from_prob(p_on)
+                why = "cnn"
+                d_extra = {}
+            elif p_on is not None and args.combine != "rule":
                 cnn_on = p_on >= 0.5
                 rule_on = state == "on"
+                d_extra = {}
                 if args.combine == "cnn":
                     state = "on" if cnn_on else "off"; why = "cnn_only"
                 elif args.combine == "or":
@@ -251,7 +269,10 @@ def run(args):
                     if state == "unknown":
                         state = "on" if p_on >= 0.6 else ("off" if p_on <= 0.4 else "unknown")
                         why += "+cnn_rescue"
-            d.update({"state": state, "score": score, "reason": why, "p_on": p_on})
+            else:
+                d_extra = {}
+            d.update({"state": state, "score": score, "reason": why, "p_on": p_on,
+                      "p_contrast": None if p_contrast is None else round(p_contrast, 3), **d_extra})
             rows.append(d)
         rows = tracker.update(rows)
         for d in rows:
@@ -390,6 +411,9 @@ def main():
     ap.add_argument("--detector", default=str(ROOT / "models" / "vehicle_coco_yolov8n_960.onnx"))
     ap.add_argument("--lamp-cnn", default=str(ROOT / "models" / "lamp_cnn_96.onnx"))
     ap.add_argument("--no-cnn", action="store_true", help="보조 CNN 없이 규칙만 사용")
+    ap.add_argument("--state-model", default="stack",
+                    choices=["rule", "cnn", "contrast", "stack"],
+                    help="등화 상태 모델 (기본 stack: CNN+대비 결합)")
     ap.add_argument("--combine", default="rescue", choices=["rule", "cnn", "or", "and", "rescue"],
                     help="규칙·CNN 결합 방식 (기본 or: 하나라도 점등 증거면 ON)")
     ap.add_argument("--view", default="rear", choices=["rear", "front"])

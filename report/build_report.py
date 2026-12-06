@@ -13,6 +13,24 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import report_content_kr as C  # noqa: E402
+import report_additions as A  # noqa: E402
+
+
+def merged_blocks():
+    """본문 블록에 5.10(추가 모델)과 7장(연구의 의미)을 끼워 넣고 결론을 8장으로 바꾼다."""
+    out = []
+    for b in C.BLOCKS:
+        if b[0] == "h1" and b[1] == "6. 논의":
+            out.extend(A.BLOCKS_510)
+        if b[0] == "h1" and b[1] == "7. 결론":
+            out.extend(A.BLOCKS_7)
+            out.append(("h1", "8. 결론"))
+            continue
+        out.append(b)
+    return out
+
+
+BLOCKS = merged_blocks()
 
 OUT_HTML = HERE / "최종보고서_초안_2026-12-06.html"
 OUT_DOCX = HERE / "최종보고서_초안_2026-12-06.docx"
@@ -75,7 +93,7 @@ def build_html():
 
     parts.append(f'<div class="abstract"><b>초록</b>{esc(C.ABSTRACT)}</div>')
 
-    for b in C.BLOCKS:
+    for b in BLOCKS:
         kind = b[0]
         if kind == "h1":
             parts.append(f"<h1>{esc(b[1])}</h1>")
@@ -144,7 +162,7 @@ def build_docx():
     para("초록", 11, True, None, 4)
     para(C.ABSTRACT, 9.5, False, WD_ALIGN_PARAGRAPH.JUSTIFY, 10)
 
-    for b in C.BLOCKS:
+    for b in BLOCKS:
         kind = b[0]
         if kind == "h1":
             doc.add_paragraph()
