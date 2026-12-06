@@ -1,0 +1,36 @@
+{
+  "n": 400,
+  "clip_ok": true,
+  "policies": {
+    "P0": {
+      "CONFIRM_ON": 9,
+      "CONFIRM_OFF": 0,
+      "REVIEW": 26,
+      "HOLD": 318,
+      "REJECT": 47,
+      "total": 400,
+      "confirm_rate": 0.0225,
+      "unknown_like": 0.065
+    },
+    "P1": {
+      "CONFIRM_ON": 9,
+      "CONFIRM_OFF": 0,
+      "REVIEW": 26,
+      "HOLD": 309,
+      "REJECT": 56,
+      "total": 400,
+      "confirm_rate": 0.0225,
+      "unknown_like": 0.065
+    },
+    "P2": {
+      "CONFIRM_ON": 9,
+      "CONFIRM_OFF": 0,
+      "REVIEW": 26,
+      "HOLD": 309,
+      "REJECT": 56,
+      "total": 400,
+      "confirm_rate": 0.0225,
+      "unknown_like": 0.065
+    }
+  }
+}

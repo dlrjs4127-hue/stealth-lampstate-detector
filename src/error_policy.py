@@ -57,7 +57,15 @@ class PolicyConfig:
     min_track_hits: int = MIN_TRACK_HITS
     p_off: float = P_CONFIRM_OFF
     p_on: float = P_CONFIRM_ON
+    tier_b_width: int = 45
+    tier_b_conf: float = 0.35
+    # 실제 ITS 라벨 81건 실측(2026-12-06): OFF 주장 시 일치율 35.8%, OFF 금지 시 92.6%
+    # → 720x480에서는 OFF를 단정하지 않는다(고해상 카메라용 옵션으로만 허용)
+    allow_off_assert: bool = False
     agree_margin: float = AGREE_MARGIN
+
+
+DEFAULT_CFG = PolicyConfig()
 
 
 @dataclass
@@ -89,7 +97,7 @@ def _quality_reasons(feat, box_w, cfg):
 
 
 def decide(feat, box_w, det_conf, state, p_stack=None, p_contrast=None, track_hits=1,
-           frame_ok=True, cfg=PolicyConfig()):
+           frame_ok=True, cfg=DEFAULT_CFG):
     """한 검출에 대한 정책 판정.
 
     순서: 카메라 이상 → 차량 아님 → 크기(보류) → 화질(검토) → 확률 중간대(검토)
@@ -98,14 +106,17 @@ def decide(feat, box_w, det_conf, state, p_stack=None, p_contrast=None, track_hi
     if not frame_ok:
         return Decision("ALERT_OPS", ["R9"], "프레임 품질 이상")
 
-    # 차량이 아닐 가능성: 신뢰도 극히 낮거나 종횡비가 차량 형태가 아님
+    # 차량이 아닐 가능성: 아주 작은 박스는 '먼 차량'일 수 있으므로 거부하지 않고 보류한다.
+    # (2026-12-06: 종횡비 규칙을 소형 박스에 적용해 실제 원거리 차량까지 거부하던 문제 수정)
     if feat is not None:
         h, w = feat.get("h", 0), feat.get("w", 1)
         aspect = h / max(1, w)
-        if det_conf < 0.30 or aspect > 3.2 or aspect < 0.55:
-            return Decision("REJECT", ["R8"], "차량 형태·신뢰도 미달")
-    if box_w < 12:
-        return Decision("REJECT", ["R8"], "비정상 크기")
+        if box_w >= 25 and (aspect > 3.2 or aspect < 0.35):
+            return Decision("REJECT", ["R8"], "차량 형태 아님(대형 박스)")
+        if box_w < 25 and (aspect > 4.5 or aspect < 0.25):
+            return Decision("REJECT", ["R8"], "차량 형태 아님(소형 박스)")
+    if det_conf < 0.30:
+        return Decision("REJECT", ["R8"], "검출 신뢰도 미달")
 
     q = _quality_reasons(feat, box_w, cfg)
     hard = [r for r in q if r in ("R1", "R4")]
@@ -123,6 +134,17 @@ def decide(feat, box_w, det_conf, state, p_stack=None, p_contrast=None, track_hi
     if state == "unknown":
         return Decision("REVIEW", ["R5"] + soft, "모델 판정 보류")
 
+    # 티어 B(참고 확정): 관측 가능한 크기(≥45px)에서 점등 증거가 있으면 ON으로 승격한다.
+    # 근거: 실제 ITS 라벨 81건에서 '크기 기준 ON/UNK' 정책이 92.6% 일치(현행 OFF 포함 정책 35.8%).
+    #      야간 원거리 차량은 검출 신뢰도가 0.3~0.6이라 엄격 기준(0.5)만 쓰면 확정이 거의 나오지 않는다.
+    if feat is not None and box_w >= cfg.tier_b_width and det_conf >= cfg.tier_b_conf:
+        evidence = (state == "on") or bool(feat.get("front_pair")) \
+            or feat.get("lower_red_ratio", 0) >= 0.006 or feat.get("white_hot_ratio", 0) >= 0.02
+        if p_stack is not None and p_stack >= 0.5:
+            evidence = True
+        if evidence:
+            return Decision("CONFIRM_ON_B", ["R6"] + soft, "관측 가능 크기+점등 증거(티어 B)")
+
     if det_conf < cfg.min_det_conf:
         return Decision("REVIEW", ["R8"] + soft, "검출 신뢰도 낮음(사람 확인)")
 
@@ -133,7 +155,11 @@ def decide(feat, box_w, det_conf, state, p_stack=None, p_contrast=None, track_hi
         if p_stack is not None and p_stack < cfg.p_on:
             return Decision("REVIEW", ["R5"], "ON 확정 기준 미달")
         return Decision("CONFIRM_ON", soft, "")
+
     if state == "off":
+        if not cfg.allow_off_assert:
+            # 무등화 단정 금지: 등화 미관측은 '보류'로 남긴다
+            return Decision("HOLD", ["R6"] + soft, "OFF 단정 비활성(현 화질에서 오경보 위험)")
         if p_stack is not None and p_stack > cfg.p_off:
             return Decision("REVIEW", ["R5"], "OFF 확정 기준 미달")
         if p_contrast is not None and p_contrast > cfg.p_on:

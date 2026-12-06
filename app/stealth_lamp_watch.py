@@ -237,6 +237,7 @@ def run(args):
     except Exception:
         stack = None
     plate_det = PlateDetector() if args.privacy else None
+    EP.DEFAULT_CFG.allow_off_assert = bool(getattr(args, "allow_off", False))
     clip_state = ClipState() if args.state_model == "clip" else None
     tracker = IoUTracker()
     judge = EventJudge(EventConfig())
@@ -253,6 +254,7 @@ def run(args):
         for d in dets:
             # 게이트는 패딩 전 원래 박스 폭으로 판정한다(패딩 때문에 임계가 희석되지 않도록)
             box_w = d["box"][2] - d["box"][0]
+            det_score = float(d["score"])   # 검출기 신뢰도(규칙 증거 점수와 다름)
             crop = L.crop_with_pad(img, d["box"])
             f = L.lamp_features(crop)
             if f is not None:
@@ -273,7 +275,8 @@ def run(args):
                 state = "unknown"
             if why in ("too_far_for_state", "crop_too_small"):
                 p_on = cnn.p_on(crop) if cnn is not None else None
-                d.update({"state": "unknown", "score": score, "reason": why, "p_on": p_on})
+                d.update({"state": "unknown", "score": score, "reason": why, "p_on": p_on,
+                          "feat": f})   # 정책이 크기(R1)를 판단할 수 있도록 특징을 남긴다
                 rows.append(d)
                 continue
             p_contrast = contrast.p_on(crop) if contrast is not None else None
@@ -350,7 +353,7 @@ def run(args):
         for d in rows:
             tr = tracker.tracks[d["track_id"]]
             tr["id"] = d["track_id"]
-            dec = EP.decide(d.get("feat"), d["box"][2] - d["box"][0], float(d["score"]),
+            dec = EP.decide(d.get("feat"), d["box"][2] - d["box"][0], det_score,
                             d["state"], d.get("p_stack"), d.get("p_contrast"),
                             track_hits=int(tr.get("hits", 1)), frame_ok=frame_ok)
             d["action"] = dec.action
@@ -359,6 +362,7 @@ def run(args):
                                "box": [int(v) for v in d["box"]], "state": d["state"],
                                "action": dec.action, "reasons": dec.reasons,
                                "score": round(float(d["score"]), 3),
+                               "det_conf": round(det_score, 3),
                                "p_stack": d.get("p_stack"), "p_contrast": d.get("p_contrast")})
             det_log.append({"frame_index": int(idx), "track_id": int(d["track_id"]),
                             "box": [int(v) for v in d["box"]], "state": d["state"],
@@ -371,7 +375,8 @@ def run(args):
                                      "reason_text": [EP.REASON_TEXT.get(r, r) for r in dec.reasons],
                                      "p_stack": d.get("p_stack"), "p_contrast": d.get("p_contrast")})
             # 이벤트는 '확정된 무등화'만 승격한다
-            eff_state = "off" if dec.action == "CONFIRM_OFF" else ("on" if dec.action == "CONFIRM_ON" else "unknown")
+            eff_state = ("off" if dec.action == "CONFIRM_OFF"
+                         else ("on" if dec.action in ("CONFIRM_ON", "CONFIRM_ON_B") else "unknown"))
             ev = judge.update(tr, eff_state, d["score"], idx, args.camera or out_dir.name)
             if ev:
                 ev["time_s"] = round(idx / max(1, args.fps), 2)
@@ -608,6 +613,8 @@ def main():
     ap.add_argument("--save-annotated", action="store_true", default=True)
     ap.add_argument("--profile", default="",
                     help="카메라 프로필 JSON 경로(configs/camera_profiles.json)")
+    ap.add_argument("--allow-off", action="store_true", default=False,
+                    help="OFF(무등화) 단정 허용. 720x480 기본은 금지(오경보 위험)")
     ap.add_argument("--privacy", action="store_true", default=True,
                     help="번호판 마스킹·메타데이터 제거(기본 켜짐)")
     ap.add_argument("--no-privacy", dest="privacy", action="store_false")

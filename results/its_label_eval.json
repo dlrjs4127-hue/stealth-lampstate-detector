@@ -1,0 +1,67 @@
+{
+  "total": {
+    "n": 81,
+    "agree": 29,
+    "agree_rate": 0.358,
+    "decisive_n": 76,
+    "decisive_acc": 0.3553,
+    "abstain_n": 5,
+    "abstain_correct": 0.4,
+    "over_abstain": 3,
+    "risky_confirm": 30
+  },
+  "by_bucket": {
+    "big": {
+      "n": 22,
+      "agree": 15,
+      "agree_rate": 0.6818,
+      "decisive_n": 21,
+      "decisive_acc": 0.7143,
+      "abstain_n": 1,
+      "abstain_correct": 0.0,
+      "over_abstain": 1,
+      "risky_confirm": 1
+    },
+    "mid": {
+      "n": 27,
+      "agree": 11,
+      "agree_rate": 0.4074,
+      "decisive_n": 25,
+      "decisive_acc": 0.44,
+      "abstain_n": 2,
+      "abstain_correct": 0.0,
+      "over_abstain": 2,
+      "risky_confirm": 1
+    },
+    "small": {
+      "n": 32,
+      "agree": 3,
+      "agree_rate": 0.0938,
+      "decisive_n": 30,
+      "decisive_acc": 0.0333,
+      "abstain_n": 2,
+      "abstain_correct": 1.0,
+      "over_abstain": 0,
+      "risky_confirm": 28
+    }
+  },
+  "human_dist": {
+    "ON": 47,
+    "OFF": 2,
+    "UNK": 32
+  },
+  "model_dist": {
+    "ON": 46,
+    "OFF": 30,
+    "UNK": 5
+  },
+  "confusion": {
+    "ON->ON": 25,
+    "OFF->OFF": 2,
+    "UNK->OFF": 9,
+    "ON->OFF": 19,
+    "UNK->ON": 21,
+    "ON->UNK": 3,
+    "UNK->UNK": 2
+  }
+}
