@@ -1,0 +1,10 @@
+{
+  "tested": 47,
+  "orig_on": 46,
+  "orig_off_candidate": 0,
+  "synth_off_detected": 0,
+  "synth_on_preserved": 45,
+  "orig_on_rate": 0.979,
+  "synthetic_off_detect_rate": 0.0,
+  "specificity_preserved": 0.978
+}

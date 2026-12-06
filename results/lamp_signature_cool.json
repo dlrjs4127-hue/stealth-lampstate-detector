@@ -1,0 +1,38 @@
+{
+  "n": 81,
+  "on_recall": 0.809,
+  "off_lamp_rate": 1.0,
+  "unk_lamp_rate": 0.438,
+  "off_details": [
+    {
+      "idx": 9,
+      "w": 53,
+      "human": "OFF",
+      "red_area": 0,
+      "cool_area": 8,
+      "has_lamp": true
+    },
+    {
+      "idx": 70,
+      "w": 64,
+      "human": "OFF",
+      "red_area": 0,
+      "cool_area": 10,
+      "has_lamp": true
+    }
+  ],
+  "by_size": {
+    "big": {
+      "on_n": 20,
+      "on_recall": 0.85
+    },
+    "mid": {
+      "on_n": 25,
+      "on_recall": 0.76
+    },
+    "small": {
+      "on_n": 2,
+      "on_recall": 1.0
+    }
+  }
+}

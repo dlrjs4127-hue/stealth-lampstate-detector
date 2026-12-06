@@ -1,0 +1,8 @@
+{
+  "tested": 47,
+  "orig_detected": 37,
+  "synth_off_detected": 11,
+  "orig_detect_rate": 0.787,
+  "leak_after_removal": 0.234,
+  "lamp_specificity": 0.703
+}

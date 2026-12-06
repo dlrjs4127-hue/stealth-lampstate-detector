@@ -34,6 +34,8 @@ def merged_blocks():
             out.extend(A.BLOCKS_ITSACC)
             out.extend(A.BLOCKS_ONECLASS)
             out.extend(A.BLOCKS_SPOT)
+            out.extend(A.BLOCKS_RULEHONEST)
+            out.extend(A.BLOCKS_CLOSERANGE)
             out.extend(A.BLOCKS_VIEWFIX)
             out.extend(A.BLOCKS_ROUND3)
         if b[0] == "h1" and b[1] == "7. 결론":

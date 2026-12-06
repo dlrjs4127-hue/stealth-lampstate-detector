@@ -1,0 +1,57 @@
+{
+  "n": 81,
+  "human": {
+    "ON": 47,
+    "OFF": 2,
+    "UNK": 32
+  },
+  "sweep": [
+    {
+      "excess_thr": 25,
+      "on_recall": 0.979,
+      "off_called_on": 1.0
+    },
+    {
+      "excess_thr": 35,
+      "on_recall": 0.979,
+      "off_called_on": 1.0
+    },
+    {
+      "excess_thr": 45,
+      "on_recall": 0.979,
+      "off_called_on": 1.0
+    }
+  ],
+  "no_inside_spot": 12,
+  "no_spot_by_human": {
+    "ON": 1,
+    "OFF": 0,
+    "UNK": 11
+  },
+  "off_details": [
+    {
+      "idx": 9,
+      "w": 89,
+      "human": "OFF",
+      "inside_excess": 151,
+      "inside_area": 19,
+      "body_v": 226.0,
+      "road_v": 64.0,
+      "body_darker": -162.0,
+      "roi_frac": 0.095,
+      "h": 111
+    },
+    {
+      "idx": 70,
+      "w": 98,
+      "human": "OFF",
+      "inside_excess": 138,
+      "inside_area": 37,
+      "body_v": 119.0,
+      "road_v": 55.0,
+      "body_darker": -64.0,
+      "roi_frac": 0.152,
+      "h": 93
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "n": 81,
+  "on_recall": 0.83,
+  "off_flagged_off": 0.0,
+  "unk_flagged_off": 0.469,
+  "off_details": [
+    {
+      "idx": 9,
+      "w": 53,
+      "human": "OFF",
+      "red_strength": 0,
+      "red_area": 0,
+      "white_peak": 255,
+      "white_area": 1,
+      "has_lamp": true
+    },
+    {
+      "idx": 70,
+      "w": 64,
+      "human": "OFF",
+      "red_strength": 0,
+      "red_area": 0,
+      "white_peak": 253,
+      "white_area": 19,
+      "has_lamp": true
+    }
+  ],
+  "by_size": {
+    "big": {
+      "n": 22,
+      "on_n": 20,
+      "on_recall": 0.85
+    },
+    "mid": {
+      "n": 27,
+      "on_n": 25,
+      "on_recall": 0.8
+    },
+    "small": {
+      "n": 32,
+      "on_n": 2,
+      "on_recall": 1.0
+    }
+  }
+}
