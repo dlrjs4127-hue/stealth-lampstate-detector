@@ -215,8 +215,14 @@ def run(args):
     PARAMS = dict(L.DEFAULT_PARAMS, min_judge_width=args.min_judge_width)
     det = OnnxDetector(args.detector, imgsz=args.imgsz, conf=args.conf) if args.detector else None
     cnn = None if args.no_cnn else LampCNN(args.lamp_cnn)
-    contrast = ContrastState() if args.state_model in ("contrast", "stack", "auto") else None
-    stack = StackState() if args.state_model in ("stack", "auto") else None
+    try:
+        contrast = ContrastState()
+    except Exception:
+        contrast = None
+    try:
+        stack = StackState()
+    except Exception:
+        stack = None
     tracker = IoUTracker()
     judge = EventJudge(EventConfig())
     events, frame_rows, lat, det_log = [], [], [], []
@@ -446,7 +452,7 @@ def render_review(summary, review_items, camera):
         rows.append(
             f'<div class="item" data-key="{it["frame_index"]}_{it["track_id"]}">'
             f'<img src="{crop}" alt="">'
-            f'<div class="meta"><b>{it["action"]}</b> · {it["state"]} · p_stack={it.get("p_stack")}'
+            f'<div class="meta"><b>{it["action"]}</b> · {it["state"]} · stack={it.get("p_stack") if it.get("p_stack") is not None else "-"} · contrast={it.get("p_contrast") if it.get("p_contrast") is not None else "-"}'
             f'<br><span>{reasons}</span></div>'
             f'<div class="btns"><button onclick="mark(this, \'off\')">무등화</button>'
             f'<button onclick="mark(this, \'on\')">점등</button>'

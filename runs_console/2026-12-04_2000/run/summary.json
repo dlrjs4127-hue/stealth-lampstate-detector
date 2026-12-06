@@ -10,9 +10,9 @@
   "off": 8,
   "unknown": 53,
   "events": 0,
-  "latency_mean_ms": 285.4,
-  "latency_p90_ms": 325.3,
-  "created": "2026-12-06 19:39:54",
+  "latency_mean_ms": 209.9,
+  "latency_p90_ms": 294.1,
+  "created": "2026-12-06 19:45:54",
   "policy": {
     "actions": {
       "REVIEW": 51,
