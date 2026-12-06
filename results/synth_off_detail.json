@@ -1,0 +1,502 @@
+[
+  {
+    "lamps_px": 91,
+    "diff_area_ratio": 0.0276,
+    "red_on": 0.0252,
+    "red_off": 0.0028,
+    "white_on": 0.0,
+    "white_off": 0.0,
+    "key": "0f746260a4dcc5",
+    "path": "D:\\Cache\\stealth_w4\\synth_off\\0f746260a4dcc5_synthoff.jpg"
+  },
+  {
+    "lamps_px": 88,
+    "diff_area_ratio": 0.026,
+    "red_on": 0.0239,
+    "red_off": 0.0018,
+    "white_on": 0.0,
+    "white_off": 0.0,
+    "key": "9251adbd381dcb",
+    "path": "D:\\Cache\\stealth_w4\\synth_off\\9251adbd381dcb_synthoff.jpg"
+  },
+  {
+    "lamps_px": 58,
+    "diff_area_ratio": 0.0165,
+    "red_on": 0.025,
+    "red_off": 0.0111,
+    "white_on": 0.0,
+    "white_off": 0.0,
+    "key": "30c1ab4cd41d5d",
+    "path": "D:\\Cache\\stealth_w4\\synth_off\\30c1ab4cd41d5d_synthoff.jpg"
+  },
+  {
+    "lamps_px": 57,
+    "diff_area_ratio": 0.0182,
+    "red_on": 0.0147,
+    "red_off": 0.0,
+    "white_on": 0.0006,
+    "white_off": 0.0006,
+    "key": "f58043f65ee55e",
+    "path": "D:\\Cache\\stealth_w4\\synth_off\\f58043f65ee55e_synthoff.jpg"
+  },
+  {
+    "lamps_px": 42,
+    "diff_area_ratio": 0.0109,
+    "red_on": 0.0108,
+    "red_off": 0.001,
+    "white_on": 0.0,
+    "white_off": 0.0,
+    "key": "44fcae089f084c",
+    "path": "D:\\Cache\\stealth_w4\\synth_off\\44fcae089f084c_synthoff.jpg"
+  },
+  {
+    "lamps_px": 36,
+    "diff_area_ratio": 0.0092,
+    "red_on": 0.0093,
+    "red_off": 0.001,
+    "white_on": 0.0,
+    "white_off": 0.0,
+    "key": "acfe43221e05d1",
+    "path": "D:\\Cache\\stealth_w4\\synth_off\\acfe43221e05d1_synthoff.jpg"
+  },
+  {
+    "lamps_px": 57,
+    "diff_area_ratio": 0.0434,
+    "red_on": 0.0358,
+    "red_off": 0.0025,
+    "white_on": 0.0,
+    "white_off": 0.0,
+    "key": "6bbec5355dfe25",
+    "path": "D:\\Cache\\stealth_w4\\synth_off\\6bbec5355dfe25_synthoff.jpg"
+  },
+  {
+    "lamps_px": 59,
+    "diff_area_ratio": 0.044,
+    "red_on": 0.0371,
+    "red_off": 0.0025,
+    "white_on": 0.0,
+    "white_off": 0.0,
+    "key": "b903832bc87761",
+    "path": "D:\\Cache\\stealth_w4\\synth_off\\b903832bc87761_synthoff.jpg"
+  },
+  {
+    "lamps_px": 55,
+    "diff_area_ratio": 0.0403,
+    "red_on": 0.0346,
+    "red_off": 0.0025,
+    "white_on": 0.0,
+    "white_off": 0.0,
+    "key": "e48333cd5d5f06",
+    "path": "D:\\Cache\\stealth_w4\\synth_off\\e48333cd5d5f06_synthoff.jpg"
+  },
+  {
+    "lamps_px": 65,
+    "diff_area_ratio": 0.0442,
+    "red_on": 0.0409,
+    "red_off": 0.0,
+    "white_on": 0.0,
+    "white_off": 0.0,
+    "key": "5d6e85538843d2",
+    "path": "D:\\Cache\\stealth_w4\\synth_off\\5d6e85538843d2_synthoff.jpg"
+  },
+  {
+    "lamps_px": 22,
+    "diff_area_ratio": 0.0142,
+    "red_on": 0.0151,
+    "red_off": 0.0038,
+    "white_on": 0.0,
+    "white_off": 0.0,
+    "key": "fc017690d3a4cd",
+    "path": "D:\\Cache\\stealth_w4\\synth_off\\fc017690d3a4cd_synthoff.jpg"
+  },
+  {
+    "lamps_px": 21,
+    "diff_area_ratio": 0.0133,
+    "red_on": 0.0145,
+    "red_off": 0.0044,
+    "white_on": 0.0,
+    "white_off": 0.0,
+    "key": "5de7c838d8c133",
+    "path": "D:\\Cache\\stealth_w4\\synth_off\\5de7c838d8c133_synthoff.jpg"
+  },
+  {
+    "lamps_px": 60,
+    "diff_area_ratio": 0.0485,
+    "red_on": 0.0377,
+    "red_off": 0.0013,
+    "white_on": 0.0043,
+    "white_off": 0.0031,
+    "key": "4c973f2d319b0f",
+    "path": "D:\\Cache\\stealth_w4\\synth_off\\4c973f2d319b0f_synthoff.jpg"
+  },
+  {
+    "lamps_px": 62,
+    "diff_area_ratio": 0.0533,
+    "red_on": 0.039,
+    "red_off": 0.0019,
+    "white_on": 0.0043,
+    "white_off": 0.0031,
+    "key": "8fe2070739e884",
+    "path": "D:\\Cache\\stealth_w4\\synth_off\\8fe2070739e884_synthoff.jpg"
+  },
+  {
+    "lamps_px": 63,
+    "diff_area_ratio": 0.0528,
+    "red_on": 0.0396,
+    "red_off": 0.0013,
+    "white_on": 0.0037,
+    "white_off": 0.0026,
+    "key": "7a6c2ddd5de3a4",
+    "path": "D:\\Cache\\stealth_w4\\synth_off\\7a6c2ddd5de3a4_synthoff.jpg"
+  },
+  {
+    "lamps_px": 39,
+    "diff_area_ratio": 0.0253,
+    "red_on": 0.0152,
+    "red_off": 0.0116,
+    "white_on": 0.0,
+    "white_off": 0.0,
+    "key": "9eeeaf2355881c",
+    "path": "D:\\Cache\\stealth_w4\\synth_off\\9eeeaf2355881c_synthoff.jpg"
+  },
+  {
+    "lamps_px": 36,
+    "diff_area_ratio": 0.0257,
+    "red_on": 0.0161,
+    "red_off": 0.0143,
+    "white_on": 0.0004,
+    "white_off": 0.0004,
+    "key": "039fa42fae0dd7",
+    "path": "D:\\Cache\\stealth_w4\\synth_off\\039fa42fae0dd7_synthoff.jpg"
+  },
+  {
+    "lamps_px": 23,
+    "diff_area_ratio": 0.0116,
+    "red_on": 0.0099,
+    "red_off": 0.009,
+    "white_on": 0.0,
+    "white_off": 0.0,
+    "key": "380d5f221e7e83",
+    "path": "D:\\Cache\\stealth_w4\\synth_off\\380d5f221e7e83_synthoff.jpg"
+  },
+  {
+    "lamps_px": 22,
+    "diff_area_ratio": 0.0104,
+    "red_on": 0.009,
+    "red_off": 0.0081,
+    "white_on": 0.0,
+    "white_off": 0.0,
+    "key": "4e3e9b2d7e8f35",
+    "path": "D:\\Cache\\stealth_w4\\synth_off\\4e3e9b2d7e8f35_synthoff.jpg"
+  },
+  {
+    "lamps_px": 47,
+    "diff_area_ratio": 0.0464,
+    "red_on": 0.0116,
+    "red_off": 0.0116,
+    "white_on": 0.0041,
+    "white_off": 0.0021,
+    "key": "780550b1d89f0c",
+    "path": "D:\\Cache\\stealth_w4\\synth_off\\780550b1d89f0c_synthoff.jpg"
+  },
+  {
+    "lamps_px": 47,
+    "diff_area_ratio": 0.0464,
+    "red_on": 0.0116,
+    "red_off": 0.0125,
+    "white_on": 0.0041,
+    "white_off": 0.0021,
+    "key": "cf793c1ad6ea24",
+    "path": "D:\\Cache\\stealth_w4\\synth_off\\cf793c1ad6ea24_synthoff.jpg"
+  },
+  {
+    "lamps_px": 69,
+    "diff_area_ratio": 0.0887,
+    "red_on": 0.042,
+    "red_off": 0.0084,
+    "white_on": 0.0029,
+    "white_off": 0.001,
+    "key": "89056776225a6a",
+    "path": "D:\\Cache\\stealth_w4\\synth_off\\89056776225a6a_synthoff.jpg"
+  },
+  {
+    "lamps_px": 70,
+    "diff_area_ratio": 0.0911,
+    "red_on": 0.0431,
+    "red_off": 0.0053,
+    "white_on": 0.0029,
+    "white_off": 0.001,
+    "key": "6852d1e01e03a5",
+    "path": "D:\\Cache\\stealth_w4\\synth_off\\6852d1e01e03a5_synthoff.jpg"
+  },
+  {
+    "lamps_px": 66,
+    "diff_area_ratio": 0.082,
+    "red_on": 0.041,
+    "red_off": 0.0074,
+    "white_on": 0.0029,
+    "white_off": 0.001,
+    "key": "b58cc82664419f",
+    "path": "D:\\Cache\\stealth_w4\\synth_off\\b58cc82664419f_synthoff.jpg"
+  },
+  {
+    "lamps_px": 12,
+    "diff_area_ratio": 0.0034,
+    "red_on": 0.0084,
+    "red_off": 0.0042,
+    "white_on": 0.0,
+    "white_off": 0.0,
+    "key": "f441737106ad0d",
+    "path": "D:\\Cache\\stealth_w4\\synth_off\\f441737106ad0d_synthoff.jpg"
+  },
+  {
+    "lamps_px": 13,
+    "diff_area_ratio": 0.0039,
+    "red_on": 0.0084,
+    "red_off": 0.0032,
+    "white_on": 0.0,
+    "white_off": 0.0,
+    "key": "59a9f7072632ca",
+    "path": "D:\\Cache\\stealth_w4\\synth_off\\59a9f7072632ca_synthoff.jpg"
+  },
+  {
+    "lamps_px": 12,
+    "diff_area_ratio": 0.0034,
+    "red_on": 0.0084,
+    "red_off": 0.0053,
+    "white_on": 0.0,
+    "white_off": 0.0,
+    "key": "292f19f0aa4a7a",
+    "path": "D:\\Cache\\stealth_w4\\synth_off\\292f19f0aa4a7a_synthoff.jpg"
+  },
+  {
+    "lamps_px": 28,
+    "diff_area_ratio": 0.0275,
+    "red_on": 0.0189,
+    "red_off": 0.0095,
+    "white_on": 0.0034,
+    "white_off": 0.0014,
+    "key": "5b86625032ad7d",
+    "path": "D:\\Cache\\stealth_w4\\synth_off\\5b86625032ad7d_synthoff.jpg"
+  },
+  {
+    "lamps_px": 25,
+    "diff_area_ratio": 0.0152,
+    "red_on": 0.0271,
+    "red_off": 0.0245,
+    "white_on": 0.0,
+    "white_off": 0.0,
+    "key": "6c260b7c4ee3e6",
+    "path": "D:\\Cache\\stealth_w4\\synth_off\\6c260b7c4ee3e6_synthoff.jpg"
+  },
+  {
+    "lamps_px": 32,
+    "diff_area_ratio": 0.0176,
+    "red_on": 0.0271,
+    "red_off": 0.0232,
+    "white_on": 0.0,
+    "white_off": 0.0,
+    "key": "eff893c0a135a2",
+    "path": "D:\\Cache\\stealth_w4\\synth_off\\eff893c0a135a2_synthoff.jpg"
+  },
+  {
+    "lamps_px": 10,
+    "diff_area_ratio": 0.0041,
+    "red_on": 0.0219,
+    "red_off": 0.0155,
+    "white_on": 0.0,
+    "white_off": 0.0,
+    "key": "b939067be71815",
+    "path": "D:\\Cache\\stealth_w4\\synth_off\\b939067be71815_synthoff.jpg"
+  },
+  {
+    "lamps_px": 86,
+    "diff_area_ratio": 0.0979,
+    "red_on": 0.3342,
+    "red_off": 0.3226,
+    "white_on": 0.0041,
+    "white_off": 0.0035,
+    "key": "bc8fd546324c45",
+    "path": "D:\\Cache\\stealth_w4\\synth_off\\bc8fd546324c45_synthoff.jpg"
+  },
+  {
+    "lamps_px": 57,
+    "diff_area_ratio": 0.0956,
+    "red_on": 0.0645,
+    "red_off": 0.0245,
+    "white_on": 0.0029,
+    "white_off": 0.0023,
+    "key": "db41d9072cd4c0",
+    "path": "D:\\Cache\\stealth_w4\\synth_off\\db41d9072cd4c0_synthoff.jpg"
+  },
+  {
+    "lamps_px": 147,
+    "diff_area_ratio": 0.0587,
+    "red_on": 0.0329,
+    "red_off": 0.004,
+    "white_on": 0.0,
+    "white_off": 0.0,
+    "key": "affcae55976f79",
+    "path": "D:\\Cache\\stealth_w4\\synth_off\\affcae55976f79_synthoff.jpg"
+  },
+  {
+    "lamps_px": 145,
+    "diff_area_ratio": 0.0591,
+    "red_on": 0.0343,
+    "red_off": 0.0046,
+    "white_on": 0.0,
+    "white_off": 0.0,
+    "key": "d9d07cbb7840fd",
+    "path": "D:\\Cache\\stealth_w4\\synth_off\\d9d07cbb7840fd_synthoff.jpg"
+  },
+  {
+    "lamps_px": 52,
+    "diff_area_ratio": 0.0221,
+    "red_on": 0.0158,
+    "red_off": 0.001,
+    "white_on": 0.0017,
+    "white_off": 0.0009,
+    "key": "6fd95fe0117cd3",
+    "path": "D:\\Cache\\stealth_w4\\synth_off\\6fd95fe0117cd3_synthoff.jpg"
+  },
+  {
+    "lamps_px": 31,
+    "diff_area_ratio": 0.0041,
+    "red_on": 0.0122,
+    "red_off": 0.0043,
+    "white_on": 0.0,
+    "white_off": 0.0,
+    "key": "4b911e496159a7",
+    "path": "D:\\Cache\\stealth_w4\\synth_off\\4b911e496159a7_synthoff.jpg"
+  },
+  {
+    "lamps_px": 29,
+    "diff_area_ratio": 0.0027,
+    "red_on": 0.0115,
+    "red_off": 0.0036,
+    "white_on": 0.0,
+    "white_off": 0.0,
+    "key": "989faeb4d723aa",
+    "path": "D:\\Cache\\stealth_w4\\synth_off\\989faeb4d723aa_synthoff.jpg"
+  },
+  {
+    "lamps_px": 29,
+    "diff_area_ratio": 0.003,
+    "red_on": 0.0125,
+    "red_off": 0.003,
+    "white_on": 0.0,
+    "white_off": 0.0,
+    "key": "7fdfbe6f69bb92",
+    "path": "D:\\Cache\\stealth_w4\\synth_off\\7fdfbe6f69bb92_synthoff.jpg"
+  },
+  {
+    "lamps_px": 133,
+    "diff_area_ratio": 0.1015,
+    "red_on": 0.0696,
+    "red_off": 0.0006,
+    "white_on": 0.0014,
+    "white_off": 0.0003,
+    "key": "ddb7af0f77315b",
+    "path": "D:\\Cache\\stealth_w4\\synth_off\\ddb7af0f77315b_synthoff.jpg"
+  },
+  {
+    "lamps_px": 133,
+    "diff_area_ratio": 0.102,
+    "red_on": 0.0696,
+    "red_off": 0.0006,
+    "white_on": 0.0014,
+    "white_off": 0.0,
+    "key": "d6b84e259f57dd",
+    "path": "D:\\Cache\\stealth_w4\\synth_off\\d6b84e259f57dd_synthoff.jpg"
+  },
+  {
+    "lamps_px": 129,
+    "diff_area_ratio": 0.0998,
+    "red_on": 0.0672,
+    "red_off": 0.0006,
+    "white_on": 0.0014,
+    "white_off": 0.0003,
+    "key": "cdc0cfd8dd74db",
+    "path": "D:\\Cache\\stealth_w4\\synth_off\\cdc0cfd8dd74db_synthoff.jpg"
+  },
+  {
+    "lamps_px": 131,
+    "diff_area_ratio": 0.1048,
+    "red_on": 0.0696,
+    "red_off": 0.0,
+    "white_on": 0.0006,
+    "white_off": 0.0,
+    "key": "3366a4434800b5",
+    "path": "D:\\Cache\\stealth_w4\\synth_off\\3366a4434800b5_synthoff.jpg"
+  },
+  {
+    "lamps_px": 40,
+    "diff_area_ratio": 0.0323,
+    "red_on": 0.027,
+    "red_off": 0.0048,
+    "white_on": 0.0,
+    "white_off": 0.0,
+    "key": "e0e64f23db735b",
+    "path": "D:\\Cache\\stealth_w4\\synth_off\\e0e64f23db735b_synthoff.jpg"
+  },
+  {
+    "lamps_px": 40,
+    "diff_area_ratio": 0.0323,
+    "red_on": 0.027,
+    "red_off": 0.0054,
+    "white_on": 0.0,
+    "white_off": 0.0,
+    "key": "44ed8ccb44d7a3",
+    "path": "D:\\Cache\\stealth_w4\\synth_off\\44ed8ccb44d7a3_synthoff.jpg"
+  },
+  {
+    "lamps_px": 8,
+    "diff_area_ratio": 0.0036,
+    "red_on": 0.0072,
+    "red_off": 0.003,
+    "white_on": 0.0,
+    "white_off": 0.0,
+    "key": "c23a3ab311f47f",
+    "path": "D:\\Cache\\stealth_w4\\synth_off\\c23a3ab311f47f_synthoff.jpg"
+  },
+  {
+    "lamps_px": 19,
+    "diff_area_ratio": 0.0127,
+    "red_on": 0.0114,
+    "red_off": 0.003,
+    "white_on": 0.0,
+    "white_off": 0.0,
+    "key": "a29cb076a598a8",
+    "path": "D:\\Cache\\stealth_w4\\synth_off\\a29cb076a598a8_synthoff.jpg"
+  },
+  {
+    "lamps_px": 18,
+    "diff_area_ratio": 0.0113,
+    "red_on": 0.0108,
+    "red_off": 0.003,
+    "white_on": 0.0,
+    "white_off": 0.0,
+    "key": "050eb7195580b0",
+    "path": "D:\\Cache\\stealth_w4\\synth_off\\050eb7195580b0_synthoff.jpg"
+  },
+  {
+    "lamps_px": 19,
+    "diff_area_ratio": 0.011,
+    "red_on": 0.0114,
+    "red_off": 0.003,
+    "white_on": 0.0,
+    "white_off": 0.0,
+    "key": "d65b2abd022a10",
+    "path": "D:\\Cache\\stealth_w4\\synth_off\\d65b2abd022a10_synthoff.jpg"
+  },
+  {
+    "lamps_px": 92,
+    "diff_area_ratio": 0.0607,
+    "red_on": 0.1621,
+    "red_off": 0.1639,
+    "white_on": 0.0028,
+    "white_off": 0.0028,
+    "key": "0b4a0a6e25887c",
+    "path": "D:\\Cache\\stealth_w4\\synth_off\\0b4a0a6e25887c_synthoff.jpg"
+  }
+]

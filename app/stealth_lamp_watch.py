@@ -255,7 +255,17 @@ def run(args):
             box_w = d["box"][2] - d["box"][0]
             crop = L.crop_with_pad(img, d["box"])
             f = L.lamp_features(crop)
+            if f is not None:
+                fp_ok, fp_n, fp_v = L.front_lamp_pair(crop)
+                if not fp_ok:
+                    # 크롭 여백에 따라 점광이 잘리므로 조금 넓게 다시 확인한다
+                    crop_w = L.crop_with_pad(img, d['box'], 0.25)
+                    fp_ok2, fp_n2, fp_v2 = L.front_lamp_pair(crop_w)
+                    fp_ok, fp_n = (fp_ok or fp_ok2), max(fp_n, fp_n2)
+                f['front_pair'] = bool(fp_ok)
+                f['front_pairs'] = int(fp_n)
             state, score, why = L.decide(f, view=args.view, p=PARAMS)
+            _rule_state = state
             p_on = cnn.p_on(crop) if cnn is not None else None
             # 화면에서 등화를 분해할 수 없는 크기면 CNN으로도 뒤집지 않는다(판정 보류 유지)
             if args.min_judge_width and box_w < args.min_judge_width:
@@ -267,6 +277,12 @@ def run(args):
                 rows.append(d)
                 continue
             p_contrast = contrast.p_on(crop) if contrast is not None else None
+            # 가드: 규칙이 강한 ON 증거(특히 정면 전조등)를 보면 OFF 확정을 막는다
+            rule_on_strong = state_rule_on = False
+            if f is not None:
+                w_ev = f["white_hot_ratio"] / max(1e-6, PARAMS.get("white_hi", 0.02))
+                r_ev = f["lower_red_ratio"] / max(1e-6, PARAMS.get("lower_red_hi", 0.006))
+                rule_on_strong = (_rule_state == 'on') or (max(w_ev, r_ev) >= 1.0)
             if args.state_model == "auto":
                 mean_v = float(cv2.cvtColor(crop, cv2.COLOR_BGR2GRAY).mean()) if crop is not None and crop.size else 0.0
                 if mean_v < 45 and cnn is not None:
@@ -322,6 +338,8 @@ def run(args):
                         why += "+cnn_rescue"
             else:
                 d_extra = {}
+            if rule_on_strong and state == "off":
+                state = "unknown"; why += "+rule_on_veto"
             d.update({"state": state, "score": score, "reason": why, "p_on": p_on, "feat": f,
                       "p_contrast": None if p_contrast is None else round(p_contrast, 3), **d_extra})
             rows.append(d)
@@ -579,7 +597,7 @@ def main():
                     help="등화 상태 모델 (기본 stack: CNN+대비 결합, auto: 어두우면 밝기정규화 CNN)")
     ap.add_argument("--combine", default="rescue", choices=["rule", "cnn", "or", "and", "rescue"],
                     help="규칙·CNN 결합 방식 (기본 or: 하나라도 점등 증거면 ON)")
-    ap.add_argument("--view", default="rear", choices=["rear", "front"])
+    ap.add_argument("--view", default="auto", choices=["auto", "rear", "front"])
     ap.add_argument("--min-judge-width", type=int, default=0,
                     help="등화 판정 최소 차량 폭(px). 이보다 작으면 UNKNOWN (0=비활성)")
     ap.add_argument("--conf", type=float, default=0.30)

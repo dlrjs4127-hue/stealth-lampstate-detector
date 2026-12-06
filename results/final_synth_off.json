@@ -1,0 +1,55 @@
+{
+  "A_real_only": {
+    "test": {
+      "on_acc": 1.0,
+      "off_acc": 0.9894,
+      "balanced_acc": 0.9947
+    },
+    "dark": {
+      "on_acc": 0.766,
+      "off_acc": 0.9787,
+      "balanced_acc": 0.8723
+    },
+    "control": {
+      "on_acc": 0.35,
+      "off_acc": 0.65,
+      "balanced_acc": 0.5
+    }
+  },
+  "B_real_plus_synth": {
+    "train_n": 1073,
+    "synth_n": 175,
+    "test": {
+      "on_acc": 0.8936,
+      "off_acc": 1.0,
+      "balanced_acc": 0.9468
+    },
+    "dark": {
+      "on_acc": 0.5319,
+      "off_acc": 0.9787,
+      "balanced_acc": 0.7553
+    },
+    "control": {
+      "on_acc": 0.3,
+      "off_acc": 0.7,
+      "balanced_acc": 0.5
+    }
+  },
+  "C_synth_only": {
+    "test": {
+      "on_acc": 0.9681,
+      "off_acc": 0.234,
+      "balanced_acc": 0.6011
+    },
+    "dark": {
+      "on_acc": 0.8723,
+      "off_acc": 0.1915,
+      "balanced_acc": 0.5319
+    },
+    "control": {
+      "on_acc": 0.65,
+      "off_acc": 0.2,
+      "balanced_acc": 0.425
+    }
+  }
+}

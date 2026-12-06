@@ -143,6 +143,55 @@ def quality_gate(f, p=DEFAULT_PARAMS):
     return None
 
 
+def front_lamp_pair(crop, p=DEFAULT_PARAMS):
+    """정면 전조등 대칭 쌍 검출.
+
+    작은 전조등은 '흰 픽셀 비율' 임계에 걸리지 않는다(비율 < 0.02).
+    대신 밝은 점광 두 개가 같은 높이에서 좌우로 떨어져 있는지를 본다.
+    반환: (검출 여부, 쌍 수, 최대 밝기)
+    """
+    if crop is None or crop.size == 0:
+        return False, 0, 0.0
+    h, w = crop.shape[:2]
+    if h < 20 or w < 20:
+        return False, 0, 0.0
+    hsv = cv2.cvtColor(crop, cv2.COLOR_BGR2HSV)
+    v, s_ = hsv[:, :, 2], hsv[:, :, 1]
+    mask = ((v > 190) & (s_ < 90)).astype(np.uint8) * 255
+    n, lab, st, cent = cv2.connectedComponentsWithStats(mask, 8)
+    blobs = []
+    for k in range(1, n):
+        a = int(st[k, cv2.CC_STAT_AREA])
+        if not (2 <= a <= max(8, int(0.01 * h * w))):
+            continue
+        cy = st[k, cv2.CC_STAT_TOP] + st[k, cv2.CC_STAT_HEIGHT] / 2.0
+        if cy < h * 0.35:
+            continue
+        bw = max(1, int(st[k, cv2.CC_STAT_WIDTH])); bh = max(1, int(st[k, cv2.CC_STAT_HEIGHT]))
+        if bw / bh > 4 or bh / bw > 4:
+            continue
+        blobs.append({"cx": float(cent[k][0]), "cy": float(cent[k][1]), "area": a,
+                      "mean_v": float(v[lab == k].mean())})
+    if len(blobs) < 2:
+        return False, 0, 0.0
+    pairs = 0
+    best = 0.0
+    for i in range(len(blobs)):
+        for j in range(i + 1, len(blobs)):
+            a, b = blobs[i], blobs[j]
+            dy = abs(a["cy"] - b["cy"])
+            dx = abs(a["cx"] - b["cx"])
+            if dy > 0.15 * h:
+                continue
+            if not (0.15 * w <= dx <= 0.80 * w):
+                continue
+            if max(a["area"], b["area"]) / max(1, min(a["area"], b["area"])) > 4:
+                continue
+            pairs += 1
+            best = max(best, min(a["mean_v"], b["mean_v"]))
+    return pairs > 0, pairs, best
+
+
 def decide(f, view="rear", p=DEFAULT_PARAMS):
     """3분류 판정: 규칙(설명 가능) 주판정.
 
@@ -152,17 +201,31 @@ def decide(f, view="rear", p=DEFAULT_PARAMS):
     q = quality_gate(f, p)
     if q is not None:
         return "unknown", 0.0, q
+
+    # 정면 전조등 대칭 쌍이 확인되면 ON(작은 점광도 잡는다)
+    if f.get("front_pair"):
+        return "on", 1.0, "front_pair"
+
     red = (f["lower_red_ratio"] >= p["lower_red_hi"]
            or (f["red_blob_max"] >= p["red_blob_hi"] and f["red_ratio"] >= p["red_ratio_hi"]))
     white = f["white_hot_ratio"] >= p["white_hi"]
-    if view == "front":
+
+    # 시점 자동 판별: 흰 전조등 증거가 붉은 후미등 증거보다 뚜렷하면 정면으로 본다.
+    # (2026-12-06 검증: 정면 차량을 후면 규칙으로 판정해 'OFF' 오확정이 발생)
+    effective_view = view
+    if view == "auto":
+        r_ev = f["lower_red_ratio"] / max(1e-6, p["lower_red_hi"])
+        w_ev = f["white_hot_ratio"] / max(1e-6, p["white_hi"])
+        effective_view = "front" if (w_ev >= 1.0 and w_ev > 1.5 * max(r_ev, 1e-6)) else "rear"
+
+    if effective_view == "front":
         hit, score = white, min(1.0, f["white_hot_ratio"] / max(1e-6, p["white_hi"]))
     else:
         hit = red or white
         score = max(min(1.0, f["lower_red_ratio"] / max(1e-6, p["lower_red_hi"])),
                     min(1.0, f["white_hot_ratio"] / max(1e-6, p["white_hi"])))
     if hit:
-        return "on", round(float(score), 3), "evidence"
+        return "on", round(float(score), 3), f"evidence_{effective_view}"
     return "off", round(float(score), 3), "no_evidence"
 
 

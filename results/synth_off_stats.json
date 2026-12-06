@@ -1,0 +1,7 @@
+{
+  "train_pairs": 449,
+  "synth_made": 175,
+  "effective": 166,
+  "lambda_red_drop_mean": 0.0171,
+  "diff_area_mean": 0.048
+}
