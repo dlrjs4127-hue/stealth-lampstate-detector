@@ -33,6 +33,7 @@ ROOT = HERE.parent
 sys.path.insert(0, str(ROOT / "src"))
 import lamp_features as L  # noqa: E402
 from state_models import ContrastState, StackState, state_from_prob  # noqa: E402
+import error_policy as EP  # noqa: E402
 
 IMG_EXT = (".png", ".jpg", ".jpeg", ".bmp")
 PARAMS = dict(L.DEFAULT_PARAMS)
@@ -219,6 +220,9 @@ def run(args):
     tracker = IoUTracker()
     judge = EventJudge(EventConfig())
     events, frame_rows, lat, det_log = [], [], [], []
+    policy_log, review_items = [], []
+    review_dir = out_dir / "review"
+
     writer = None
 
     def handle(img, name, idx):
@@ -292,19 +296,39 @@ def run(args):
                         why += "+cnn_rescue"
             else:
                 d_extra = {}
-            d.update({"state": state, "score": score, "reason": why, "p_on": p_on,
+            d.update({"state": state, "score": score, "reason": why, "p_on": p_on, "feat": f,
                       "p_contrast": None if p_contrast is None else round(p_contrast, 3), **d_extra})
             rows.append(d)
         rows = tracker.update(rows)
-        for d in rows:
-            det_log.append({"frame_index": int(idx), "track_id": int(d["track_id"]),
-                            "box": [int(v) for v in d["box"]], "state": d["state"],
-                            "score": d["score"], "p_on": d.get("p_on"), "reason": d.get("reason")})
+        # 프레임 전체 품질(검은 화면·과노출) 확인
+        g_full = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY) if img is not None else None
+        frame_ok = True if g_full is None else (float(g_full.mean()) > 8 and float(g_full.std()) > 4)
         for d in rows:
             tr = tracker.tracks[d["track_id"]]
             tr["id"] = d["track_id"]
-            ev = judge.update(tr, d["state"], d["score"], idx, args.camera or out_dir.name)
-            d["track_id"] = tr["id"]
+            dec = EP.decide(d.get("feat"), d["box"][2] - d["box"][0], float(d["score"]),
+                            d["state"], d.get("p_stack"), d.get("p_contrast"),
+                            track_hits=int(tr.get("hits", 1)), frame_ok=frame_ok)
+            d["action"] = dec.action
+            d["reasons"] = dec.reasons
+            policy_log.append({"frame_index": int(idx), "track_id": int(d["track_id"]),
+                               "box": [int(v) for v in d["box"]], "state": d["state"],
+                               "action": dec.action, "reasons": dec.reasons,
+                               "score": round(float(d["score"]), 3),
+                               "p_stack": d.get("p_stack"), "p_contrast": d.get("p_contrast")})
+            det_log.append({"frame_index": int(idx), "track_id": int(d["track_id"]),
+                            "box": [int(v) for v in d["box"]], "state": d["state"],
+                            "action": dec.action, "score": d["score"],
+                            "p_on": d.get("p_on"), "reason": d.get("reason")})
+            if dec.action in ("REVIEW", "HOLD"):
+                review_items.append({"frame_index": int(idx), "track_id": int(d["track_id"]),
+                                     "box": [int(v) for v in d["box"]], "state": d["state"],
+                                     "action": dec.action, "reasons": dec.reasons,
+                                     "reason_text": [EP.REASON_TEXT.get(r, r) for r in dec.reasons],
+                                     "p_stack": d.get("p_stack"), "p_contrast": d.get("p_contrast")})
+            # 이벤트는 '확정된 무등화'만 승격한다
+            eff_state = "off" if dec.action == "CONFIRM_OFF" else ("on" if dec.action == "CONFIRM_ON" else "unknown")
+            ev = judge.update(tr, eff_state, d["score"], idx, args.camera or out_dir.name)
             if ev:
                 ev["time_s"] = round(idx / max(1, args.fps), 2)
                 events.append(ev)
@@ -312,7 +336,8 @@ def run(args):
             x1, y1, x2, y2 = d["box"]
             col = STATE_COLORS[d["state"]]
             cv2.rectangle(img, (x1, y1), (x2, y2), col, 2)
-            lab = f"{d['state'].upper()} {d['score']:.2f} id{d['track_id']}"
+            act = d.get("action", "")
+            lab = f"{d['state'].upper()}/{act} {d['score']:.2f} id{d['track_id']}"
             cv2.putText(img, lab, (x1, max(12, y1 - 4)), cv2.FONT_HERSHEY_SIMPLEX, 0.45, col, 1,
                         cv2.LINE_AA)
         dt = (time.time() - t0) * 1000
@@ -371,6 +396,30 @@ def run(args):
         "latency_p90_ms": round(float(np.percentile(lat, 90)), 1) if lat else 0,
         "created": time.strftime("%Y-%m-%d %H:%M:%S"),
     }
+    pol = EP.summarize([EP.Decision(x["action"], x["reasons"]) for x in policy_log])
+    summary["policy"] = pol
+    summary["review_pending"] = sum(1 for x in review_items if x["action"] == "REVIEW")
+    summary["hold"] = sum(1 for x in review_items if x["action"] == "HOLD")
+    review_dir.mkdir(parents=True, exist_ok=True)
+    saved = 0
+    for it in review_items[:200]:
+        img = L.read_image(frames[it["frame_index"]]) if frames and it["frame_index"] < len(frames) else None
+        if img is None:
+            continue
+        x1, y1, x2, y2 = it["box"]
+        pad = int(0.3 * max(x2 - x1, y2 - y1))
+        H, W = img.shape[:2]
+        crop = img[max(0, y1 - pad):min(H, y2 + pad), max(0, x1 - pad):min(W, x2 + pad)]
+        if crop.size == 0:
+            continue
+        saved += 1
+        name = f"r{it['frame_index']:05d}_t{it['track_id']}.jpg"
+        it["crop"] = f"review/{name}"
+        cv2.imencode(".jpg", crop, [int(cv2.IMWRITE_JPEG_QUALITY), 90])[1].tofile(str(review_dir / name))
+    (out_dir / "review_queue.jsonl").write_text(
+        "\n".join(json.dumps(x, ensure_ascii=False) for x in review_items), encoding="utf-8")
+    (out_dir / "policy_log.jsonl").write_text(
+        "\n".join(json.dumps(x, ensure_ascii=False) for x in policy_log), encoding="utf-8")
     (out_dir / "detections.jsonl").write_text(
         "\n".join(json.dumps(d, ensure_ascii=False) for d in det_log), encoding="utf-8")
     (out_dir / "events.jsonl").write_text(
@@ -382,8 +431,54 @@ def run(args):
         wcsv = _csv.DictWriter(fh, fieldnames=list(frame_rows[0].keys()) if frame_rows else ["frame"])
         wcsv.writeheader(); wcsv.writerows(frame_rows)
     (out_dir / "report.html").write_text(render_html(summary, events, frame_rows), encoding="utf-8")
+    (out_dir / "review.html").write_text(render_review(summary, review_items, args.camera or out_dir.name),
+                                          encoding="utf-8")
     print(json.dumps(summary, ensure_ascii=False, indent=2))
     return summary
+
+
+def render_review(summary, review_items, camera):
+    """사람 검토 큐 페이지. 각 후보에 사유 코드와 크롭을 붙이고, 판정 버튼을 제공한다."""
+    rows = []
+    for it in review_items[:200]:
+        crop = it.get("crop", "")
+        reasons = ", ".join(it.get("reason_text") or it.get("reasons", []))
+        rows.append(
+            f'<div class="item" data-key="{it["frame_index"]}_{it["track_id"]}">'
+            f'<img src="{crop}" alt="">'
+            f'<div class="meta"><b>{it["action"]}</b> · {it["state"]} · p_stack={it.get("p_stack")}'
+            f'<br><span>{reasons}</span></div>'
+            f'<div class="btns"><button onclick="mark(this, \'off\')">무등화</button>'
+            f'<button onclick="mark(this, \'on\')">점등</button>'
+            f'<button onclick="mark(this, \'skip\')">판정보류</button></div></div>')
+    body = "".join(rows) or "<p>검토 대기 후보가 없습니다.</p>"
+    return f"""<!doctype html><html lang="ko"><meta charset="utf-8">
+<title>검토 큐 — {camera}</title>
+<style>
+body{{font-family:-apple-system,'Malgun Gothic',sans-serif;background:#0f1216;color:#e6edf3;margin:24px}}
+h1{{font-size:18px}} .grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}}
+.item{{background:#171c22;border:1px solid #28313b;border-radius:10px;padding:10px}}
+.item img{{width:100%;border-radius:6px;background:#000;min-height:70px}}
+.meta{{font-size:11.5px;color:#8b98a5;margin:6px 0}} .meta b{{color:#e6edf3}}
+.btns button{{margin-right:4px;font-size:11px;padding:4px 8px;border-radius:6px;border:1px solid #3d4b5a;background:#1f6feb;color:#fff;cursor:pointer}}
+.done{{opacity:.45}} .cnt{{color:#8b98a5;font-size:12px}}
+</style>
+<h1>사람 검토 큐 · {camera}</h1>
+<p class="cnt">검토 {summary.get('review_pending', 0)}건 · 보류 {summary.get('hold', 0)}건 ·
+확정 ON {summary.get('policy', {}).get('actions', {}).get('CONFIRM_ON', 0)}건 ·
+확정 OFF {summary.get('policy', {}).get('actions', {}).get('CONFIRM_OFF', 0)}건</p>
+<div class="grid">{body}</div>
+<script>
+async function mark(btn, label){{
+  const item = btn.closest('.item');
+  const key = item.dataset.key;
+  item.classList.add('done');
+  try {{
+    await fetch('/api/review', {{method:'POST', headers:{{'Content-Type':'application/json'}},
+      body: JSON.stringify({{key:key, label:label, camera:{camera!r}}})}});
+  }} catch(e) {{}}
+}}
+</script></html>"""
 
 
 def render_html(summary, events, frame_rows):

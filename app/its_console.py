@@ -166,6 +166,7 @@ def run_job(job_id, camera, source, kind, opts):
         result = {"camera": camera, "kind": kind, "observability": obs, "summary": summary,
                   "annotated": [f"/files/{_safe(camera)}/run/annotated/{p.name}" for p in ann],
                   "report": f"/files/{_safe(camera)}/run/report.html",
+                  "review": f"/files/{_safe(camera)}/run/review.html",
                   "finished": time.strftime("%H:%M:%S")}
         with JOB_LOCK:
             JOBS[job_id].update({"status": "done", "stage": "완료", "result": result})
@@ -295,7 +296,7 @@ function render(R){
      <tr><td>p90 지연</td><td>${s.latency_p90_ms}ms</td></tr>
    </table>
    <div class="imgs">${R.annotated.map(u=>`<img src="${u}">`).join('')}</div>
-   <p><a href="${R.report}" target="_blank" style="color:#7cc4ff">상세 리포트 열기</a></p>`;
+   <p><a href="${R.report}" target="_blank" style="color:#7cc4ff">상세 리포트</a> · <a href="${R.review}" target="_blank" style="color:#fbbf24">검토 큐 열기</a></p><p class="mut">확정 OFF ${s.policy?.actions?.CONFIRM_OFF ?? 0}건 · 확정 ON ${s.policy?.actions?.CONFIRM_ON ?? 0}건 · 검토 대기 ${s.review_pending ?? 0}건 · 보류 ${s.hold ?? 0}건</p>`;
 }
 load();
 </script></html>"""
@@ -342,6 +343,15 @@ class Handler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         path = urllib.parse.urlparse(self.path).path
+        if path == "/api/review":
+            n = int(self.headers.get("Content-Length", 0))
+            req = json.loads(self.rfile.read(n) or b"{}")
+            fb = ROOT / "runs_console" / "review_feedback.jsonl"
+            fb.parent.mkdir(parents=True, exist_ok=True)
+            rec = dict(req, at=time.strftime("%Y-%m-%d %H:%M:%S"))
+            with fb.open("a", encoding="utf-8") as fh:
+                fh.write(json.dumps(rec, ensure_ascii=False) + "\n")
+            return self._send(200, {"ok": True, "saved": str(fb)})
         if path == "/api/run":
             n = int(self.headers.get("Content-Length", 0))
             req = json.loads(self.rfile.read(n) or b"{}")

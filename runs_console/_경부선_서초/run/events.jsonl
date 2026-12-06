@@ -1,1 +1,2 @@
-{"camera": "[경부선] 서초", "frame_index": 28, "track_id": 70, "state": "off", "evidence": 0.757, "box": [341, 436, 403, 479], "time_s": 28.0}
+{"camera": "[경부선] 서초", "frame_index": 41, "track_id": 125, "state": "off", "evidence": 0.511, "box": [325, 425, 388, 473], "time_s": 41.0}
+{"camera": "[경부선] 서초", "frame_index": 41, "track_id": 129, "state": "off", "evidence": 0.335, "box": [0, 418, 92, 478], "time_s": 41.0}

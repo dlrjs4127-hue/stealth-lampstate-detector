@@ -15,6 +15,8 @@
 | `docs/MAP.md` | 이 문서. 저장소 구조 안내 |
 | `results/metrics_summary.md` | 실험 5종 결과 요약표 |
 | `src/` | 데이터 구축·학습·평가 스크립트 |
+| `docs/ERROR_POLICY.md` | 오인식·미인식 대응 정책(사유 코드·확정 조건·검토 루프) |
+| `src/error_policy.py` | 정책 엔진(확정/검토/보류/거부/운영알림) |
 | `docs/PROJECT_MEANING.md` | 프로젝트의 의미 재정의(관측 가능성 지도·2채널 모델·오경보 계량) |
 | `src/lamp_contrast_model.py` | 대비(contrast) 채널 — 밝기 불변 등화 판정, 로지스틱 |
 | `src/lamp_stack_model.py` | CNN+대비 스택 및 OFF 오판 재검토 |

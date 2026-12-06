@@ -5,12 +5,12 @@
   "detector": "vehicle_coco_yolov8n_960.onnx",
   "lamp_cnn": "lamp_cnn_96.onnx",
   "units": 88,
-  "vehicles": 482,
-  "on": 12,
-  "off": 6,
-  "unknown": 464,
-  "events": 1,
-  "latency_mean_ms": 309.8,
-  "latency_p90_ms": 375.6,
-  "created": "2026-12-06 19:30:16"
+  "vehicles": 508,
+  "on": 21,
+  "off": 10,
+  "unknown": 477,
+  "events": 2,
+  "latency_mean_ms": 308.5,
+  "latency_p90_ms": 390.7,
+  "created": "2026-12-06 19:34:14"
 }

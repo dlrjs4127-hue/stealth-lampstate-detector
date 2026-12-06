@@ -1,0 +1,32 @@
+{
+  "input": "D:\\Cache\\its_night\\2026-12-04_2000",
+  "camera": "2026-12-04_2000",
+  "view": "rear",
+  "detector": "vehicle_coco_yolov8n_960.onnx",
+  "lamp_cnn": "lamp_cnn_96.onnx",
+  "units": 36,
+  "vehicles": 76,
+  "on": 15,
+  "off": 8,
+  "unknown": 53,
+  "events": 0,
+  "latency_mean_ms": 285.4,
+  "latency_p90_ms": 325.3,
+  "created": "2026-12-06 19:39:54",
+  "policy": {
+    "actions": {
+      "REVIEW": 51,
+      "HOLD": 24,
+      "REJECT": 1
+    },
+    "reasons": {
+      "R4": 51,
+      "R1": 23,
+      "R7": 1,
+      "R8": 1
+    },
+    "total": 76
+  },
+  "review_pending": 51,
+  "hold": 24
+}

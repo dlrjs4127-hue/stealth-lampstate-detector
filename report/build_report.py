@@ -17,12 +17,16 @@ import report_additions as A  # noqa: E402
 
 
 def merged_blocks():
-    """본문 블록에 5.10(추가 모델)과 7장(연구의 의미)을 끼워 넣고 결론을 8장으로 바꾼다."""
+    """본문 블록에 4.8(정책), 5.10~5.13(추가 모델·스캔·ablation·정책결과), 7장(의미)을 끼워 넣는다."""
+    split = next(i for i, x in enumerate(A.BLOCKS_POLICY) if str(x[1]).startswith("5.13"))
     out = []
     for b in C.BLOCKS:
+        if b[0] == "h1" and b[1] == "5. 실험 결과":
+            out.extend(A.BLOCKS_POLICY[:split])
         if b[0] == "h1" and b[1] == "6. 논의":
             out.extend(A.BLOCKS_510)
             out.extend(A.BLOCKS_511)
+            out.extend(A.BLOCKS_POLICY[split:])
         if b[0] == "h1" and b[1] == "7. 결론":
             out.extend(A.BLOCKS_7)
             out.append(("h1", "8. 결론"))
