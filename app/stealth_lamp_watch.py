@@ -34,6 +34,7 @@ sys.path.insert(0, str(ROOT / "src"))
 import lamp_features as L  # noqa: E402
 
 IMG_EXT = (".png", ".jpg", ".jpeg", ".bmp")
+PARAMS = dict(L.DEFAULT_PARAMS)
 STATE_COLORS = {"on": (80, 200, 80), "off": (60, 60, 230), "unknown": (60, 200, 230)}
 
 
@@ -208,11 +209,13 @@ def run(args):
     out_dir = Path(args.out) if args.out else ROOT / "runs_out" / f"run_{time.strftime('%Y%m%d_%H%M%S')}"
     ann_dir = out_dir / "annotated"; ann_dir.mkdir(parents=True, exist_ok=True)
 
+    global PARAMS
+    PARAMS = dict(L.DEFAULT_PARAMS, min_judge_width=args.min_judge_width)
     det = OnnxDetector(args.detector, imgsz=args.imgsz, conf=args.conf) if args.detector else None
     cnn = None if args.no_cnn else LampCNN(args.lamp_cnn)
     tracker = IoUTracker()
     judge = EventJudge(EventConfig())
-    events, frame_rows, lat = [], [], []
+    events, frame_rows, lat, det_log = [], [], [], []
     writer = None
 
     def handle(img, name, idx):
@@ -222,8 +225,14 @@ def run(args):
         for d in dets:
             crop = L.crop_with_pad(img, d["box"])
             f = L.lamp_features(crop)
-            state, score, why = L.decide(f, view=args.view)
+            state, score, why = L.decide(f, view=args.view, p=PARAMS)
             p_on = cnn.p_on(crop) if cnn is not None else None
+            # 화면에서 등화를 분해할 수 없는 크기면 CNN으로도 뒤집지 않는다(판정 보류 유지)
+            if why in ("too_far_for_state", "crop_too_small"):
+                p_on = cnn.p_on(crop) if cnn is not None else None
+                d.update({"state": "unknown", "score": score, "reason": why, "p_on": p_on})
+                rows.append(d)
+                continue
             if p_on is not None and args.combine != "rule":
                 cnn_on = p_on >= 0.5
                 rule_on = state == "on"
@@ -245,6 +254,10 @@ def run(args):
             d.update({"state": state, "score": score, "reason": why, "p_on": p_on})
             rows.append(d)
         rows = tracker.update(rows)
+        for d in rows:
+            det_log.append({"frame_index": int(idx), "track_id": int(d["track_id"]),
+                            "box": [int(v) for v in d["box"]], "state": d["state"],
+                            "score": d["score"], "p_on": d.get("p_on"), "reason": d.get("reason")})
         for d in rows:
             tr = tracker.tracks[d["track_id"]]
             tr["id"] = d["track_id"]
@@ -316,6 +329,8 @@ def run(args):
         "latency_p90_ms": round(float(np.percentile(lat, 90)), 1) if lat else 0,
         "created": time.strftime("%Y-%m-%d %H:%M:%S"),
     }
+    (out_dir / "detections.jsonl").write_text(
+        "\n".join(json.dumps(d, ensure_ascii=False) for d in det_log), encoding="utf-8")
     (out_dir / "events.jsonl").write_text(
         "\n".join(json.dumps(e, ensure_ascii=False) for e in events), encoding="utf-8")
     (out_dir / "summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2),
@@ -378,6 +393,8 @@ def main():
     ap.add_argument("--combine", default="rescue", choices=["rule", "cnn", "or", "and", "rescue"],
                     help="규칙·CNN 결합 방식 (기본 or: 하나라도 점등 증거면 ON)")
     ap.add_argument("--view", default="rear", choices=["rear", "front"])
+    ap.add_argument("--min-judge-width", type=int, default=0,
+                    help="등화 판정 최소 차량 폭(px). 이보다 작으면 UNKNOWN (0=비활성)")
     ap.add_argument("--conf", type=float, default=0.30)
     ap.add_argument("--imgsz", type=int, default=960)
     ap.add_argument("--fps", type=float, default=0)

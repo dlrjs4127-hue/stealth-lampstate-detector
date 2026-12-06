@@ -1,0 +1,31 @@
+{
+  "pairs": 628,
+  "flag_counts": {
+    "no_vehicle_both": 44,
+    "label_swap_rule": 17,
+    "scene_changed_brightness": 103,
+    "no_signal_cnn": 47
+  },
+  "flagged_pairs": 209,
+  "flagged_ratio": 0.3328,
+  "by_split": {
+    "train": {
+      "n": 449,
+      "flagged": 143
+    },
+    "val": {
+      "n": 85,
+      "flagged": 31
+    },
+    "test": {
+      "n": 94,
+      "flagged": 35
+    }
+  },
+  "control_pairs": {
+    "n": 20,
+    "iou_below_0_3": 9,
+    "no_change": 0,
+    "median_iou": 0.304
+  }
+}

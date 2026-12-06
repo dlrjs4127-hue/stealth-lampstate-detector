@@ -11,8 +11,8 @@
       "rule": {
         "n": 188,
         "on_acc": 0.6064,
-        "off_acc": 0.617,
-        "balanced_acc": 0.6117,
+        "off_acc": 0.3511,
+        "balanced_acc": 0.4787,
         "unknown_rate": 0.266
       },
       "rule_decisive_only": {
@@ -26,7 +26,7 @@
         "on_acc": 0.8936,
         "off_acc": 0.9468,
         "balanced_acc": 0.9202,
-        "unknown_rate": 0.25
+        "mid_band_rate": 0.25
       },
       "hybrid_and": {
         "n": 188,
@@ -53,8 +53,8 @@
       "rule": {
         "n": 188,
         "on_acc": 0.5957,
-        "off_acc": 0.5426,
-        "balanced_acc": 0.5691,
+        "off_acc": 0.2979,
+        "balanced_acc": 0.4468,
         "unknown_rate": 0.2553
       },
       "rule_decisive_only": {
@@ -68,7 +68,7 @@
         "on_acc": 0.8404,
         "off_acc": 0.8723,
         "balanced_acc": 0.8564,
-        "unknown_rate": 0.2766
+        "mid_band_rate": 0.2766
       },
       "hybrid_and": {
         "n": 188,
@@ -95,8 +95,8 @@
       "rule": {
         "n": 188,
         "on_acc": 0.5957,
-        "off_acc": 0.617,
-        "balanced_acc": 0.6064,
+        "off_acc": 0.3723,
+        "balanced_acc": 0.484,
         "unknown_rate": 0.2553
       },
       "rule_decisive_only": {
@@ -110,7 +110,7 @@
         "on_acc": 0.8723,
         "off_acc": 0.9574,
         "balanced_acc": 0.9149,
-        "unknown_rate": 0.2287
+        "mid_band_rate": 0.2287
       },
       "hybrid_and": {
         "n": 188,
@@ -137,8 +137,8 @@
       "rule": {
         "n": 188,
         "on_acc": 0.2021,
-        "off_acc": 0.9468,
-        "balanced_acc": 0.5745,
+        "off_acc": 0.7128,
+        "balanced_acc": 0.4574,
         "unknown_rate": 0.234
       },
       "rule_decisive_only": {
@@ -152,7 +152,7 @@
         "on_acc": 0.6064,
         "off_acc": 1.0,
         "balanced_acc": 0.8032,
-        "unknown_rate": 0.2713
+        "mid_band_rate": 0.2713
       },
       "hybrid_and": {
         "n": 188,
@@ -195,8 +195,8 @@
     "rule": {
       "n": 898,
       "on_acc": 0.6281,
-      "off_acc": 0.5924,
-      "balanced_acc": 0.6102,
+      "off_acc": 0.4031,
+      "balanced_acc": 0.5156,
       "unknown_rate": 0.1982
     },
     "cnn": {

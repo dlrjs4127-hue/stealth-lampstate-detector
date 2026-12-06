@@ -1,0 +1,44 @@
+{
+  "test_all": 94,
+  "test_audit_clean": 59,
+  "all": {
+    "rule": {
+      "n": 188,
+      "on_acc": 0.6064,
+      "off_acc": 0.617,
+      "balanced_acc": 0.6117
+    },
+    "cnn": {
+      "n": 188,
+      "on_acc": 0.8936,
+      "off_acc": 0.9468,
+      "balanced_acc": 0.9202
+    },
+    "or": {
+      "n": 188,
+      "on_acc": 0.9468,
+      "off_acc": 0.617,
+      "balanced_acc": 0.7819
+    }
+  },
+  "audit_clean": {
+    "rule": {
+      "n": 118,
+      "on_acc": 0.5085,
+      "off_acc": 0.7458,
+      "balanced_acc": 0.6271
+    },
+    "cnn": {
+      "n": 118,
+      "on_acc": 0.9661,
+      "off_acc": 1.0,
+      "balanced_acc": 0.9831
+    },
+    "or": {
+      "n": 118,
+      "on_acc": 0.9661,
+      "off_acc": 0.7458,
+      "balanced_acc": 0.8559
+    }
+  }
+}

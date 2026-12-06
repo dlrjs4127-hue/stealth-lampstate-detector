@@ -1,0 +1,28 @@
+{
+  "n": 12,
+  "labels": {
+    "1": "false_off",
+    "2": "not_vehicle",
+    "3": "false_off",
+    "4": "false_off",
+    "5": "false_off",
+    "6": "false_off",
+    "7": "ambiguous",
+    "8": "false_off",
+    "9": "ambiguous",
+    "10": "not_vehicle",
+    "11": "ambiguous",
+    "12": "false_off"
+  },
+  "counts": {
+    "false_off": 7,
+    "not_vehicle": 2,
+    "ambiguous": 3
+  },
+  "true_off": 0,
+  "false_off": 7,
+  "not_vehicle": 2,
+  "ambiguous": 3,
+  "precision_off": 0.0,
+  "note": "2026-12-04~05 ITS 야간 3세트에서 OFF로 판정된 12건을 육안 확인(스틸 19:20). 점등 차량을 OFF로 본 사례가 대부분."
+}

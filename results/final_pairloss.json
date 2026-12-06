@@ -1,0 +1,41 @@
+{
+  "lambda_0.0": {
+    "val_bal": 0.9176,
+    "test": {
+      "on_acc": 0.9468,
+      "off_acc": 0.8617,
+      "balanced_acc": 0.9043
+    },
+    "control": {
+      "on_acc": 0.25,
+      "off_acc": 1.0,
+      "balanced_acc": 0.625
+    }
+  },
+  "lambda_0.05": {
+    "val_bal": 0.9647,
+    "test": {
+      "on_acc": 0.9787,
+      "off_acc": 0.9362,
+      "balanced_acc": 0.9574
+    },
+    "control": {
+      "on_acc": 0.15,
+      "off_acc": 1.0,
+      "balanced_acc": 0.575
+    }
+  },
+  "lambda_0.2": {
+    "val_bal": 0.9882,
+    "test": {
+      "on_acc": 1.0,
+      "off_acc": 0.9894,
+      "balanced_acc": 0.9947
+    },
+    "control": {
+      "on_acc": 0.25,
+      "off_acc": 1.0,
+      "balanced_acc": 0.625
+    }
+  }
+}

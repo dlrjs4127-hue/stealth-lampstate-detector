@@ -32,7 +32,8 @@ DEFAULT_PARAMS = {
     "white_hi": 0.02,
     "white_blob_hi": 10,
     # 화질 게이트
-    "min_width_px": 40,
+    "min_width_px": 40,        # 크롭 최소 크기(이보다 작으면 특징 계산 불가)
+    "min_judge_width": 0,      # 등화 판정 최소 차량 폭(px), 0=비활성(프로그램에서 운용값 지정)
     "min_mean_v": 18,
     "max_bright_frac": 0.35,
     "min_sharp": 3.0,
@@ -121,11 +122,18 @@ def white_evidence(f, p=DEFAULT_PARAMS):
 
 
 def quality_gate(f, p=DEFAULT_PARAMS):
-    """화질 게이트. None 이면 통과, 아니면 사유 문자열."""
+    """화질·판정가능 게이트. None 이면 통과, 아니면 사유 문자열.
+
+    min_judge_width 는 '등화를 판정할 수 있는 최소 차량 폭'이다. 이보다 작으면
+    램프가 1~3px 수준이라 ON/OFF 를 주장할 수 없으므로 UNKNOWN 으로 보류한다.
+    (2026-12-06 라이브 ITS 클립에서 20~40px 차량이 전부 OFF 로 떨어지는 문제를 막기 위해 추가)
+    """
     if f is None:
         return "crop_too_small"
     if f["w"] < p["min_width_px"]:
-        return "too_far"
+        return "crop_too_small"
+    if p.get("min_judge_width", 0) and f["w"] < p["min_judge_width"]:
+        return "too_far_for_state"
     if f["mean_v"] < p["min_mean_v"]:
         return "too_dark"
     if f["bright_frac"] > p["max_bright_frac"]:

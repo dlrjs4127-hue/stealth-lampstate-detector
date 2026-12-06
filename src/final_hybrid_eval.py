@@ -33,14 +33,24 @@ def rule_state(f, gate=True):
 
 
 def agg(preds, truths, unk=None):
+    """UNKNOWN 은 '오답'으로 처리한다.
+
+    unk 가 주어지면 분모는 정답 라벨 전체로 두고, UNKNOWN 은 정답으로 세지 않는다.
+    (2026-12-06 감사: 이전 구현은 UNKNOWN 을 OFF 로 세어 OFF 정확도를 과대평가했다.)
+    """
     p = np.asarray(preds); t = np.asarray(truths)
     on, off = t == 1, t == 0
-    on_acc = float((p[on] == 1).mean()) if on.any() else 0.0
-    off_acc = float((p[off] == 0).mean()) if off.any() else 0.0
+    if unk is not None:
+        u = np.asarray(unk)
+        on_acc = float(((p[on] == 1) & (~u[on])).mean()) if on.any() else 0.0
+        off_acc = float(((p[off] == 0) & (~u[off])).mean()) if off.any() else 0.0
+    else:
+        on_acc = float((p[on] == 1).mean()) if on.any() else 0.0
+        off_acc = float((p[off] == 0).mean()) if off.any() else 0.0
     d = {"n": int(len(t)), "on_acc": round(on_acc, 4), "off_acc": round(off_acc, 4),
          "balanced_acc": round((on_acc + off_acc) / 2, 4)}
     if unk is not None:
-        d["unknown_rate"] = round(float(np.mean(unk)), 4)
+        d["unknown_rate"] = round(float(np.mean(u)), 4)
     return d
 
 
@@ -87,7 +97,8 @@ def main():
             "rule": agg(r_on, t, unk),
             "rule_decisive_only": agg([p for p, u in zip(r_on, unk) if not u],
                                       [x for x, u in zip(t, unk) if not u]),
-            "cnn": agg(c_on, t, [(0.30 < r["p_on"] < 0.70) for r in rows]),
+            # CNN 은 UNKNOWN 을 내지 않는다(이진). 중간확률 비율은 참고값으로 따로 남긴다.
+            "cnn": dict(agg(c_on, t), mid_band_rate=round(float(np.mean([0.30 < r["p_on"] < 0.70 for r in rows])), 4)),
             "hybrid_and": agg(both_on, t),
             "hybrid_or": agg(either, t),
             "hybrid_rescue": agg(rescue, t, runk),
