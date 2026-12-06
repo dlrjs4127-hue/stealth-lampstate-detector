@@ -1,0 +1,32 @@
+{
+  "fit_on": 449,
+  "test_on": 94,
+  "test_off": 94,
+  "methods": {
+    "A_contrast_gauss": {
+      "auroc": 0.5576,
+      "tpr_at_5fpr": 0.1489
+    },
+    "B_clip_gauss": {
+      "auroc": 0.9621,
+      "tpr_at_5fpr": 0.8085
+    },
+    "C_clip_knn": {
+      "auroc": 0.8923,
+      "tpr_at_5fpr": 0.5213
+    },
+    "D_rule_baseline": {
+      "auroc": 0.8614,
+      "tpr_at_5fpr": 0.0
+    }
+  },
+  "control": {
+    "n_pairs": 20,
+    "contrast_gauss": {
+      "auroc": 0.515
+    },
+    "clip_knn": {
+      "auroc": 1.0
+    }
+  }
+}

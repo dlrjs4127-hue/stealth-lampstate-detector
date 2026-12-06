@@ -1,0 +1,35 @@
+{
+  "fit_n": 449,
+  "eval_n": 81,
+  "on_n": 47,
+  "off_n": 2,
+  "unk_n": 32,
+  "auc_on_vs_off": 0.6702,
+  "on_score_median": 3844.22,
+  "off_scores": [
+    5313.07,
+    4224.13
+  ],
+  "off_rank_pct": [
+    14.8,
+    32.1
+  ],
+  "threshold_p95_on": 6816.24,
+  "by_bucket": {
+    "big": {
+      "n": 22,
+      "on_count": 20,
+      "on_false_alarm_rate": 0.05
+    },
+    "mid": {
+      "n": 27,
+      "on_count": 25,
+      "on_false_alarm_rate": 0.04
+    },
+    "small": {
+      "n": 32,
+      "on_count": 2,
+      "on_false_alarm_rate": 0.5
+    }
+  }
+}
