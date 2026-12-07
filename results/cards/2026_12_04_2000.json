@@ -1,0 +1,17 @@
+{
+  "camera": "2026-12-04 2000",
+  "generated": "2026-12-07 02:42",
+  "vehicles": 76,
+  "judgeable": 0,
+  "judgeable_rate": null,
+  "on": 15,
+  "on_rate": 0.197,
+  "candidates": 8,
+  "candidate_rate": 0.105,
+  "frames": 36,
+  "latency_ms": 193.8,
+  "grade": "C",
+  "advice": "폭 정보 없음(집계만)",
+  "runs": [],
+  "recommendation": "단속 근거로 사용 불가. 화각 확대 전까지 수집용."
+}

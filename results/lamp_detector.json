@@ -1,0 +1,6 @@
+{
+  "pairs": 94,
+  "on_lamp_recall": 0.894,
+  "off_no_lamp_rate": 0.883,
+  "balanced": 0.888
+}

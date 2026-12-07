@@ -309,6 +309,13 @@ def run(args):
                 else:
                     why = "auto_fallback"
                 d_extra = {}
+            elif args.state_model == "consensus" and p_on is not None and p_contrast is not None:
+                p_stack = stack.p_on(p_on, p_contrast)
+                votes = (int(_rule_state == "on") + int(p_on >= 0.5)
+                         + int(p_contrast >= 0.5) + int(p_stack >= 0.5))
+                state = "on" if votes >= 3 else ("off" if votes <= 1 else "unknown")
+                why = f"consensus_{votes}of4"
+                d_extra = {"votes_on": votes, "p_stack": round(p_stack, 3)}
             elif args.state_model == "stack" and p_on is not None and p_contrast is not None:
                 p_stack = stack.p_on(p_on, p_contrast)
                 state = state_from_prob(p_stack)
@@ -605,7 +612,7 @@ def main():
     ap.add_argument("--lamp-cnn", default=str(ROOT / "models" / "lamp_cnn_96.onnx"))
     ap.add_argument("--no-cnn", action="store_true", help="보조 CNN 없이 규칙만 사용")
     ap.add_argument("--state-model", default="stack",
-                    choices=["rule", "cnn", "contrast", "stack", "auto", "clip"],
+                    choices=["rule", "cnn", "contrast", "stack", "auto", "clip", "consensus"],
                     help="등화 상태 모델 (기본 stack: CNN+대비 결합, auto: 어두우면 밝기정규화 CNN)")
     ap.add_argument("--combine", default="rescue", choices=["rule", "cnn", "or", "and", "rescue"],
                     help="규칙·CNN 결합 방식 (기본 or: 하나라도 점등 증거면 ON)")

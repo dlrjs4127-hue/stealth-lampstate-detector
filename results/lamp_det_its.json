@@ -1,0 +1,8 @@
+{
+  "labeled": 49,
+  "on_n": 47,
+  "off_n": 2,
+  "on_lamp_recall": 0.213,
+  "off_no_lamp_rate": 1.0,
+  "balanced": 0.606
+}

@@ -1,0 +1,19 @@
+{
+  "camera": "경부선 상적교",
+  "generated": "2026-12-07 02:42",
+  "vehicles": 135,
+  "judgeable": 5,
+  "judgeable_rate": 0.037,
+  "on": 21,
+  "on_rate": 0.156,
+  "candidates": 0,
+  "candidate_rate": 0.0,
+  "frames": 0,
+  "latency_ms": null,
+  "grade": "C",
+  "advice": "후보 선별만",
+  "runs": [
+    "20261206_2221"
+  ],
+  "recommendation": "단속 근거로 사용 불가. 화각 확대 전까지 수집용."
+}

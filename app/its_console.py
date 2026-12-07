@@ -216,7 +216,7 @@ th{color:var(--mut);font-weight:500} td:first-child,th:first-child{text-align:le
 .imgs img{width:100%;border:1px solid var(--line);border-radius:6px}
 .mut{color:var(--mut)} .err{color:var(--bad);white-space:pre-wrap;font-size:12px}
 </style>
-<header><h1>ITS 등화 판정 콘솔</h1><span id="hint">카메라를 고르고 분석을 실행하세요</span></header>
+<header><h1><a href="/api/cards" target="_blank" style="float:right;font-size:12px;padding:6px 10px;border:1px solid #cfd6dd;border-radius:8px;text-decoration:none;color:#16202b;margin:8px 12px 0 0">카메라 성적표</a>ITS 등화 판정 콘솔</h1><span id="hint">카메라를 고르고 분석을 실행하세요</span></header>
 <div style="padding:8px 22px;background:#1b2129;border-bottom:1px solid #28313b;color:#8b98a5;font-size:11.5px">연구·검토용 참고자료이며 <b style="color:#e6edf3">법적 효력이 없습니다</b>. 번호판 마스킹 기본 적용 · 보관 검토 30일 / 주석 7일 / 로그 90일 / 클립 7일 · 확정 판정도 사람 검토를 대체하지 않습니다.</div>
 <main>
 <aside>
@@ -334,6 +334,34 @@ class Handler(BaseHTTPRequestHandler):
             with JOB_LOCK:
                 j = JOBS.get(jid)
             return self._send(200, j or {"status": "error", "error": "unknown job"})
+        if path == "/api/cards":
+            sys.path.insert(0, str(ROOT / "src"))
+            import camera_card
+            cards = camera_card.all_cards()
+            for c in cards:
+                camera_card.save(c)
+            return self._send(200, {"cards": [
+                {"camera": c["camera"], "grade": c["grade"],
+                 "judgeable_rate": c["judgeable_rate"], "vehicles": c["vehicles"],
+                 "html": "/cards/" + "".join(ch if ch.isalnum() else "_" for ch in c["camera"])[:60] + ".html"}
+                for c in cards]})
+        if path.startswith("/api/card/"):
+            cam = urllib.parse.unquote(path[len("/api/card/"):])
+            sys.path.insert(0, str(ROOT / "src"))
+            import camera_card
+            stats = camera_card.collect()
+            if cam not in stats:
+                return self._send(404, {"error": "no data", "camera": cam,
+                                        "known": sorted(stats.keys())[:20]})
+            card = camera_card.build_card(cam, stats[cam])
+            out = camera_card.save(card)
+            return self._send(200, {"card": card, "html": "/cards/" + out.name})
+        if path.startswith("/cards/"):
+            name = urllib.parse.unquote(path[len("/cards/"):])
+            fp = (ROOT / "results" / "cards" / name).resolve()
+            if not str(fp).startswith(str((ROOT / "results" / "cards").resolve())) or not fp.exists():
+                return self._send(404, {"error": "not found"})
+            return self._send(200, fp.read_bytes(), "text/html; charset=utf-8")
         if path.startswith("/files/"):
             rel = urllib.parse.unquote(path[len("/files/"):])
             fp = (OUT_ROOT / rel).resolve()

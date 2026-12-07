@@ -1,0 +1,48 @@
+{
+  "detections": 1045,
+  "vote4_distribution": {
+    "0": 100,
+    "1": 232,
+    "2": 139,
+    "3": 308,
+    "4": 266
+  },
+  "labeled": 196,
+  "labeled_on_share": 0.959,
+  "by_vote4": {
+    "0": {
+      "n": 11,
+      "accuracy": 0.182
+    },
+    "1": {
+      "n": 30,
+      "accuracy": 0.0
+    },
+    "2": {
+      "n": 31,
+      "accuracy": 0.065
+    },
+    "3": {
+      "n": 62,
+      "accuracy": 0.984
+    },
+    "4": {
+      "n": 62,
+      "accuracy": 0.952
+    }
+  },
+  "rule_ge3_confirm": {
+    "n": 124,
+    "precision_on": 0.968
+  },
+  "rule_lt3_hold": {
+    "n": 72,
+    "off_rate": 0.056
+  },
+  "clip_saturation": {
+    "mean_p_on": 0.56,
+    "on_rate": 0.561,
+    "accuracy_on_labels": 0.597,
+    "majority_baseline": 0.959
+  }
+}

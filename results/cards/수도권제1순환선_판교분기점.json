@@ -1,0 +1,20 @@
+{
+  "camera": "수도권제1순환선 판교분기점",
+  "generated": "2026-12-07 02:42",
+  "vehicles": 353,
+  "judgeable": 1,
+  "judgeable_rate": 0.003,
+  "on": 17,
+  "on_rate": 0.048,
+  "candidates": 2,
+  "candidate_rate": 0.006,
+  "frames": 88,
+  "latency_ms": 350.0,
+  "grade": "C",
+  "advice": "후보 선별만",
+  "runs": [
+    "20261206_2159",
+    "20261206_2221"
+  ],
+  "recommendation": "단속 근거로 사용 불가. 화각 확대 전까지 수집용."
+}

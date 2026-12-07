@@ -7,6 +7,7 @@
 """
 import base64
 import html
+import re
 import sys
 from pathlib import Path
 
@@ -36,12 +37,18 @@ def merged_blocks():
             out.extend(A.BLOCKS_SPOT)
             out.extend(A.BLOCKS_RULEHONEST)
             out.extend(A.BLOCKS_CLOSERANGE)
+            out.extend(A.BLOCKS_HEATMAP)
+            out.extend(A.BLOCKS_CARD)
+            out.extend(A.BLOCKS_CONSENSUS)
+            out.extend(A.BLOCKS_PRIORITY)
+            out.extend(A.BLOCKS_LAMPDET)
             out.extend(A.BLOCKS_VIEWFIX)
             out.extend(A.BLOCKS_ROUND3)
         if b[0] == "h1" and b[1] == "7. 결론":
             out.extend(A.BLOCKS_7)
             out.extend(A.BLOCKS_USE)
             out.append(("h1", "9. 결론"))
+            out.extend(A.BLOCKS_CLAIMS)
             continue
         out.append(b)
     return out
@@ -95,6 +102,12 @@ def img_src(name):
     return f"data:{mime};base64,{b}"
 
 
+def md(t):
+    """**강조** 를 <strong>으로 바꾼다(문단용)."""
+    t = html.escape(str(t), quote=False)
+    return re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", t, flags=re.S)
+
+
 def esc(t):
     return html.escape(str(t), quote=False)
 
@@ -117,7 +130,7 @@ def build_html():
         elif kind == "h2":
             parts.append(f"<h2>{esc(b[1])}</h2>")
         elif kind == "p":
-            parts.append(f"<p>{esc(b[1])}</p>")
+            parts.append(f"<p>{md(b[1])}</p>")
         elif kind == "small":
             parts.append(f'<p class="small">{esc(b[1])}</p>')
         elif kind == "ref":
@@ -133,7 +146,7 @@ def build_html():
         elif kind == "table":
             _, cap, headers, rows = b
             th = "".join(f"<th>{esc(h)}</th>" for h in headers)
-            trs = "".join("<tr>" + "".join(f"<td>{esc(c)}</td>" for c in r) + "</tr>" for r in rows)
+            trs = "".join("<tr>" + "".join(f"<td>{md(c)}</td>" for c in r) + "</tr>" for r in rows)
             parts.append(f"<table><caption>{esc(cap)}</caption><thead><tr>{th}</tr></thead>"
                          f"<tbody>{trs}</tbody></table>")
     parts.append("</body></html>")
@@ -228,3 +241,46 @@ if __name__ == "__main__":
     print("html:", h, h.stat().st_size)
     d = build_docx()
     print("docx:", d, d.stat().st_size)
+
+
+# ---- 번호 자동 정리 (표·그림) ----
+_TBL = re.compile(r"표\s*((?:[A-Z]-\d+)|(?:\d+(?:-\d+)?))")
+_FIG = re.compile(r"그림\s*((?:[A-Z]-\d+)|(?:\d+(?:-\d+)?))")
+
+
+def _renumber(blocks):
+    """표·그림 번호를 등장 순서로 다시 매기고, 본문 참조도 함께 고친다. 셀의 ** 도 제거."""
+    tmap, fmap = {}, {}
+    tn = fn = 0
+    out = []
+    for b in blocks:
+        b = list(b)
+        if b[0] == "table":
+            tn += 1
+            old = _TBL.match(b[1] or "")
+            if old and old.group(1) not in tmap:
+                tmap[old.group(1)] = str(tn)
+            rest = _TBL.sub("", b[1] or "", count=1).lstrip(". ")
+            prefix = "부록 " if rest[:1] in "ABCDEFGH" and rest[1:2] == " " else ""
+            b[1] = f"{prefix}표 {tn}. {rest}" if not prefix else f"표 {tn}. {rest}"
+            if len(b) > 3:
+                b[3] = [[str(c).replace("**", "") for c in row] for row in b[3]]
+        elif b[0] == "fig":
+            fn += 1
+            old = _FIG.match(str(b[2]) if len(b) > 2 else "")
+            if old and old.group(1) not in fmap:
+                fmap[old.group(1)] = str(fn)
+            rest = _FIG.sub("", str(b[2]), count=1).lstrip(". ")
+            b[2] = f"그림 {fn}. {rest}"
+        elif b[0] in ("p", "small"):
+            txt = b[1]
+            for k in sorted(tmap, key=len, reverse=True):
+                txt = txt.replace(f"표 {k}", f"표 {tmap[k]}")
+            for k in sorted(fmap, key=len, reverse=True):
+                txt = txt.replace(f"그림 {k}", f"그림 {fmap[k]}")
+            b[1] = txt
+        out.append(tuple(b))
+    return out
+
+
+BLOCKS = _renumber(BLOCKS)
