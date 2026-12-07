@@ -28,6 +28,22 @@ ABSTRACT = (
     "성적표, 우선순위 점수, REST API를 구현해 운영 도구로 완성했다."
 )
 
+ABSTRACT_EN = (
+    "This study examines whether unlit vehicles can be identified in nighttime fixed ITS CCTV. "
+    "We used 628 real vehicle pairs (group-wise split, 94 test pairs), 180 frames from five nighttime ITS "
+    "sets, 1,045 live detections from four cameras, and 196 human labels. Lamp state is decided by a "
+    "consensus of four models (rule, CNN, contrast, stack); requiring three or more votes yields 0.968 "
+    "precision at 63% coverage. A dedicated YOLOv8n lamp detector, trained on auto-labelled bright regions, "
+    "reaches balanced accuracy 0.888 on close-range pairs (rule: 0.585) but only 0.213 recall on 30-pixel "
+    "ITS vehicles. A lamp-removal control test shows the original rule had zero lamp specificity, and a CLIP "
+    "probe that scored 0.995 on pairs falls to 0.597 on real ITS, below the 0.959 majority baseline. "
+    "Off-lamp candidates narrow to 5 of 1,045 detections (0.48%), yet eight cameras over 20 seconds "
+    "contained no genuinely unlit vehicle. We conclude that at 720x480 with 30-pixel vehicles, confirming "
+    "lit lamps and abstaining is reliable, whereas detecting unlit lamps is not; the contribution is a "
+    "quantified boundary, together with an observability map, camera report cards, a priority score, and a "
+    "REST interface for operational use."
+)
+
 BLOCKS = [
     ("h1", "1. 서론"),
     ("h2", "1.1 연구 배경"),

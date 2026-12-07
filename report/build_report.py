@@ -42,6 +42,7 @@ def merged_blocks():
             out.extend(A.BLOCKS_CONSENSUS)
             out.extend(A.BLOCKS_PRIORITY)
             out.extend(A.BLOCKS_LAMPDET)
+            out.extend(A.BLOCKS_TRACK)
             out.extend(A.BLOCKS_VIEWFIX)
             out.extend(A.BLOCKS_ROUND3)
         if b[0] == "h1" and b[1] == "7. 결론":
@@ -121,7 +122,8 @@ def build_html():
     parts.append(f'<div class="en">{esc(C.TITLE_EN)}</div>')
     parts.append('<div class="meta">' + "<br>".join(esc(m) for m in C.META) + "</div></div>")
 
-    parts.append(f'<div class="abstract"><b>초록</b>{esc(C.ABSTRACT)}</div>')
+    parts.append(f'<div class="abstract"><b>초록</b>{md(C.ABSTRACT)}</div>')
+    parts.append(f'<div class="abstract en"><b>Abstract</b>{esc(C.ABSTRACT_EN)}</div>')
 
     for b in BLOCKS:
         kind = b[0]
@@ -191,6 +193,7 @@ def build_docx():
 
     para("초록", 11, True, None, 4)
     para(C.ABSTRACT, 9.5, False, WD_ALIGN_PARAGRAPH.JUSTIFY, 10)
+    para(C.ABSTRACT_EN, 9.0, False, WD_ALIGN_PARAGRAPH.JUSTIFY, 8)
 
     for b in BLOCKS:
         kind = b[0]

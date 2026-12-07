@@ -1,0 +1,14 @@
+{
+  "run": "run_track_consensus",
+  "frames": 88,
+  "detections": 508,
+  "tracks": 287,
+  "tracks_multi": 105,
+  "on_tracks": 4,
+  "no_on_tracks": 87,
+  "unknown_only_tracks": 86,
+  "flip_tracks": 17,
+  "flip_rate": 0.162,
+  "mean_track_len": 3.1,
+  "confirmed_off_tracks": 0
+}
