@@ -1,0 +1,24 @@
+{
+ "A_prev_captures": {
+  "images": 968,
+  "veh_n": 1035,
+  "v1": 0.731,
+  "F": 0.706,
+  "G": 0.807,
+  "neg_n": 1898,
+  "neg_fire_F": 0.034,
+  "neg_fire_G": 0.046
+ },
+ "B_paired_synthetic": {
+  "F": {
+   "n": 60,
+   "off_recall": 1.0,
+   "on_recall": 0.733
+  },
+  "G": {
+   "n": 60,
+   "off_recall": 1.0,
+   "on_recall": 0.917
+  }
+ }
+}
