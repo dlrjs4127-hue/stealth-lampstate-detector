@@ -157,7 +157,7 @@ def main():
                  rr * (cell + 22) + j * ((n_show + cols - 1) // cols) * (cell + 22)
             x0 = cc * cell
             img[y0 + 18:y0 + 18 + crop.shape[0], x0:x0 + crop.shape[1]] = crop
-            cv2.putText(img, f"{i} {'원본' if j == 0 else '램프제거'}", (x0 + 2, y0 + 13),
+            cv2.putText(img, f"{i} {'orig' if j == 0 else 'lamps removed'}", (x0 + 2, y0 + 13),
                         cv2.FONT_HERSHEY_SIMPLEX, 0.4, (0, 0, 200), 1, cv2.LINE_AA)
     cv2.imencode(".jpg", img, [int(cv2.IMWRITE_JPEG_QUALITY), 90])[1].tofile(
         str(AUD / "sheet_removal_before_after.jpg"))
