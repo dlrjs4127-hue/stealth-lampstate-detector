@@ -16,6 +16,11 @@ sys.path.insert(0, str(HERE))
 import report_content_kr as C  # noqa: E402
 import report_additions as A  # noqa: E402
 import report_nightanom as N  # noqa: E402
+try:
+    import report_night_run as R  # noqa: E402  (자동 생성: 야간 실측)
+except Exception:
+    R = None
+
 
 
 def merged_blocks():
@@ -47,6 +52,8 @@ def merged_blocks():
             out.extend(A.BLOCKS_LAMPDET)
             out.extend(A.BLOCKS_TRACK)
             out.extend(N.BLOCKS_NIGHTANOM)
+            if R is not None:
+                out.extend(R.BLOCKS_NIGHTRUN)
         if b[0] == "h1" and b[1] == "7. 결론":
             out.extend(A.BLOCKS_7)
             out.extend(A.BLOCKS_USE)
