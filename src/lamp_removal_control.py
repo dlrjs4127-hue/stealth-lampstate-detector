@@ -44,8 +44,8 @@ def feats(img, box):
     mn = bgr.min(axis=2)
     sat = v - mn
     band = slice(int(h * 0.45), h)
-    lamp = ((v >= 200) & (sat >= 55)) | (v >= 235)
-    red = (r >= 130) & ((r - np.maximum(g, b)) >= 30)
+    lamp = ((v >= 190) & (sat >= 40)) | (v >= 235)
+    red = (r >= 175) & ((r - np.maximum(g, b)) >= 40)
     body = v[: max(1, int(h * 0.40))]
     return {
         "lamp_px": int(lamp[band].sum()),

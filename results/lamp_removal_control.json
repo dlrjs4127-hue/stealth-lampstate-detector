@@ -1,11 +1,11 @@
 {
  "n": 30,
- "new_rule_flip_rate": 0.6,
+ "new_rule_flip_rate": 1.0,
  "old_max_rule_flip_rate": 0.4,
  "old_mean_rule_flip_rate": 0.067,
  "mean_contrast_before": 144.5,
  "mean_contrast_after": 91.3,
- "mean_lamp_before": 68.6,
+ "mean_lamp_before": 75.9,
  "mean_lamp_after": 0.0,
  "rows": [
   {
@@ -40,14 +40,14 @@
    ],
    "mask_px": 907,
    "new_before": true,
-   "new_after": true,
+   "new_after": false,
    "oldmax_before": true,
    "oldmax_after": false,
    "oldmean_before": true,
    "oldmean_after": true,
    "contrast_before": 100.9,
    "contrast_after": 73.8,
-   "lamp_before": 282,
+   "lamp_before": 297,
    "lamp_after": 0
   },
   {
@@ -61,14 +61,14 @@
    ],
    "mask_px": 61,
    "new_before": true,
-   "new_after": true,
+   "new_after": false,
    "oldmax_before": true,
    "oldmax_after": true,
    "oldmean_before": false,
    "oldmean_after": false,
    "contrast_before": 139.7,
    "contrast_after": 121.7,
-   "lamp_before": 0,
+   "lamp_before": 7,
    "lamp_after": 0
   },
   {
@@ -82,14 +82,14 @@
    ],
    "mask_px": 51,
    "new_before": true,
-   "new_after": true,
+   "new_after": false,
    "oldmax_before": true,
    "oldmax_after": true,
    "oldmean_before": false,
    "oldmean_after": false,
    "contrast_before": 108.7,
    "contrast_after": 108.7,
-   "lamp_before": 0,
+   "lamp_before": 1,
    "lamp_after": 0
   },
   {
@@ -145,14 +145,14 @@
    ],
    "mask_px": 39,
    "new_before": true,
-   "new_after": true,
+   "new_after": false,
    "oldmax_before": true,
    "oldmax_after": true,
    "oldmean_before": false,
    "oldmean_after": false,
    "contrast_before": 132.0,
    "contrast_after": 80.0,
-   "lamp_before": 0,
+   "lamp_before": 7,
    "lamp_after": 0
   },
   {
@@ -166,14 +166,14 @@
    ],
    "mask_px": 199,
    "new_before": true,
-   "new_after": true,
+   "new_after": false,
    "oldmax_before": true,
    "oldmax_after": true,
    "oldmean_before": false,
    "oldmean_after": false,
    "contrast_before": 171.6,
    "contrast_after": 88.3,
-   "lamp_before": 59,
+   "lamp_before": 66,
    "lamp_after": 0
   },
   {
@@ -194,7 +194,7 @@
    "oldmean_after": true,
    "contrast_before": 112.0,
    "contrast_after": 69.6,
-   "lamp_before": 44,
+   "lamp_before": 47,
    "lamp_after": 0
   },
   {
@@ -208,14 +208,14 @@
    ],
    "mask_px": 53,
    "new_before": true,
-   "new_after": true,
+   "new_after": false,
    "oldmax_before": true,
    "oldmax_after": true,
    "oldmean_before": false,
    "oldmean_after": false,
    "contrast_before": 154.4,
    "contrast_after": 98.3,
-   "lamp_before": 1,
+   "lamp_before": 4,
    "lamp_after": 0
   },
   {
@@ -229,14 +229,14 @@
    ],
    "mask_px": 165,
    "new_before": true,
-   "new_after": true,
+   "new_after": false,
    "oldmax_before": true,
    "oldmax_after": true,
    "oldmean_before": true,
    "oldmean_after": true,
    "contrast_before": 126.4,
    "contrast_after": 95.2,
-   "lamp_before": 8,
+   "lamp_before": 20,
    "lamp_after": 0
   },
   {
@@ -299,7 +299,7 @@
    "oldmean_after": true,
    "contrast_before": 93.0,
    "contrast_after": 80.7,
-   "lamp_before": 74,
+   "lamp_before": 79,
    "lamp_after": 0
   },
   {
@@ -355,14 +355,14 @@
    ],
    "mask_px": 497,
    "new_before": true,
-   "new_after": true,
+   "new_after": false,
    "oldmax_before": true,
    "oldmax_after": true,
    "oldmean_before": true,
    "oldmean_after": false,
    "contrast_before": 157.8,
    "contrast_after": 117.0,
-   "lamp_before": 264,
+   "lamp_before": 270,
    "lamp_after": 0
   },
   {
@@ -439,14 +439,14 @@
    ],
    "mask_px": 1987,
    "new_before": true,
-   "new_after": true,
+   "new_after": false,
    "oldmax_before": true,
    "oldmax_after": false,
    "oldmean_before": true,
    "oldmean_after": true,
    "contrast_before": 129.5,
    "contrast_after": 65.7,
-   "lamp_before": 806,
+   "lamp_before": 951,
    "lamp_after": 0
   },
   {
@@ -481,7 +481,7 @@
    ],
    "mask_px": 61,
    "new_before": true,
-   "new_after": true,
+   "new_after": false,
    "oldmax_before": true,
    "oldmax_after": false,
    "oldmean_before": true,
@@ -502,7 +502,7 @@
    ],
    "mask_px": 107,
    "new_before": true,
-   "new_after": true,
+   "new_after": false,
    "oldmax_before": true,
    "oldmax_after": true,
    "oldmean_before": true,
@@ -544,14 +544,14 @@
    ],
    "mask_px": 99,
    "new_before": true,
-   "new_after": true,
+   "new_after": false,
    "oldmax_before": true,
    "oldmax_after": false,
    "oldmean_before": false,
    "oldmean_after": false,
    "contrast_before": 154.3,
    "contrast_after": 126.4,
-   "lamp_before": 12,
+   "lamp_before": 15,
    "lamp_after": 0
   },
   {
@@ -635,7 +635,7 @@
    "oldmean_after": false,
    "contrast_before": 178.3,
    "contrast_after": 90.6,
-   "lamp_before": 71,
+   "lamp_before": 75,
    "lamp_after": 0
   }
  ]
