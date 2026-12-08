@@ -1,0 +1,146 @@
+[
+ {
+  "_idx": 0,
+  "camera": "[수도권제1순환선] 판교분기점",
+  "kind": "ROAD_OBJECT",
+  "conf": "0.397",
+  "box": "[643, 261, 719, 329]",
+  "note": "train",
+  "_run": "20261208_1910"
+ },
+ {
+  "_idx": 1,
+  "camera": "[수도권제1순환선] 판교분기점",
+  "kind": "ROAD_OBJECT",
+  "conf": "0.269",
+  "box": "[189, 259, 233, 306]",
+  "note": "traffic light",
+  "_run": "20261208_2040"
+ },
+ {
+  "_idx": 2,
+  "camera": "[수도권제1순환선] 판교분기점",
+  "kind": "ROAD_OBJECT",
+  "conf": "0.258",
+  "box": "[189, 260, 233, 305]",
+  "note": "traffic light",
+  "_run": "20261208_2040"
+ },
+ {
+  "_idx": 3,
+  "camera": "[수도권제1순환선] 판교분기점",
+  "kind": "ROAD_OBJECT",
+  "conf": "0.375",
+  "box": "[188, 260, 233, 306]",
+  "note": "traffic light",
+  "_run": "20261208_2040"
+ },
+ {
+  "_idx": 4,
+  "camera": "[경부선] 서초",
+  "kind": "ROAD_OBJECT",
+  "conf": "0.255",
+  "box": "[84, 242, 109, 281]",
+  "note": "traffic light",
+  "_run": "20261208_1910"
+ },
+ {
+  "_idx": 5,
+  "camera": "[경부선] 서초",
+  "kind": "ROAD_OBJECT",
+  "conf": "0.491",
+  "box": "[421, 300, 558, 399]",
+  "note": "train",
+  "_run": "20261208_1910"
+ },
+ {
+  "_idx": 6,
+  "camera": "[경부선] 서초",
+  "kind": "ROAD_OBJECT",
+  "conf": "0.309",
+  "box": "[34, 322, 95, 397]",
+  "note": "traffic light",
+  "_run": "20261208_1910"
+ },
+ {
+  "_idx": 7,
+  "camera": "[경부선] 서초",
+  "kind": "ROAD_OBJECT",
+  "conf": "0.255",
+  "box": "[83, 242, 112, 285]",
+  "note": "traffic light",
+  "_run": "20261208_1910"
+ },
+ {
+  "_idx": 8,
+  "camera": "[경부선] 상적교",
+  "kind": "ROAD_OBJECT",
+  "conf": "0.348",
+  "box": "[555, 232, 719, 330]",
+  "note": "train",
+  "_run": "20261208_1910"
+ },
+ {
+  "_idx": 9,
+  "camera": "[경부선] 상적교",
+  "kind": "ROAD_OBJECT",
+  "conf": "0.356",
+  "box": "[459, 297, 598, 410]",
+  "note": "train",
+  "_run": "20261208_2040"
+ },
+ {
+  "_idx": 10,
+  "camera": "[수도권제1순환선] 성남요금소",
+  "kind": "ROAD_OBJECT",
+  "conf": "0.364",
+  "box": "[248, 235, 389, 316]",
+  "note": "train",
+  "_run": "20261208_1910"
+ },
+ {
+  "_idx": 11,
+  "camera": "[영동선] 광교산로",
+  "kind": "ROAD_OBJECT",
+  "conf": "0.27",
+  "box": "[156, 363, 240, 396]",
+  "note": "train",
+  "_run": "20261208_1910"
+ },
+ {
+  "_idx": 12,
+  "camera": "[영동선] 광교산로",
+  "kind": "ROAD_OBJECT",
+  "conf": "0.295",
+  "box": "[323, 364, 438, 395]",
+  "note": "train",
+  "_run": "20261208_1910"
+ },
+ {
+  "_idx": 13,
+  "camera": "[수도권제1순환선] 송파",
+  "kind": "ROAD_OBJECT",
+  "conf": "0.493",
+  "box": "[299, 366, 429, 477]",
+  "note": "train",
+  "_run": "20261208_2040"
+ },
+ {
+  "_idx": 14,
+  "camera": "[수도권제1순환선] 송파",
+  "kind": "ROAD_OBJECT",
+  "conf": "0.464",
+  "box": "[363, 276, 402, 327]",
+  "note": "train",
+  "_run": "20261208_2040"
+ },
+ {
+  "_idx": 15,
+  "camera": "[수도권제1순환선] 복정교",
+  "kind": "ROAD_OBJECT",
+  "conf": "0.559",
+  "box": "[577, 355, 702, 439]",
+  "note": "train",
+  "_run": "20261208_2040"
+ }
+]

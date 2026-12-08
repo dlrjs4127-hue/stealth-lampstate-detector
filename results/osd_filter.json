@@ -1,0 +1,100 @@
+{
+ "runs": [
+  "20261208_1910",
+  "20261208_2040",
+  "20261208_2056"
+ ],
+ "thr": 0.35,
+ "per_kind": {
+  "PERSON": {
+   "total": 8,
+   "dropped": 0
+  },
+  "LAMP_OFF": {
+   "total": 609,
+   "dropped": 0
+  },
+  "TWO_WHEEL": {
+   "total": 11,
+   "dropped": 0
+  },
+  "ROAD_OBJECT": {
+   "total": 41,
+   "dropped": 0
+  }
+ },
+ "per_cam": {
+  "_경부선__죽전휴게소_서울_": {
+   "total": 18,
+   "dropped": 0,
+   "mask_px": 10019
+  },
+  "_수도권제1순환선__판교분기점": {
+   "total": 14,
+   "dropped": 0,
+   "mask_px": 21127
+  },
+  "_경부선__서초": {
+   "total": 310,
+   "dropped": 0,
+   "mask_px": 10768
+  },
+  "_경부선__상적교": {
+   "total": 98,
+   "dropped": 0,
+   "mask_px": 9981
+  },
+  "_수도권제1순환선__성남요금소": {
+   "total": 7,
+   "dropped": 0,
+   "mask_px": 21072
+  },
+  "_수도권제1순환선__송파": {
+   "total": 62,
+   "dropped": 0,
+   "mask_px": 11677
+  },
+  "_수도권제1순환선__복정교": {
+   "total": 47,
+   "dropped": 0,
+   "mask_px": 11182
+  },
+  "_영동선__광교산로": {
+   "total": 29,
+   "dropped": 0,
+   "mask_px": 13128
+  },
+  "_경부선__달래내1": {
+   "total": 28,
+   "dropped": 0,
+   "mask_px": 8375
+  },
+  "_수도권제1순환선__성남": {
+   "total": 9,
+   "dropped": 0,
+   "mask_px": 9742
+  },
+  "_경부선__양재": {
+   "total": 1,
+   "dropped": 0,
+   "mask_px": 39239
+  },
+  "_서해안선__서서울영업소1": {
+   "total": 37,
+   "dropped": 0,
+   "mask_px": 9364
+  },
+  "_수도권제1순환선__조남분기점": {
+   "total": 8,
+   "dropped": 0,
+   "mask_px": 15351
+  },
+  "_영동선__서안산": {
+   "total": 1,
+   "dropped": 0,
+   "mask_px": 15068
+  }
+ },
+ "share_mean": 0.0,
+ "share_p90": 0.0
+}

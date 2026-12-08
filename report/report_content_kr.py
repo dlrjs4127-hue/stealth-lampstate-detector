@@ -28,7 +28,11 @@ ABSTRACT = (
     "성적표, 우선순위 점수, REST API를 구현해 운영 도구로 완성했다. 끝으로 질문을 ‘밤길 이상징후’로 "
     "넓혀, 저조도 벤치마크 ExDark 120장으로 보행자 크기 벽을 측정했다(32px 재현율 0.26, 24px 0.10, "
     "18px 0.04, 밝기 0.45배 조건 차이 0.02 이내). 같은 축소 실험을 차량 대응쌍에 적용하면 폭 10px에서도 "
-    "balanced 0.83이 유지되는데, 이는 합성 대응쌍이 실제 난이도를 대표하지 못한다는 방법론적 증거다."
+    "balanced 0.83이 유지되는데, 이는 합성 대응쌍이 실제 난이도를 대표하지 못한다는 방법론적 증거다. "
+    "야간 3회차 1,724프레임(카메라 14대)에서 나온 후보를 직접 판독한 결과, 등화 미점등 후보 59건 중 "
+    "실제 소등 차량은 0건이었고(29건은 등화가 켜진 차량의 차체, 15건은 빈 노면, 12건은 화면에 구워진 "
+    "문자), 보행자·도로 물체 후보도 실제 위험이 0건이었다. 탐지 대상을 넓히는 것만으로는 야간 판정이 "
+    "성립하지 않으며, 필요한 것은 센서 교체(근적외선·열화상)와 ‘판단 불가’ 표기다."
 )
 
 ABSTRACT_EN = (
@@ -41,7 +45,10 @@ ABSTRACT_EN = (
     "ITS vehicles. A lamp-removal control test shows the original rule had zero lamp specificity, and a CLIP "
     "probe that scored 0.995 on pairs falls to 0.597 on real ITS, below the 0.959 majority baseline. "
     "Off-lamp candidates narrow to 5 of 1,045 detections (0.48%), yet eight cameras over 20 seconds "
-    "contained no genuinely unlit vehicle. We conclude that at 720x480 with 30-pixel vehicles, confirming "
+    "contained no genuinely unlit vehicle. Auditing night candidates over three runs (1,724 frames, "
+    "14 cameras) found 0 genuine unlit vehicles among 59 candidates; 29 were bodies of lit vehicles, "
+    "15 empty road surface, and 12 burned-in overlay text. Person and road-object candidates likewise "
+    "contained no true hazards. We conclude that at 720x480 with 30-pixel vehicles, confirming "
     "lit lamps and abstaining is reliable, whereas detecting unlit lamps is not; the contribution is a "
     "quantified boundary, together with an observability map, camera report cards, a priority score, and a "
     "REST interface for operational use."
