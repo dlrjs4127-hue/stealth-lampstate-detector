@@ -1,0 +1,98 @@
+{
+ "v1_band": {
+  "pos_n": 70,
+  "on_rate": 0.743,
+  "neg_n": 210,
+  "neg_fire_rate": 0.286,
+  "removal_n": 23,
+  "flip_rate": 0.913
+ },
+ "v2_zone": {
+  "pos_n": 70,
+  "on_rate": 0.3,
+  "neg_n": 210,
+  "neg_fire_rate": 0.124,
+  "removal_n": 23,
+  "flip_rate": 0.435
+ },
+ "v3_view": {
+  "pos_n": 70,
+  "on_rate": 0.629,
+  "neg_n": 210,
+  "neg_fire_rate": 0.271,
+  "removal_n": 23,
+  "flip_rate": 0.217
+ },
+ "v4_norm": {
+  "pos_n": 70,
+  "on_rate": 0.486,
+  "neg_n": 210,
+  "neg_fire_rate": 0.367,
+  "removal_n": 23,
+  "flip_rate": 0.217
+ },
+ "v5_gamma": {
+  "pos_n": 70,
+  "on_rate": 0.771,
+  "neg_n": 210,
+  "neg_fire_rate": 0.3,
+  "removal_n": 23,
+  "flip_rate": 0.957
+ },
+ "v6_pair": {
+  "pos_n": 70,
+  "on_rate": 0.6,
+  "neg_n": 210,
+  "neg_fire_rate": 0.252,
+  "removal_n": 23,
+  "flip_rate": 0.739
+ },
+ "v7_small": {
+  "pos_n": 70,
+  "on_rate": 0.5,
+  "neg_n": 210,
+  "neg_fire_rate": 0.214,
+  "removal_n": 23,
+  "flip_rate": 0.696
+ },
+ "v8_twopair": {
+  "pos_n": 70,
+  "on_rate": 0.4,
+  "neg_n": 210,
+  "neg_fire_rate": 0.129,
+  "removal_n": 23,
+  "flip_rate": 0.522
+ },
+ "v9_edge": {
+  "pos_n": 70,
+  "on_rate": 0.657,
+  "neg_n": 210,
+  "neg_fire_rate": 0.271,
+  "removal_n": 23,
+  "flip_rate": 0.87
+ },
+ "v10_cluster": {
+  "pos_n": 70,
+  "on_rate": 0.3,
+  "neg_n": 210,
+  "neg_fire_rate": 0.157,
+  "removal_n": 23,
+  "flip_rate": 0.609
+ },
+ "v11_p99": {
+  "pos_n": 70,
+  "on_rate": 0.857,
+  "neg_n": 210,
+  "neg_fire_rate": 0.714,
+  "removal_n": 23,
+  "flip_rate": 0.174
+ },
+ "v12_band35": {
+  "pos_n": 70,
+  "on_rate": 0.757,
+  "neg_n": 210,
+  "neg_fire_rate": 0.3,
+  "removal_n": 23,
+  "flip_rate": 0.957
+ }
+}
