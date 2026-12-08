@@ -1,0 +1,42 @@
+{
+ "67": {
+  "n_on": 200,
+  "n_off": 96,
+  "rule_on_acc": 1.0,
+  "rule_off_spec": 0.0,
+  "rule_balanced": 0.5,
+  "base_on_acc": 0.02,
+  "base_off_spec": 1.0,
+  "lamp_px_mean": 0.03
+ },
+ "40": {
+  "n_on": 200,
+  "n_off": 64,
+  "rule_on_acc": 1.0,
+  "rule_off_spec": 0.0,
+  "rule_balanced": 0.5,
+  "base_on_acc": 0.02,
+  "base_off_spec": 1.0,
+  "lamp_px_mean": 0.0433
+ },
+ "30": {
+  "n_on": 200,
+  "n_off": 31,
+  "rule_on_acc": 1.0,
+  "rule_off_spec": 0.0,
+  "rule_balanced": 0.5,
+  "base_on_acc": 0.02,
+  "base_off_spec": 1.0,
+  "lamp_px_mean": 0.0709
+ },
+ "20": {
+  "n_on": 200,
+  "n_off": 24,
+  "rule_on_acc": 1.0,
+  "rule_off_spec": 0.0,
+  "rule_balanced": 0.5,
+  "base_on_acc": 0.02,
+  "base_off_spec": 0.958,
+  "lamp_px_mean": 0.0627
+ }
+}

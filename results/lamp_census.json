@@ -1,0 +1,60 @@
+{
+ "run": "runs_anomaly/20261208_2110",
+ "stride": 8,
+ "n": 217,
+ "counts": {
+  "on_strong": 158,
+  "on_weak": 57,
+  "off_candidate": 2
+ },
+ "by_cam": {
+  "_경부선__달래내1": {
+   "on_strong": 36,
+   "on_weak": 2,
+   "off_candidate": 1
+  },
+  "_경부선__상적교": {
+   "on_strong": 10,
+   "on_weak": 1
+  },
+  "_경부선__서초": {
+   "on_strong": 38,
+   "on_weak": 35
+  },
+  "_경부선__죽전휴게소_서울_": {
+   "on_strong": 12
+  },
+  "_서해안선__서서울영업소1": {
+   "on_strong": 10
+  },
+  "_수도권제1순환선__복정교": {
+   "on_weak": 1,
+   "on_strong": 5
+  },
+  "_수도권제1순환선__성남": {
+   "on_strong": 19,
+   "on_weak": 3
+  },
+  "_수도권제1순환선__성남요금소": {
+   "on_weak": 3,
+   "on_strong": 1
+  },
+  "_수도권제1순환선__송파": {
+   "on_strong": 9
+  },
+  "_수도권제1순환선__조남분기점": {
+   "on_strong": 7
+  },
+  "_수도권제1순환선__판교분기점": {
+   "on_weak": 11,
+   "on_strong": 6,
+   "off_candidate": 1
+  },
+  "_영동선__광교산로": {
+   "on_strong": 5
+  },
+  "_영동선__서안산": {
+   "on_weak": 1
+  }
+ }
+}
