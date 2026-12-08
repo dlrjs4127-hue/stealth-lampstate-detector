@@ -74,7 +74,7 @@ def agg(runs: list[Path]) -> dict:
         for cam, q in (s.get("quality") or {}).items():
             cameras.setdefault(cam, {"frames": 0, "person": 0, "two_wheel": 0, "stopped": 0,
                                      "object": 0, "lamp_off": 0})
-            cameras[cam].update({"lum_med": q.get("lum_med"), "dark_share": q.get("dark_share")})
+            cameras[cam].update({"lum_med": q.get("lum_med"), "contrast_med": q.get("contrast_med")})
     return {"rows": rows, "cameras": cameras, "frames": frames, "runs": [d.name for d in runs]}
 
 
@@ -94,21 +94,35 @@ def build_blocks(data: dict) -> list:
     cam_rows = []
     for cam, c in sorted(data["cameras"].items(), key=lambda kv: -(kv[1].get("lamp_off") or 0)):
         cam_rows.append([cam, str(c.get("frames", 0)),
-                         f"{c.get('lum_med', '-')}", f"{c.get('dark_share', '-')}",
+                         f"{c.get('lum_med', '-')}", f"{c.get('contrast_med', '-')}",
                          str(c.get("person", 0)), str(c.get("two_wheel", 0)),
                          str(c.get("stopped", 0)), str(c.get("object", 0)),
                          str(c.get("lamp_off", 0))])
+
+    over = [c for c, v in data["cameras"].items()
+            if (v.get("frames") or 0) > 0 and (v.get("lamp_off") or 0) / v["frames"] >= 0.8]
+    short = [f"{c}({v.get('frames')}프레임)" for c, v in data["cameras"].items()
+             if (v.get("frames") or 0) < 30]
+    flags = []
+    if over:
+        flags.append("프레임당 미점등 후보가 1건을 넘는 카메라(" + ", ".join(over) + ")는 과검출 의심이다. "
+                     "5.24절에서 램프 특이도 0으로 확인된 것과 같은 원인(가드레일·차선 도색 등 밝은 선형 구조물)이 "
+                     "야간에 더 강하게 걸린 것으로 본다. 이 카메라의 후보 수는 차량 수가 아니라 구조물 수에 가깝다.")
+    if short:
+        flags.append("프레임이 30장 미만인 카메라(" + ", ".join(short) + ")는 스트림이 중간에 끊긴 경우로, "
+                     "해당 카메라의 건수는 다른 카메라와 직접 비교하지 않는다.")
+    flag_text = " ".join(flags) if flags else "이번 실행에서는 프레임당 과검출이나 프레임 결손이 두드러지지 않았다."
 
     blocks = [
         ("h2", "5.35 야간 실측 스캔 — 자동 수집 결과(" + "·".join(sorted({r["hh"] for r in data["rows"]})) + ")"),
         ("p", f"앞 절의 파이프라인을 야간에 실제로 돌린 결과다. 실행 {len(data['runs'])}회"
               f"(카메라 8대, 회당 20초, 2fps), 총 {data['frames']}프레임. 실행은 스크립트가 자동으로 "
               f"수행했고, 아래 표의 수치는 실행 결과 JSON에서 그대로 옮겨 적었다(수동 편집 없음)."),
-        ("table", "표 A. 야간 실측 이벤트 수(유형별)",
+        ("table", "야간 실측 이벤트 수(유형별)",
          ["유형", "합계", "회차별"] + [],
          kind_rows),
-        ("table", "표 B. 카메라별 야간 실측",
-         ["카메라", "프레임", "밝기 중앙값", "암부 비율", "보행자", "이륜차", "정지", "물체", "미점등"],
+        ("table", "카메라별 야간 실측",
+         ["카메라", "프레임", "밝기 중앙값", "대비 중앙값", "보행자", "이륜차", "정지", "물체", "미점등"],
          cam_rows),
         ("p", f"야간 실측에서 보행자 {total.get('PERSON', 0)}건, 이륜차·자전거 "
               f"{total.get('TWO_WHEEL', 0)}건, 정지 차량 {total.get('STOPPED', 0)}건, 도로 위 물체 "
@@ -116,7 +130,8 @@ def build_blocks(data: dict) -> list:
               f"5.32절의 크기 벽과 5.33절의 합성 쌍 경고를 함께 읽어야 한다. 보행자 건수는 30px 조건에서 "
               f"재현율 0.26을 감안하면 실제 통행자의 극히 일부이고, 미점등 후보는 검증 라벨이 없는 "
               f"후보이지 확정이 아니다."),
-        ("p", "이 절의 수치는 자동 실행 1회 표본이다. 시간당 통행량과 날씨가 다르면 값이 달라지므로, "
+        ("p", flag_text),
+        ("p", "이 절의 수치는 자동 실행 표본 두 회차의 합이다. 시간당 통행량과 날씨가 다르면 값이 달라지므로, "
               "카메라 간 우열이나 시간대 추세로 일반화하지 않는다. 용도는 ‘이 화질에서 야간에 무엇이 "
               "몇 건 잡히는가’의 규모 확인이며, 그 규모가 곧 사람 검토 부담이다."),
     ]
