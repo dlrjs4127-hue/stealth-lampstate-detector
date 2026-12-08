@@ -1,0 +1,95 @@
+{
+ "weights": "models/exdark_person_yolov8n.pt",
+ "conf": 0.15,
+ "stride": 3,
+ "per_cam": [
+  {
+   "cam": "_경부선__달래내1",
+   "frames": 20,
+   "finetuned": 0,
+   "coco": 1
+  },
+  {
+   "cam": "_경부선__상적교",
+   "frames": 20,
+   "finetuned": 11,
+   "coco": 2
+  },
+  {
+   "cam": "_경부선__서초",
+   "frames": 20,
+   "finetuned": 7,
+   "coco": 1
+  },
+  {
+   "cam": "_경부선__양재",
+   "frames": 11,
+   "finetuned": 0,
+   "coco": 0
+  },
+  {
+   "cam": "_경부선__죽전휴게소_서울_",
+   "frames": 20,
+   "finetuned": 0,
+   "coco": 1
+  },
+  {
+   "cam": "_서해안선__서서울영업소1",
+   "frames": 20,
+   "finetuned": 6,
+   "coco": 4
+  },
+  {
+   "cam": "_수도권제1순환선__복정교",
+   "frames": 20,
+   "finetuned": 0,
+   "coco": 3
+  },
+  {
+   "cam": "_수도권제1순환선__성남",
+   "frames": 20,
+   "finetuned": 1,
+   "coco": 0
+  },
+  {
+   "cam": "_수도권제1순환선__성남요금소",
+   "frames": 20,
+   "finetuned": 0,
+   "coco": 0
+  },
+  {
+   "cam": "_수도권제1순환선__송파",
+   "frames": 20,
+   "finetuned": 0,
+   "coco": 5
+  },
+  {
+   "cam": "_수도권제1순환선__조남분기점",
+   "frames": 20,
+   "finetuned": 0,
+   "coco": 0
+  },
+  {
+   "cam": "_수도권제1순환선__판교분기점",
+   "frames": 20,
+   "finetuned": 1,
+   "coco": 0
+  },
+  {
+   "cam": "_영동선__광교산로",
+   "frames": 20,
+   "finetuned": 13,
+   "coco": 0
+  },
+  {
+   "cam": "_영동선__서안산",
+   "frames": 20,
+   "finetuned": 1,
+   "coco": 0
+  }
+ ],
+ "totals": {
+  "finetuned": 40,
+  "coco": 17
+ }
+}

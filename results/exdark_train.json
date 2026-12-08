@@ -1,0 +1,8 @@
+{
+ "train": 401,
+ "val": 100,
+ "epochs": 12,
+ "imgsz": 512,
+ "weights": "D:\\Desktop\\Aside\\독립심화\\stealth-lampstate-detector\\models\\exdark_person_yolov8n.pt",
+ "map50": 0.7645602107980668
+}

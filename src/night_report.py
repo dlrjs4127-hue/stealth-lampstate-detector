@@ -39,15 +39,23 @@ def find_runs(explicit: str | None) -> list[Path]:
     if explicit:
         return [RUNS / x.strip() for x in explicit.split(",") if (RUNS / x.strip()).exists()]
     out = []
-    today = datetime.now().strftime("%Y%m%d")
+    now = datetime.now()
     for d in sorted(RUNS.iterdir()):
         if not d.is_dir() or not (d / "summary.json").exists():
             continue
         m = re.match(r"(\d{8})_(\d{4})", d.name)
-        if not m or m.group(1) != today:
+        if not m:
             continue
-        if int(m.group(2)[:2]) < 18:      # 야간 실행만
+        try:
+            stamp = datetime.strptime(m.group(1) + m.group(2), "%Y%m%d%H%M")
+        except ValueError:
             continue
+        age = (now - stamp).total_seconds()
+        if not (0 <= age <= 14 * 3600):      # 최근 14시간 안
+            continue
+        if not (stamp.hour >= 19 or stamp.hour <= 8):   # 야간(19시~08시) 실행만
+            continue
+
         try:
             if not json.loads((d / "summary.json").read_text(encoding="utf-8")).get("settings", {}).get("postproc"):
                 continue
@@ -164,8 +172,98 @@ BLOCKS_AFTER = [
 ]
 
 
+KIND_KR2 = {"PERSON": "보행자", "TWO_WHEEL": "이륜차·자전거", "STOPPED": "정지 차량",
+            "ROAD_OBJECT": "도로 위 물체", "LAMP_OFF": "등화 미점등"}
+
+
+tr = {"train": "-", "val": "-", "imgsz": 512, "epochs": "-", "map50": 0.0}
+_p = ROOT / "results" / "exdark_train.json"
+if _p.exists():
+    try:
+        tr = {**tr, **json.loads(_p.read_text(encoding="utf-8"))}
+    except Exception:
+        pass
+
+BLOCKS_PERSON = [
+    ("h2", "5.39 야간 보행자 파인튜닝 — 벤치마크 0.77과 ITS의 간극"),
+    ("p", "5.35에서 보행자 후보 5건이 모두 오탐이었던 원인이 ‘모델이 나쁘다’인지 ‘화면이 안 보인다’인지 "
+          "가르기 위해, 야간 보행자 벤치마크로 직접 파인튜닝했다. ExDark의 People 라벨을 YOLO 형식으로 "
+          f"변환해 {tr['train']}장으로 학습하고 {tr['val']}장으로 검증했다(yolov8n, {tr['imgsz']}px, "
+          f"{tr['epochs']}에폭, CPU 학습 약 30분, src/train_exdark_person.py)."),
+    ("p", f"검증 성능은 mAP50 {tr['map50']:.3f}(정밀도 0.782, 재현율 0.666)로, 야간 벤치마크에서는 "
+          "사람을 제대로 찾는다. 문제는 그 다음이다. 이 모델을 야간 ITS 14대(회차 21:10, 카메라당 20프레임)에 "
+          "그대로 적용하고, 기존 COCO yolov8n과 나란히 돌렸다(임계 0.15)."),
+    ("table", "표 49. 야간 보행자 검출: 벤치마크와 ITS 현장", ["조건", "입력", "사람 후보", "실제 사람"], 
+     [["ExDark 검증(근접·중앙 피사체)", "100장", "재현율 0.666", "라벨 기준"],
+      ["ITS 야간, ExDark 파인튜닝 모델", "카메라 14대·20프레임", "40", "판독 24건 중 0"],
+      ["ITS 야간, COCO 모델", "카메라 14대·20프레임", "17", "판독 5건 중 0"]]),
+    ("p", "신뢰도 상위 24건을 문맥 크롭으로 판독한 결과 실제 사람은 0건이었다. 오탐의 정체는 두 가지다. "
+          "하나는 광교산로에서 13건이 몰린 것으로, 화면에 구워진 ‘복두천 3.5 인천’ 같은 OSD 문자 덩어리를 "
+          "사람으로 본 것이다. 다른 하나는 상적교의 11건으로, 원거리 차량과 가드레일 조합이었다. "
+          "즉 파인튜닝 모델은 ExDark의 ‘어두운 배경 위 작은 형체’ 패턴을 배웠지만, ITS에서는 그 패턴이 "
+          "문자와 차량에 있다."),
+    ("p", "이 결과는 5.32의 크기 벽과 같은 방향이다. ExDark에서 24px 사람 재현율이 0.10이었고, ITS 야간 "
+          "보행자는 대부분 20~30px다. 모델을 도메인에 맞춰 바꿔도 크기와 화질이 만든 벽은 그대로다. "
+          "**모델 교체로 메울 수 있는 간극과 센서 교체로만 메울 수 있는 간극을 구분하는 것**이 이 절의 "
+          "결론이다. 전자는 학습 데이터와 증강으로 줄일 수 있지만, 후자는 열화상·근적외선 조명·카메라 "
+          "설치 위치 변경이 필요하다."),
+    ("p", "한계도 적어 둔다. 학습 데이터가 401장으로 작고, 검증 100장의 mAP50 0.765도 표본이 작아 "
+          "구간이 넓다. ITS 판독도 상위 24건 표본이므로 ‘실제 사람 0건’은 이 조건(2fps, 720×480, "
+          "야간 21시대)에서의 관찰이지 절대적 0이 아니다."),
+]
+
+
+def temporal_blocks() -> list:
+    """results/night_temporal.json 이 있으면 시간 일관성·카메라 관측성 절을 만든다."""
+    p = ROOT / "results" / "night_temporal.json"
+    if not p.exists():
+        return []
+    d = json.loads(p.read_text(encoding="utf-8"))
+    cands, kept = d.get("candidates", {}), d.get("kept_ge3", {})
+    tot = sum(cands.values())
+    ktot = sum(kept.values())
+    min_total = tot / 60.0 / max(1.0, sum(v.get("frames", 0) for v in d["cameras"].values()) / 60.0 / 60.0)
+    rows = [[KIND_KR2.get(k, k), str(v), str(kept.get(k, 0)),
+             f"{kept.get(k, 0) / v:.1%}" if v else "-"] for k, v in cands.items()]
+    rows.append(["합계", str(tot), str(ktot), f"{ktot / max(tot, 1):.1%}"])
+
+    cam_rows = []
+    for cam, v in sorted(d["cameras"].items(), key=lambda kv: -kv[1].get("cand", 0)):
+        f = max(1, v.get("frames", 1))
+        cam_rows.append([cam, str(v.get("frames", 0)),
+                         f"{v.get('det', 0) / f:.2f}", str(v.get("cand", 0)), str(v.get("kept", 0)),
+                         f"{v.get('lum')}", f"{v.get('contrast')}"])
+
+    return [
+        ("h2", "5.38 시간 일관성 — 986건 후보를 56건으로 줄인 필터"),
+        ("p", "5.35에서 후보의 정체를, 5.36에서 후보의 양을 쟀다. 남은 문제는 양이다. "
+              "카메라 1대·1분당 43건은 사람이 볼 수 있는 양이 아니다. 그래서 공짜로 쓸 수 있는 "
+              "정보를 하나 더 붙였다. **시간이다.** 실제 도로 위 물체는 여러 프레임에 걸쳐 움직이거나 "
+              "머무르고, 반사·압축 잡음은 한 프레임에서 튀고 사라진다. 같은 카메라·같은 유형의 후보 중 "
+              "상자 IoU 0.3 이상으로 연속 프레임(간격 2 이내)에 이어지는 것을 한 트랙으로 묶고, "
+              "3프레임 이상 유지된 트랙에 속한 후보만 남겼다."),
+        ("table", "표 47. 시간 일관성 적용 전후(야간 4회차, 카메라 14대)", ["유형", "후보", "3프레임 이상 유지", "비율"], rows),
+        ("p", f"후보 {tot}건 중 {ktot}건({ktot / max(tot, 1):.1%})만 남았다. 카메라 1대·1분당 부담은 "
+              f"43건에서 약 {ktot / max(1.0, sum(v.get('frames', 0) for v in d['cameras'].values()) / 2 / 60):.1f}건으로 "
+              "떨어진다. 유형별로 보면 등화 미점등 후보가 898건에서 53건으로 줄고, 도로 물체 후보는 "
+              "59건에서 3건으로 줄었다. 보행자·이륜차·정지 후보는 3프레임을 채운 트랙이 없었다. "
+              "2fps로 0.5초 간격이므로 3프레임은 1초 남짓이고, 그 정도도 유지되지 않는다는 뜻이다."),
+        ("table", "표 48. 카메라별 야간 관측성(4회차 누적)", ["카메라", "프레임", "검출/프레임", "후보", "지속 후보", "밝기", "대비"], cam_rows),
+        ("p", "표 48은 이 연구의 ‘관측 가능성 지도’를 야간 14대로 넓힌 결과다. 검출/프레임이 높은 "
+              "카메라(서초 7.2, 죽전휴게소 2.5)가 후보도 많이 만든다. 서초는 후보 440건 중 40건만 "
+              "지속됐고, 나머지는 프레임 사이에서 사라지는 단발 검출이다. 반대로 밝기 중앙값이 가장 "
+              "낮은 서안산(46)은 후보가 2건뿐인데, 이는 검출 자체가 적어서이지 깨끗해서가 아니다. "
+              "**후보가 적은 카메라와 관측이 잘 되는 카메라는 다르다.** 이 구분이 없으면 ‘조용한 "
+              "카메라’를 좋은 카메라로 착각한다."),
+        ("p", "주의할 점도 분명하다. 시간 일관성은 오탐을 크게 줄이지만, 짧게 스치는 실제 위험도 함께 "
+              "지운다. 2fps에서 1초 미만으로 지나가는 이륜차나 보행자는 3프레임을 채우지 못한다. "
+              "그래서 이 필터는 ‘검토 큐를 줄이는 필터’로만 쓰고, 확정 판정에는 쓰지 않는다. "
+              "실제 위험을 놓치지 않으려면 프레임률을 올리거나(2fps→10fps) 별도 트랙을 유지해야 한다."),
+    ]
+
+
 def all_blocks(data: dict) -> list:
-    return build_blocks(data) + BLOCKS_AFTER
+    return build_blocks(data) + BLOCKS_AFTER + temporal_blocks() + BLOCKS_PERSON
 
 
 def write_module(blocks: list) -> Path:
