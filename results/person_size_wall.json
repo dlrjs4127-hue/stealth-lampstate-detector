@@ -1,0 +1,154 @@
+{
+  "n_images": 120,
+  "heights": [
+    60,
+    45,
+    32,
+    24,
+    18,
+    12
+  ],
+  "bright": {
+    "원본": 1.0,
+    "저조도": 0.45
+  },
+  "conf": 0.25,
+  "canvas": [
+    720,
+    480
+  ],
+  "rows": [
+    {
+      "height_px": 60,
+      "bright": "원본",
+      "recall": 0.467,
+      "ci_low": 0.375,
+      "ci_high": 0.558,
+      "recall_all_gt": 0.244,
+      "images": 120,
+      "gt_persons": 349,
+      "fp_per_image": 0.12
+    },
+    {
+      "height_px": 60,
+      "bright": "저조도",
+      "recall": 0.45,
+      "ci_low": 0.358,
+      "ci_high": 0.542,
+      "recall_all_gt": 0.238,
+      "images": 120,
+      "gt_persons": 349,
+      "fp_per_image": 0.1
+    },
+    {
+      "height_px": 45,
+      "bright": "원본",
+      "recall": 0.333,
+      "ci_low": 0.25,
+      "ci_high": 0.417,
+      "recall_all_gt": 0.189,
+      "images": 120,
+      "gt_persons": 349,
+      "fp_per_image": 0.08
+    },
+    {
+      "height_px": 45,
+      "bright": "저조도",
+      "recall": 0.342,
+      "ci_low": 0.258,
+      "ci_high": 0.433,
+      "recall_all_gt": 0.201,
+      "images": 120,
+      "gt_persons": 349,
+      "fp_per_image": 0.06
+    },
+    {
+      "height_px": 32,
+      "bright": "원본",
+      "recall": 0.258,
+      "ci_low": 0.183,
+      "ci_high": 0.342,
+      "recall_all_gt": 0.117,
+      "images": 120,
+      "gt_persons": 349,
+      "fp_per_image": 0.06
+    },
+    {
+      "height_px": 32,
+      "bright": "저조도",
+      "recall": 0.25,
+      "ci_low": 0.175,
+      "ci_high": 0.325,
+      "recall_all_gt": 0.115,
+      "images": 120,
+      "gt_persons": 349,
+      "fp_per_image": 0.04
+    },
+    {
+      "height_px": 24,
+      "bright": "원본",
+      "recall": 0.1,
+      "ci_low": 0.05,
+      "ci_high": 0.158,
+      "recall_all_gt": 0.046,
+      "images": 120,
+      "gt_persons": 349,
+      "fp_per_image": 0.07
+    },
+    {
+      "height_px": 24,
+      "bright": "저조도",
+      "recall": 0.125,
+      "ci_low": 0.067,
+      "ci_high": 0.183,
+      "recall_all_gt": 0.052,
+      "images": 120,
+      "gt_persons": 349,
+      "fp_per_image": 0.05
+    },
+    {
+      "height_px": 18,
+      "bright": "원본",
+      "recall": 0.042,
+      "ci_low": 0.008,
+      "ci_high": 0.083,
+      "recall_all_gt": 0.017,
+      "images": 120,
+      "gt_persons": 349,
+      "fp_per_image": 0.03
+    },
+    {
+      "height_px": 18,
+      "bright": "저조도",
+      "recall": 0.033,
+      "ci_low": 0.008,
+      "ci_high": 0.067,
+      "recall_all_gt": 0.011,
+      "images": 120,
+      "gt_persons": 349,
+      "fp_per_image": 0.01
+    },
+    {
+      "height_px": 12,
+      "bright": "원본",
+      "recall": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "recall_all_gt": 0.0,
+      "images": 120,
+      "gt_persons": 349,
+      "fp_per_image": 0.0
+    },
+    {
+      "height_px": 12,
+      "bright": "저조도",
+      "recall": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "recall_all_gt": 0.0,
+      "images": 120,
+      "gt_persons": 349,
+      "fp_per_image": 0.0
+    }
+  ]
+}

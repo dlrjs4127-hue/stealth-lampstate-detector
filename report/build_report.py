@@ -15,6 +15,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import report_content_kr as C  # noqa: E402
 import report_additions as A  # noqa: E402
+import report_nightanom as N  # noqa: E402
 
 
 def merged_blocks():
@@ -43,6 +44,7 @@ def merged_blocks():
             out.extend(A.BLOCKS_PRIORITY)
             out.extend(A.BLOCKS_LAMPDET)
             out.extend(A.BLOCKS_TRACK)
+            out.extend(N.BLOCKS_NIGHTANOM)
             out.extend(A.BLOCKS_VIEWFIX)
             out.extend(A.BLOCKS_ROUND3)
         if b[0] == "h1" and b[1] == "7. 결론":
@@ -239,13 +241,6 @@ def build_docx():
     return OUT_DOCX
 
 
-if __name__ == "__main__":
-    h = build_html()
-    print("html:", h, h.stat().st_size)
-    d = build_docx()
-    print("docx:", d, d.stat().st_size)
-
-
 # ---- 번호 자동 정리 (표·그림) ----
 _TBL = re.compile(r"표\s*((?:[A-Z]-\d+)|(?:\d+(?:-\d+)?))")
 _FIG = re.compile(r"그림\s*((?:[A-Z]-\d+)|(?:\d+(?:-\d+)?))")
@@ -287,3 +282,10 @@ def _renumber(blocks):
 
 
 BLOCKS = _renumber(BLOCKS)
+
+
+if __name__ == "__main__":
+    h = build_html()
+    print("html:", h, h.stat().st_size)
+    d = build_docx()
+    print("docx:", d, d.stat().st_size)
