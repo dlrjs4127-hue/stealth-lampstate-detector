@@ -1,0 +1,41 @@
+{
+ "its": {
+  "box_w": {
+   "n": 330,
+   "median": 35.0,
+   "p25": 29.0,
+   "p75": 46.0,
+   "max": 119.0
+  },
+  "evidence_px": {
+   "n": 330,
+   "median": 11.0,
+   "p25": 0.0,
+   "p75": 32.0,
+   "max": 721.0
+  },
+  "frames_dir": "D:\\Cache\\its_frames_1210",
+  "note": "720x480 fixed wide-angle CCTV"
+ },
+ "dashcam": {
+  "box_w": {
+   "n": 53,
+   "median": 101.0,
+   "p25": 62.0,
+   "p75": 312.0,
+   "max": 442.0
+  },
+  "evidence_px": {
+   "n": 53,
+   "median": 146.0,
+   "p25": 39.0,
+   "p75": 342.0,
+   "max": 2025.0
+  },
+  "note": "1080p dashcam frames (3 clips, 71 frames)"
+ },
+ "ratio": {
+  "box_w_median": 2.9,
+  "evidence_median": 13.3
+ }
+}
