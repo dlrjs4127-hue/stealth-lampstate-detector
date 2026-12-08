@@ -1,0 +1,50 @@
+{
+ "A_lamp_up": {
+  "pos_n": 70,
+  "on_rate": 0.229,
+  "neg_n": 214,
+  "neg_fire_rate": 0.051,
+  "removal_n": 23,
+  "flip_rate": 0.217
+ },
+ "B_pool": {
+  "pos_n": 70,
+  "on_rate": 0.414,
+  "neg_n": 214,
+  "neg_fire_rate": 0.131,
+  "removal_n": 23,
+  "flip_rate": 0.0
+ },
+ "C_chroma": {
+  "pos_n": 70,
+  "on_rate": 0.714,
+  "neg_n": 214,
+  "neg_fire_rate": 0.121,
+  "removal_n": 23,
+  "flip_rate": 0.043
+ },
+ "D_bg_suppress": {
+  "pos_n": 70,
+  "on_rate": 0.714,
+  "neg_n": 214,
+  "neg_fire_rate": 0.019,
+  "removal_n": 23,
+  "flip_rate": 0.913
+ },
+ "E_local": {
+  "pos_n": 70,
+  "on_rate": 0.729,
+  "neg_n": 214,
+  "neg_fire_rate": 0.248,
+  "removal_n": 23,
+  "flip_rate": 0.913
+ },
+ "F_combo": {
+  "pos_n": 70,
+  "on_rate": 0.7,
+  "neg_n": 214,
+  "neg_fire_rate": 0.009,
+  "removal_n": 23,
+  "flip_rate": 0.913
+ }
+}
