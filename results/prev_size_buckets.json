@@ -1,0 +1,47 @@
+{
+ "rounds_sampled": 14,
+ "buckets": [
+  {
+   "w_lo": 14,
+   "w_hi": 20,
+   "n": 30,
+   "recall_F": 0.733,
+   "recall_v1": 0.8
+  },
+  {
+   "w_lo": 20,
+   "w_hi": 25,
+   "n": 36,
+   "recall_F": 0.611,
+   "recall_v1": 0.611
+  },
+  {
+   "w_lo": 25,
+   "w_hi": 30,
+   "n": 43,
+   "recall_F": 0.628,
+   "recall_v1": 0.674
+  },
+  {
+   "w_lo": 30,
+   "w_hi": 40,
+   "n": 70,
+   "recall_F": 0.771,
+   "recall_v1": 0.786
+  },
+  {
+   "w_lo": 40,
+   "w_hi": 60,
+   "n": 84,
+   "recall_F": 0.762,
+   "recall_v1": 0.786
+  },
+  {
+   "w_lo": 60,
+   "w_hi": 400,
+   "n": 37,
+   "recall_F": 0.703,
+   "recall_v1": 0.757
+  }
+ ]
+}

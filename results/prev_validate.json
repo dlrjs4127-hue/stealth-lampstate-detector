@@ -1,0 +1,162 @@
+{
+ "total": {
+  "rounds": 83,
+  "img": 1936,
+  "veh": 2111,
+  "ev_v1": 1565,
+  "ev_F": 1515,
+  "neg": 5709,
+  "fire_v1": 0,
+  "fire_F": 0,
+  "evidence_rate_v1": 0.741,
+  "evidence_rate_F": 0.718,
+  "neg_fire_v1": 0.0,
+  "neg_fire_F": 0.0
+ },
+ "per_camera": {
+  "[경부선] 금현동": {
+   "img": 158,
+   "veh": 144,
+   "ev_v1": 124,
+   "ev_F": 124,
+   "neg": 470,
+   "fire_v1": 97,
+   "fire_F": 10,
+   "evidence_rate_F": 0.861,
+   "neg_fire_F": 0.021
+  },
+  "[경부선] 달래내1": {
+   "img": 162,
+   "veh": 337,
+   "ev_v1": 319,
+   "ev_F": 318,
+   "neg": 476,
+   "fire_v1": 89,
+   "fire_F": 10,
+   "evidence_rate_F": 0.944,
+   "neg_fire_F": 0.021
+  },
+  "[경부선] 달래내2": {
+   "img": 160,
+   "veh": 123,
+   "ev_v1": 112,
+   "ev_F": 108,
+   "neg": 479,
+   "fire_v1": 118,
+   "fire_F": 13,
+   "evidence_rate_F": 0.878,
+   "neg_fire_F": 0.027
+  },
+  "[경부선] 삼평터널(서울)": {
+   "img": 160,
+   "veh": 86,
+   "ev_v1": 71,
+   "ev_F": 71,
+   "neg": 480,
+   "fire_v1": 66,
+   "fire_F": 1,
+   "evidence_rate_F": 0.826,
+   "neg_fire_F": 0.002
+  },
+  "[경부선] 상적교": {
+   "img": 164,
+   "veh": 294,
+   "ev_v1": 262,
+   "ev_F": 260,
+   "neg": 472,
+   "fire_v1": 102,
+   "fire_F": 14,
+   "evidence_rate_F": 0.884,
+   "neg_fire_F": 0.03
+  },
+  "[경부선] 서초": {
+   "img": 160,
+   "veh": 505,
+   "ev_v1": 241,
+   "ev_F": 217,
+   "neg": 459,
+   "fire_v1": 107,
+   "fire_F": 13,
+   "evidence_rate_F": 0.43,
+   "neg_fire_F": 0.028
+  },
+  "[경부선] 양재": {
+   "img": 162,
+   "veh": 62,
+   "ev_v1": 60,
+   "ev_F": 49,
+   "neg": 483,
+   "fire_v1": 154,
+   "fire_F": 39,
+   "evidence_rate_F": 0.79,
+   "neg_fire_F": 0.081
+  },
+  "[경부선] 원지동": {
+   "img": 160,
+   "veh": 205,
+   "ev_v1": 194,
+   "ev_F": 189,
+   "neg": 462,
+   "fire_v1": 70,
+   "fire_F": 15,
+   "evidence_rate_F": 0.922,
+   "neg_fire_F": 0.032
+  },
+  "[경부선] 판교3": {
+   "img": 158,
+   "veh": 45,
+   "ev_v1": 12,
+   "ev_F": 12,
+   "neg": 473,
+   "fire_v1": 89,
+   "fire_F": 7,
+   "evidence_rate_F": 0.267,
+   "neg_fire_F": 0.015
+  },
+  "[경부선] 판교분기점": {
+   "img": 164,
+   "veh": 33,
+   "ev_v1": 12,
+   "ev_F": 11,
+   "neg": 486,
+   "fire_v1": 118,
+   "fire_F": 2,
+   "evidence_rate_F": 0.333,
+   "neg_fire_F": 0.004
+  },
+  "[수도권제1순환선] 성남": {
+   "img": 160,
+   "veh": 131,
+   "ev_v1": 109,
+   "ev_F": 108,
+   "neg": 474,
+   "fire_v1": 93,
+   "fire_F": 24,
+   "evidence_rate_F": 0.824,
+   "neg_fire_F": 0.051
+  },
+  "[수도권제1순환선] 성남요금소": {
+   "img": 8,
+   "veh": 4,
+   "ev_v1": 2,
+   "ev_F": 2,
+   "neg": 24,
+   "fire_v1": 13,
+   "fire_F": 0,
+   "evidence_rate_F": 0.5,
+   "neg_fire_F": 0.0
+  },
+  "[수도권제1순환선] 판교분기점": {
+   "img": 160,
+   "veh": 142,
+   "ev_v1": 47,
+   "ev_F": 46,
+   "neg": 471,
+   "fire_v1": 133,
+   "fire_F": 30,
+   "evidence_rate_F": 0.324,
+   "neg_fire_F": 0.064
+  }
+ },
+ "no_evidence_n": 400
+}
