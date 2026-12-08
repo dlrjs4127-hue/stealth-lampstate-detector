@@ -1,0 +1,33 @@
+{
+ "atten": 0.55,
+ "n": 60,
+ "frames_dir": "D:\\Cache\\its_frames_1210",
+ "results": {
+  "v1": {
+   "n": 60,
+   "off_no_evidence": 60,
+   "off_recall": 1.0,
+   "on_evidence": 46,
+   "on_recall": 0.767,
+   "paired_correct": 46,
+   "paired_accuracy": 0.767,
+   "paste_neg": 176,
+   "paste_false_rate": 0.159,
+   "off_mean_ev": 0.0,
+   "on_mean_ev": 36.05
+  },
+  "F": {
+   "n": 60,
+   "off_no_evidence": 60,
+   "off_recall": 1.0,
+   "on_evidence": 45,
+   "on_recall": 0.75,
+   "paired_correct": 45,
+   "paired_accuracy": 0.75,
+   "paste_neg": 177,
+   "paste_false_rate": 0.028,
+   "off_mean_ev": 0.0,
+   "on_mean_ev": 17.17
+  }
+ }
+}

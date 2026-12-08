@@ -318,6 +318,7 @@ EXTRA_KR = {
 
 from synthetic_blocks import synthetic_blocks
 from prev_blocks import prev_blocks
+from external_blocks import external_blocks
 
 
 def extra_blocks() -> list:
@@ -409,7 +410,7 @@ def temporal_blocks() -> list:
 
 def all_blocks(data: dict) -> list:
     return (build_blocks(data) + BLOCKS_AFTER + temporal_blocks() + BLOCKS_PERSON
-            + BLOCKS_EVIDENCE + variants_blocks() + extra_blocks() + synthetic_blocks() + prev_blocks())
+            + BLOCKS_EVIDENCE + variants_blocks() + extra_blocks() + synthetic_blocks() + prev_blocks() + external_blocks())
 
 
 def write_module(blocks: list) -> Path:
