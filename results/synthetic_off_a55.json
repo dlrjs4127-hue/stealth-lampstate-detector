@@ -1,0 +1,18 @@
+{
+ "v1": {
+  "synthetic_off_n": 60,
+  "off_recall": 1.0,
+  "lit_n": 18,
+  "lit_recall": 0.833,
+  "paste_neg_n": 115,
+  "paste_false_rate": 0.235
+ },
+ "F": {
+  "synthetic_off_n": 60,
+  "off_recall": 1.0,
+  "lit_n": 18,
+  "lit_recall": 0.833,
+  "paste_neg_n": 118,
+  "paste_false_rate": 0.008
+ }
+}
