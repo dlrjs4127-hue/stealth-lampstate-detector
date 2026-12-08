@@ -109,6 +109,7 @@ def main():
     from ultralytics import YOLO
     det = YOLO("yolov8n.pt")
     rng = random.Random(a.seed)
+    np.random.seed(a.seed)
     fdir = Path(a.frames_dir)
     cams = sorted(p for p in fdir.iterdir() if p.is_dir() and any(p.glob("f_*.png")))
     if not cams:
