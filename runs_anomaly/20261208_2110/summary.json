@@ -1,0 +1,292 @@
+{
+  "stamp": "20261208_2110",
+  "cameras": [
+    "[수도권제1순환선] 판교분기점",
+    "[경부선] 서초",
+    "[경부선] 상적교",
+    "[수도권제1순환선] 성남요금소",
+    "[경부선] 죽전휴게소(서울)",
+    "[수도권제1순환선] 송파",
+    "[수도권제1순환선] 복정교",
+    "[영동선] 광교산로",
+    "[경부선] 달래내1",
+    "[수도권제1순환선] 성남",
+    "[경부선] 양재",
+    "[서해안선] 서서울영업소1",
+    "[수도권제1순환선] 조남분기점",
+    "[영동선] 서안산"
+  ],
+  "frames": 805,
+  "events": 314,
+  "by_kind": {
+    "PERSON": 2,
+    "LAMP_OFF": 289,
+    "ROAD_OBJECT": 18,
+    "TWO_WHEEL": 4,
+    "STOPPED": 1
+  },
+  "per_camera": {
+    "[수도권제1순환선] 판교분기점": {
+      "frames": 60,
+      "det": 92,
+      "person": 0,
+      "two_wheel": 0,
+      "vehicle": 91,
+      "object": 1,
+      "stopped": 0,
+      "lamp_off": 2
+    },
+    "[경부선] 서초": {
+      "frames": 59,
+      "det": 419,
+      "person": 0,
+      "two_wheel": 0,
+      "vehicle": 406,
+      "object": 8,
+      "stopped": 0,
+      "lamp_off": 122
+    },
+    "[경부선] 상적교": {
+      "frames": 60,
+      "det": 97,
+      "person": 0,
+      "two_wheel": 0,
+      "vehicle": 91,
+      "object": 0,
+      "stopped": 0,
+      "lamp_off": 33
+    },
+    "[수도권제1순환선] 성남요금소": {
+      "frames": 58,
+      "det": 40,
+      "person": 1,
+      "two_wheel": 0,
+      "vehicle": 39,
+      "object": 0,
+      "stopped": 0,
+      "lamp_off": 4
+    },
+    "[경부선] 죽전휴게소(서울)": {
+      "frames": 60,
+      "det": 127,
+      "person": 0,
+      "two_wheel": 0,
+      "vehicle": 125,
+      "object": 2,
+      "stopped": 0,
+      "lamp_off": 4
+    },
+    "[수도권제1순환선] 송파": {
+      "frames": 60,
+      "det": 80,
+      "person": 1,
+      "two_wheel": 0,
+      "vehicle": 73,
+      "object": 2,
+      "stopped": 0,
+      "lamp_off": 9
+    },
+    "[수도권제1순환선] 복정교": {
+      "frames": 60,
+      "det": 62,
+      "person": 0,
+      "two_wheel": 0,
+      "vehicle": 60,
+      "object": 1,
+      "stopped": 0,
+      "lamp_off": 12
+    },
+    "[영동선] 광교산로": {
+      "frames": 59,
+      "det": 95,
+      "person": 0,
+      "two_wheel": 4,
+      "vehicle": 85,
+      "object": 0,
+      "stopped": 0,
+      "lamp_off": 14
+    },
+    "[경부선] 달래내1": {
+      "frames": 60,
+      "det": 259,
+      "person": 0,
+      "two_wheel": 0,
+      "vehicle": 258,
+      "object": 0,
+      "stopped": 0,
+      "lamp_off": 42
+    },
+    "[수도권제1순환선] 성남": {
+      "frames": 59,
+      "det": 184,
+      "person": 0,
+      "two_wheel": 0,
+      "vehicle": 169,
+      "object": 2,
+      "stopped": 1,
+      "lamp_off": 17
+    },
+    "[경부선] 양재": {
+      "frames": 32,
+      "det": 23,
+      "person": 0,
+      "two_wheel": 0,
+      "vehicle": 23,
+      "object": 0,
+      "stopped": 0,
+      "lamp_off": 0
+    },
+    "[서해안선] 서서울영업소1": {
+      "frames": 60,
+      "det": 106,
+      "person": 0,
+      "two_wheel": 0,
+      "vehicle": 87,
+      "object": 1,
+      "stopped": 0,
+      "lamp_off": 20
+    },
+    "[수도권제1순환선] 조남분기점": {
+      "frames": 59,
+      "det": 113,
+      "person": 0,
+      "two_wheel": 0,
+      "vehicle": 110,
+      "object": 0,
+      "stopped": 0,
+      "lamp_off": 10
+    },
+    "[영동선] 서안산": {
+      "frames": 59,
+      "det": 41,
+      "person": 0,
+      "two_wheel": 0,
+      "vehicle": 38,
+      "object": 1,
+      "stopped": 0,
+      "lamp_off": 0
+    }
+  },
+  "quality": {
+    "[수도권제1순환선] 판교분기점": {
+      "frames": 60,
+      "lum_med": 49.9,
+      "contrast_med": 36.3,
+      "sharp_med": 1420.3,
+      "dark_share": 0.0,
+      "blur_share": 0.0
+    },
+    "[경부선] 서초": {
+      "frames": 59,
+      "lum_med": 59.3,
+      "contrast_med": 38.7,
+      "sharp_med": 1414.7,
+      "dark_share": 0.0,
+      "blur_share": 0.0
+    },
+    "[경부선] 상적교": {
+      "frames": 60,
+      "lum_med": 70.2,
+      "contrast_med": 44.3,
+      "sharp_med": 1447.2,
+      "dark_share": 0.0,
+      "blur_share": 0.0
+    },
+    "[수도권제1순환선] 성남요금소": {
+      "frames": 58,
+      "lum_med": 53.8,
+      "contrast_med": 37.3,
+      "sharp_med": 1369.9,
+      "dark_share": 0.0,
+      "blur_share": 0.0
+    },
+    "[경부선] 죽전휴게소(서울)": {
+      "frames": 60,
+      "lum_med": 106.8,
+      "contrast_med": 47.3,
+      "sharp_med": 3844.8,
+      "dark_share": 0.0,
+      "blur_share": 0.0
+    },
+    "[수도권제1순환선] 송파": {
+      "frames": 60,
+      "lum_med": 64.7,
+      "contrast_med": 41.3,
+      "sharp_med": 2325.1,
+      "dark_share": 0.0,
+      "blur_share": 0.0
+    },
+    "[수도권제1순환선] 복정교": {
+      "frames": 60,
+      "lum_med": 60.8,
+      "contrast_med": 37.5,
+      "sharp_med": 2021.0,
+      "dark_share": 0.0,
+      "blur_share": 0.0
+    },
+    "[영동선] 광교산로": {
+      "frames": 59,
+      "lum_med": 77.1,
+      "contrast_med": 51.7,
+      "sharp_med": 2567.5,
+      "dark_share": 0.0,
+      "blur_share": 0.0
+    },
+    "[경부선] 달래내1": {
+      "frames": 60,
+      "lum_med": 65.9,
+      "contrast_med": 40.4,
+      "sharp_med": 1969.2,
+      "dark_share": 0.0,
+      "blur_share": 0.0
+    },
+    "[수도권제1순환선] 성남": {
+      "frames": 59,
+      "lum_med": 67.6,
+      "contrast_med": 40.6,
+      "sharp_med": 2265.7,
+      "dark_share": 0.0,
+      "blur_share": 0.0
+    },
+    "[경부선] 양재": {
+      "frames": 32,
+      "lum_med": 123.3,
+      "contrast_med": 36.7,
+      "sharp_med": 3203.5,
+      "dark_share": 0.0,
+      "blur_share": 0.0
+    },
+    "[서해안선] 서서울영업소1": {
+      "frames": 60,
+      "lum_med": 88.3,
+      "contrast_med": 57.9,
+      "sharp_med": 1814.1,
+      "dark_share": 0.0,
+      "blur_share": 0.0
+    },
+    "[수도권제1순환선] 조남분기점": {
+      "frames": 59,
+      "lum_med": 62.6,
+      "contrast_med": 57.4,
+      "sharp_med": 2263.8,
+      "dark_share": 0.0,
+      "blur_share": 0.0
+    },
+    "[영동선] 서안산": {
+      "frames": 59,
+      "lum_med": 46.4,
+      "contrast_med": 33.4,
+      "sharp_med": 1219.6,
+      "dark_share": 0.0,
+      "blur_share": 0.0
+    }
+  },
+  "settings": {
+    "fps": 2,
+    "seconds": 30,
+    "conf": 0.25,
+    "postproc": true,
+    "imgsz": 960,
+    "min_object": 900
+  }
+}
