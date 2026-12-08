@@ -225,7 +225,7 @@ def main():
         json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
 
     # 그림: 점등/미점등 짝 6쌍을 3쌍씩 한 줄로 (가로로 길게, 페이지 안에 들어가게)
-    pick = rng.sample(made, min(6, len(made)))
+    pick = rng.sample(made, min(4, len(made)))
     tiles = []
     for m in pick:
         x1, y1, x2, y2 = m["box"]
@@ -234,13 +234,13 @@ def main():
         cx2 = min(m["off"].shape[1], x2 + pad)
         cy2 = min(m["off"].shape[0], y2 + pad)
         for tag, im, col in (("A", m["on"], (0, 255, 0)), ("B", m["off"], (0, 0, 255))):
-            t = cv2.resize(im[cy1:cy2, cx1:cx2], (145, 100), interpolation=cv2.INTER_CUBIC)
-            cv2.rectangle(t, (0, 0), (144, 99), col, 1)
-            cv2.putText(t, tag, (4, 97), cv2.FONT_HERSHEY_SIMPLEX, 0.4, col, 1)
+            t = cv2.resize(im[cy1:cy2, cx1:cx2], (300, 200), interpolation=cv2.INTER_CUBIC)
+            cv2.rectangle(t, (0, 0), (299, 199), col, 1)
+            cv2.putText(t, tag, (6, 194), cv2.FONT_HERSHEY_SIMPLEX, 0.4, col, 1)
             tiles.append(t)
-    while len(tiles) % 6:
-        tiles.append(np.zeros((100, 145, 3), np.uint8))
-    sheet = np.vstack([np.hstack(tiles[i:i + 6]) for i in range(0, len(tiles), 6)])
+    while len(tiles) % 8:
+        tiles.append(np.zeros((200, 300, 3), np.uint8))
+    sheet = np.vstack([np.hstack(tiles[i:i + 4]) for i in range(0, len(tiles), 4)])
     FIG.mkdir(parents=True, exist_ok=True)
     cv2.imencode(".jpg", sheet, [int(cv2.IMWRITE_JPEG_QUALITY), 93])[1].tofile(str(FIG / "fig23_synth_paired.jpg"))
     print("saved", FIG / "fig23_synth_paired.jpg", flush=True)
