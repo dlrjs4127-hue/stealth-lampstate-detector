@@ -27,7 +27,8 @@ Add-Content -Path $log -Value "=== end $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')
 Set-Location -LiteralPath $root
 $runs = Get-ChildItem "runs_anomaly" -Directory | Where-Object { $_.Name -match '^2026\d{4}_\d{4}$' } |
         Sort-Object Name -Descending
-foreach ($r in $runs | Select-Object -Skip 2) {
+$withFrames = $runs | Where-Object { Test-Path (Join-Path $_.FullName "frames") }
+foreach ($r in $withFrames | Select-Object -Skip 3) {
     $fr = Join-Path $r.FullName "frames"
     if (Test-Path $fr) {
         Remove-Item $fr -Recurse -Force -ErrorAction SilentlyContinue
