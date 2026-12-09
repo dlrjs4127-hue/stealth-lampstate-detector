@@ -1,0 +1,36 @@
+{
+ "note": "G_chroma = G + 후보 픽셀의 색상/채도를 차체 색과 비교하는 조건",
+ "night": {
+  "frames": 527,
+  "veh": 1661,
+  "neg": 3006,
+  "G": {
+   "recall": 0.749,
+   "neg_fire": 0.0273
+  },
+  "G_chroma_strict": {
+   "recall": 0.521,
+   "neg_fire": 0.0183
+  },
+  "G_chroma_loose": {
+   "recall": 0.607,
+   "neg_fire": 0.021
+  }
+ },
+ "syn": {
+  "n": 60,
+  "G": {
+   "off_recall": 1.0,
+   "on_recall": 0.917
+  },
+  "G_chroma_strict": {
+   "off_recall": 1.0,
+   "on_recall": 0.617
+  },
+  "G_chroma_loose": {
+   "off_recall": 1.0,
+   "on_recall": 0.767
+  }
+ },
+ "verdict": "색 대비 조건은 재현율 손실이 커서 채택하지 않음"
+}
